@@ -45,7 +45,7 @@ npx skills add rfl-designer/skills --list
 Execute `/setup` uma vez no projeto consumidor para combinar tecnologias, pastas e destinos. Reexecute quando essas escolhas mudarem. Depois, cada etapa do fluxo produz a entrada da próxima.
 
 ```
-/alinhar → /prototipar → /especificar → /planejar → /implementar → /revisar ⇄ /ajustar
+/alinhar → /prototipar → /especificar → /planejar → /implementar → /revisar ⇄ /ajustar → /decidir
                                                             ↑
                                                           /depurar
 ```
@@ -56,7 +56,7 @@ No [herdr](https://github.com/herdrdev/herdr), `/alinhar-em-trio` substitui as 3
 /alinhar-em-trio → review humano (review-for-human) → /planejar → ...
 ```
 
-`/prototipar` é opcional: use-o quando uma pergunta de design trava a Especificação. Antes de gravar, `/especificar` e `/planejar` passam o rascunho por um Leitor novo, sem o histórico do chat, com `leitura-independente`. `/ajustar` corrige os achados escolhidos de `/revisar`; depois, `/revisar` faz a rodada seguinte. O usuário pode aceitar um achado, com o motivo. Na rodada 3 sem veredito `pode entregar`, `/revisar` para o ciclo e pergunta como seguir. `/pausar` vale em qualquer etapa, ao trocar de sessão ou de agente. `/ensine-me` também vale em qualquer etapa, para entender um tema ou o código. `/diagramar-slice` mostra a slice de uma branch antes de `/revisar` ou do PR.
+`/prototipar` é opcional: use-o quando uma pergunta de design trava a Especificação. Antes de gravar, `/especificar` e `/planejar` passam o rascunho por um Leitor novo, sem o histórico do chat, com `leitura-independente`. `/ajustar` corrige os achados escolhidos de `/revisar`; depois, `/revisar` faz a rodada seguinte. O usuário pode aceitar um achado, com o motivo. Na rodada 3 sem veredito `pode entregar`, `/revisar` para o ciclo e pergunta como seguir. Depois de `pode entregar`, `/decidir` escolhe o desfecho com o usuário: publicar atrás de feature flag, descartar ou registrar a tentativa no Registro de Impossíveis. Ele grava uma linha por entrega nas Métricas de Entrega. Na data de encerramento da Spec, `/decidir encerrar` lê a métrica; `/decidir revisitar` lista as tentativas para repetir com modelos novos. `/pausar` vale em qualquer etapa, ao trocar de sessão ou de agente. `/ensine-me` também vale em qualquer etapa, para entender um tema ou o código. `/diagramar-slice` mostra a slice de uma branch antes de `/revisar` ou do PR.
 
 Execute `/mapear` depois do `/setup` para criar o Mapa de Features: um índice e um arquivo por Feature, com entradas do usuário, receitas de condução e prova. `/mapear` lê o código e não opera o app. Execute `/conduzir` para provar as receitas no app local. Antes da primeira condução, `/conduzir` confirma que o app e os testes usam o banco permitido. Depois, `verification` lê o Arquivo de Feature afetado e o atualiza no mesmo diff da mudança. Execute `/mapear` de novo para reconciliar mudanças acumuladas e `/mapear auditar` para comparar o mapa com o código.
 
@@ -79,6 +79,7 @@ Use os comandos abaixo. `/setup` também pode ser solicitado em linguagem natura
 | `/depurar` | Reproduz o bug num teste, testa de 3 a 5 hipóteses e corrige na raiz. Depois de 2 correções com a mesma premissa sem GREEN, prova a premissa antes da 3ª. |
 | `/revisar` | Revisão adversarial (Standards, Spec e segurança) completa numa rodada: segue cada valor alterado até todos os consumidores e consolida os achados antes do relatório. Revisores novos, cada um na sua worktree, provam cada achado por execução; o principal reexecuta cada prova na head e na base, e o defeito da base sai do veredito. Estilo e estrutura ficam com `/implementar`. Sem subagentes, o relatório declara `Independência: mesmo contexto`. Achados aceitos ficam fora do veredito, e o ciclo com `/ajustar` para na rodada 3. Só relatório, prova do fato de segurança e resumo de PR. |
 | `/ajustar` | Corrige os achados escolhidos de `/revisar` com subagentes Ajustadores: Lotes por Fluxo, prova por tipo de achado (RED e GREEN quando há comportamento), busca dos consumidores de cada valor alterado e portão no estado integrado. Registra os achados aceitos e leva o vaivém ao usuário. Encaminha requisito de Fatia nova a `/implementar` e defeito sem causa a `/depurar`. |
+| `/decidir` | Decide o desfecho depois de `/revisar`: publicar atrás de feature flag, descartar ou registrar a tentativa no Registro de Impossíveis. Grava uma linha por entrega nas Métricas de Entrega e compara as rodadas das últimas entregas. Os modos `encerrar` e `revisitar` leem a métrica na data da Spec e repetem as tentativas registradas. |
 | `/pausar` | Para numa fronteira segura e grava uma nota de handoff fora do repositório, sem commit, com as instruções de retomada. |
 | `/ensine-me` | Ensina um tema ou explica código em Lições HTML curtas, em ASD-STE100, com fontes citadas e prática. Pergunta se a Lição vai para arquivo local ou artefato Claude. |
 | `/mapear` | Cria, atualiza e audita o Mapa de Features contra o código, sem operar o app. Em aplicações com vários Domínios, delega cada Domínio a um subagente Mapeador. |
@@ -107,7 +108,7 @@ Copie [o template do leitor](skills/leitura-independente/assets/leitor.md) para 
 
 ### Revisores no Claude Code
 
-`/revisar` delega cada eixo a um revisor novo, com `model: inherit` e as ferramentas `Read, Grep, Glob, Bash`. Cada revisor trabalha numa worktree própria e executa só os testes, com a configuração de teste. O principal faz a guarda do ambiente de teste, cria as worktrees, executa o portão, reexecuta cada prova e prova o fato de segurança.
+`/revisar` delega cada eixo a um revisor novo, com `model: inherit` e as ferramentas `Read, Grep, Glob, Bash`. O revisor usa um modelo diferente do implementador: com o principal em Sonnet, `/revisar` passa outro modelo na delegação. Com o mesmo modelo, o relatório declara `Independência: mesmo modelo`. Cada revisor trabalha numa worktree própria e executa só os testes, com a configuração de teste. O principal faz a guarda do ambiente de teste, cria as worktrees, executa o portão, reexecuta cada prova e prova o fato de segurança.
 
 Copie [o template do revisor](skills/revisar/assets/revisor.md) para `.claude/agents/revisor.md` no projeto consumidor e instale `deep-modules`, `tdd-seams` e `ste100-clean-code`. Sem o agente registrado, `/revisar` usa o subagente geral, com as regras "só na sua worktree" e "só no ambiente de teste" só na instrução.
 

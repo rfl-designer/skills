@@ -19,19 +19,22 @@ Transformar uma Especificação (Spec) aprovada em tickets pequenos de Fatias Ve
   2. **Migrate:** Migre os pontos de chamada em lotes (por módulo ou diretório). Cada lote é um ticket bloqueado pelo Expand e fica verde sozinho.
   3. **Contract:** Remova a forma antiga num ticket bloqueado por todos os lotes.
 - **Escreva o Throughput Checkpoint antes dos tickets:** Separe passos bloqueantes de frentes paralelizáveis e identifique arquivos com estado compartilhado.
+- **Faça primeiro a Fatia de Risco:** A Fatia de Risco é a fatia que arruína a entrega quando falha. Ela vem logo depois da Fundação Bloqueante, mesmo quando outra fatia é mais fácil. Assim, a parte mais difícil de verificar recebe a primeira verificação.
 - **Declare arestas de bloqueio:** Todo ticket deve conter `Bloqueado por: Nenhum` ou `Bloqueado por: Ticket #N`.
 - **Passe os tickets por um Leitor novo antes de gravar:** O implementador recebe só a Spec e o ticket, sem o histórico do chat. Aplique `leitura-independente` no modo Tickets. Uma decisão de design deixada ao implementador é um achado.
 - **Use o destino de Tickets:** Leia sua escolha própria na configuração ou sessão. O destino da Spec não determina o dos tickets. Pergunte somente se a escolha estiver ausente ou conflitante.
 
 ## 3. Processo
 1. **Leitura da Spec:** Leia a Spec indicada; sem indicação, localize-a no destino de Specs configurado. Se houver candidatas ambíguas, peça apenas a identificação. Inspecione os arquivos afetados. Use também os achados `mover para tickets` da Leitura Independente da Spec, quando houver.
-2. **Throughput Checkpoint (4 itens obrigatórios):**
+2. **Throughput Checkpoint (5 itens obrigatórios):**
    - **1. Fundação Bloqueante:** O que precisa existir antes de qualquer paralelismo (ex.: contrato compartilhado ou migração, somente quando necessários).
    - **2. Frentes Paralelizáveis:** Quais fatias verticais não disputam os mesmos arquivos e podem ser delegadas em paralelo.
    - **3. Estado Mutável Compartilhado:** Arquivos que múltiplos tickets poderiam tocar (ex.: o arquivo de rotas, um componente de UI pai) e como serializar a edição.
    - **4. Menor Decomposição Segura:** Quantidade mínima de tickets/commits verificáveis (~100 linhas por fatia).
+   - **5. Fatia de Risco:** A fatia que arruína a entrega quando falha, com o motivo em 1 frase. Ela é bloqueada só pela Fundação Bloqueante. Use a máquina de estados da Spec e o Fora de Escopo para achar o risco: transição sem guarda, operação repetível e valor que o cliente controla. Sem risco claro, escreva `nenhuma` e o motivo.
 3. **Estrutura de Cada Ticket (Fatia Vertical):**
    - **Título e Objetivo Observável** (1 frase em voz ativa).
+   - **Objetivo, não roteiro:** O ticket fixa o contrato (tabela, coluna, assinatura, regra de erro) e o critério de aceite. Ele não lista os passos internos da implementação.
    - **Bloqueado por:** `#ID` ou `Nenhum`.
    - **Ponteiros de Contexto:** Caminhos exatos dos arquivos a criar ou modificar.
    - **Critério de Aceite em teste:** Qual teste da Costura escolhida e da Fronteira comprovará a fatia.
@@ -48,11 +51,12 @@ Transformar uma Especificação (Spec) aprovada em tickets pequenos de Fatias Ve
 | "Vou criar um ticket separado no final apenas para escrever os testes." | **Proibido.** Cada Fatia Vertical inclui seu próprio teste, escrito via TDD. |
 | "Vou colar o código inteiro dos arquivos dentro da descrição do ticket." | **Proibido.** Use apenas Ponteiros de Contexto (caminho do arquivo e linhas) e assinaturas de tipos. |
 | "Vou renomear a coluna e corrigir os 200 usos num ticket só." | **Proibido.** Use expand–contract. Cada lote de migração fica verde sozinho. |
+| "Começo pela fatia mais fácil para ganhar ritmo." | **Proibido.** A Fatia de Risco vem logo depois da Fundação Bloqueante. Um erro nela descoberto no fim invalida as fatias anteriores. |
 | "Não preciso mapear arquivos compartilhados entre tickets." | **Proibido.** Sem mapear o Estado Mutável Compartilhado, subagentes paralelos gerarão conflitos de merge. |
 | "O implementador decide o nome da coluna; é detalhe." | **Proibido.** Tabela, coluna, assinatura e regra de erro mudam dados e contratos. O ticket decide; a Leitura Independente aponta o que falta. |
 
 ## 5. Prova de Execução (Critério de Saída)
-- `[measured]` *Throughput Checkpoint* de 4 itens presente no plano.
+- `[measured]` *Throughput Checkpoint* de 5 itens presente no plano, com a Fatia de Risco bloqueada só pela Fundação Bloqueante.
 - `[measured]` Zero tickets horizontais ou tickets exclusivos de teste, exceto lotes de expand–contract.
 - `[measured]` Paráfrase do Leitor mostrada ao usuário antes da gravação, e linha `Leitura Independente:` no fechamento.
 - `[measured]` Tickets gravados no destino escolhido pelo usuário.

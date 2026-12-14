@@ -147,10 +147,12 @@ Passos:
 
 ### 4.7 SPEC
 1. Comece a SPEC quando a árvore não tem mais nó aberto.
-2. Grave o rascunho no diretório da sessão. Use as 6 seções e as regras de `/especificar`:
+2. Grave o rascunho no diretório da sessão. Use as 7 seções e as regras de `/especificar`:
    - Sem caminhos de arquivo nem código, exceto os formatos de protótipo marcados.
    - Os termos do glossário.
+   - As 6 perguntas de estado, quando o módulo tem estado.
    - A seção Fora de Escopo.
+   - A seção Sucesso e Encerramento. Sem métrica, flag ou data na ata, faça uma escalada: são regras de negócio.
 3. Cada decisão da SPEC vem de um nó da ata. A SPEC não acrescenta decisões.
 4. Prepare os termos do glossário e os ADRs no diretório da sessão. Um ADR só existe se a decisão passa nos 3 critérios de `/alinhar`. Esses arquivos entram no repositório só em 4.8.
 5. **Leitura Independente:** aplique `leitura-independente` no modo Spec. Passe ao Leitor também os rascunhos do glossário e dos ADRs: o glossário do repositório ainda não tem os termos novos. Nesta skill, o trio e o humano fazem o papel do usuário de `leitura-independente`. Dê a cada achado uma classe dessa skill:

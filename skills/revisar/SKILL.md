@@ -18,6 +18,7 @@ Revise como o desenvolvedor que recebe o alerta quando a mudança quebra. Em cad
 
 ## 2. Regras Inegociáveis
 - **Use revisores novos, cada um na sua worktree:** Com subagentes, dispare 2 revisores paralelos e isolados, um por eixo. Cada revisor recebe uma worktree própria, com o estado revisado. Use revisores novos a cada rodada e a cada lacuna. Não use `fork` nem retome um revisor anterior: os dois herdam contexto, e o autor tem viés de confirmação. Passe só Ponteiros de Contexto: a worktree, o arquivo do diff e a referência, o Mapa de Fluxos, o caminho da Spec, o glossário e a configuração. No Claude Code, siga a seção 4.
+- **Use um modelo diferente do implementador:** O modelo que escreveu o código tende a aceitar os próprios erros. Dê aos revisores um modelo diferente do modelo do implementador (o modelo do agente `implementador` ou de `/implmentar-em-par`). Se o único modelo disponível é o mesmo, continue e escreva `Independência: mesmo modelo` no relatório.
 - **Sem subagentes, declare:** Avise o usuário que a revisão no mesmo contexto não é independente e ofereça `/revisar` numa sessão nova, sem o histórico da implementação. Se o usuário pedir para continuar, revise numa worktree de revisão e escreva `Independência: mesmo contexto` no relatório.
 - **Só reporte:** `/revisar` não edita o código do alvo. As provas ficam fora do checkout do usuário. O usuário escolhe os achados. `/ajustar` faz a correção localizada; `/implementar`, o requisito que pede uma Fatia nova; `/depurar`, o defeito sem causa localizada.
 - **Prove cada achado por execução:** Todo achado tem um caso concreto e a sua prova: os arquivos de prova, o comando exato, a saída que ele imprimiu e a saída que a Spec exige. Sem execução, não há achado. A leitura encontra a suspeita; a execução a prova. Ficam fora da revisão estilo, nomes, estrutura e risco que só importa depois de uma mudança futura.
@@ -99,7 +100,7 @@ Revise como o desenvolvedor que recebe o alerta quando a mudança quebra. Em cad
       Com as 3, escreva no achado `- **Regra:** <mecanismo>, <o que proíbe>, <mensagem com a correção>`. Sem uma delas, não escreva o campo. O perfil de stack dá os mecanismos, em ordem de preferência. A regra é sobre a causa raiz, que só a Consolidação junta: o revisor não escreve o campo. Sem achado, não há `Regra:`; a estrutura sem prova por execução continua fora da revisão.
    - **Critério de Fim:** Todos os arquivos e Fluxos têm status nos 2 eixos, sem lacuna nem divergência aberta, e cada achado tem a Reexecução e a execução na base. Só então escreva o relatório.
 6. **Relatório:**
-   - Comece com `Alvo:` (referência, branch e commit, ex.: `main...HEAD` em `feature/pedidos@3f9c2ab`). Na linha seguinte, escreva `Rodada: N`; a primeira é 1. Sem subagentes, escreva `Independência: mesmo contexto`. Depois, `O que a mudança faz:` em 2 ou 3 frases.
+   - Comece com `Alvo:` (referência, branch e commit, ex.: `main...HEAD` em `feature/pedidos@3f9c2ab`). Na linha seguinte, escreva `Rodada: N`; a primeira é 1. Escreva `Modelos:` com o modelo do implementador e o dos revisores. Sem subagentes, escreva `Independência: mesmo contexto`; com o mesmo modelo, `Independência: mesmo modelo`. Depois, `O que a mudança faz:` em 2 ou 3 frases.
    - Na rodada seguinte, escreva em seguida `Achados anteriores:`, 1 linha por achado: `corrigido`, `corrigido em parte`, `não corrigido`, `não reproduz` ou `aceito`, com a prova ou o motivo. Execute de novo a prova de cada achado anterior na worktree limpa: a prova que agora passa indica `corrigido`; a que ainda falha, `não corrigido`.
      - `corrigido em parte` ou `não corrigido`: volta numerado no seu eixo e entra no `Veredito:`.
      - `não reproduz` de `/ajustar`, com a prova de que o teste executa o caso: fica fora do `Veredito:`. Só volta numerado com um caso concreto novo que o refuta.
@@ -125,8 +126,9 @@ Revise como o desenvolvedor que recebe o alerta quando a mudança quebra. Em cad
      - Sem `[BLOCKER]` nem `[IMPORTANTE]`: `Veredito: pode entregar.` Caso contrário: `Veredito: corrija 1 e 3 antes.`, com os números.
      - `Não verificado:` 1 linha por item, quando algo importante ficou sem verificação, e 1 por risco sem prova no ambiente de teste, com o motivo.
      - `Provas:` a pasta das provas mantidas.
-   - Sem achados nos 2 eixos: `Alvo:`, `Rodada:`, `O que a mudança faz:`, `Sem achados. Pode entregar.`, `Fluxos rastreados:`, `Descartados:`, `Da base:` e `Aceitos:` quando houver e 1 linha com o que foi verificado.
+   - Sem achados nos 2 eixos: `Alvo:`, `Rodada:`, `Modelos:`, `O que a mudança faz:`, `Sem achados. Pode entregar.`, `Fluxos rastreados:`, `Descartados:`, `Da base:` e `Aceitos:` quando houver e 1 linha com o que foi verificado.
    - Com `Veredito: corrija ...` antes da rodada 3, ofereça `/ajustar` com os números do veredito.
+   - Com `Veredito: pode entregar.`, ou com os achados abertos aceitos pelo usuário, oriente o usuário a executar `/decidir` depois do briefing de PR.
    - **Limite de rodadas:** Na rodada 3 com `Veredito: corrija ...`, não ofereça `/ajustar`. Liste os achados abertos por nível e faça uma pergunta ao usuário: aceitar os abertos, com o motivo, e entregar; fazer mais uma rodada; ou voltar a `/especificar` ou `/planejar`. Três rodadas sem convergir indicam, em geral, uma Spec ou um desenho errado. Com mais uma rodada, repita a pergunta no fim de cada rodada seguinte.
    - Com `[BLOCKER]`, entregue o relatório completo, não execute as etapas 7 e 8 e pergunte ao usuário como seguir.
 7. **Fato de segurança:** Identifique o único fato que torna a mudança segura (ex.: "a migração só adiciona uma coluna que aceita nulo"). Prove-o com um teste ou um script que executa o código real. Sem prova, escreva `não provado`.
@@ -137,7 +139,7 @@ Revise como o desenvolvedor que recebe o alerta quando a mudança quebra. Em cad
    - **Prova de Execução (`[measured]`):** resumo do portão completo de `verification`.
 
 ## 4. No Claude Code
-Use o agente customizado `revisor`, com `model: inherit` e as ferramentas `Read, Grep, Glob, Bash`.
+Use o agente customizado `revisor`, com `model: inherit` e as ferramentas `Read, Grep, Glob, Bash`. O template do implementador usa Sonnet 5.5. Se o principal também roda Sonnet, passe outro modelo (ex.: `opus`) no parâmetro `model` da delegação. Em outros ambientes, use um modelo de outro fornecedor quando o mecanismo de subagentes o oferece.
 
 1. Copie o [template](assets/revisor.md) para `.claude/agents/revisor.md` na raiz do projeto consumidor. Se o arquivo já existe, preserve as customizações.
 2. Instale `deep-modules`, `tdd-seams` e `ste100-clean-code` para o Claude Code. O campo `skills` do template pré-carrega essas disciplinas.
@@ -174,6 +176,7 @@ Fonte: [subagentes do Claude Code](https://code.claude.com/docs/en/sub-agents).
 | "O marcador desliga o verificador numa linha só; não é achado." | **Proibido.** O marcador novo é suspeita de verificador enfraquecido. Remova-o, rode o verificador e mostre o erro. |
 | "Esta correção vale uma regra rígida para sempre." | **Proibido** sem as 3 condições da etapa 5.9. Uma regra a mais trava código correto e vira ruído. |
 | "Não há subagente; reviso aqui e entrego como revisão normal." | **Proibido.** Avise, ofereça uma sessão nova e escreva `Independência: mesmo contexto`. |
+| "O revisor usa o mesmo modelo do implementador; é mais simples." | **Proibido** quando há outro modelo disponível. O mesmo modelo repete os mesmos pontos cegos. Sem outro modelo, escreva `Independência: mesmo modelo`. |
 | "Uso um `fork` ou o revisor da rodada anterior; ele já conhece o código." | **Proibido.** Os dois herdam contexto. Use um revisor novo. |
 | "O revisor do eixo Spec falhou; o eixo está sem achados." | **Proibido.** Um revisor que falha não revisou. Dispare um novo; na segunda falha, marque `não verificado`. |
 | "O achado aceito apareceu de novo; numero outra vez." | **Proibido.** Ele só volta com um caso concreto novo que o motivo do aceite não cobre. |
@@ -184,6 +187,7 @@ Fonte: [subagentes do Claude Code](https://code.claude.com/docs/en/sub-agents).
 - `[measured]` Relatório com `Alvo:` e `Rodada:`, eixos em seções próprias, sem edição do código do alvo.
 - `[measured]` Guarda do ambiente de teste antes da primeira prova, com as conexões lidas.
 - `[measured]` Revisores novos, cada um na sua worktree, com o diff em arquivo; ou a linha `Independência: mesmo contexto`.
+- `[measured]` Linha `Modelos:` no relatório, com um modelo de revisor diferente do modelo do implementador, ou a linha `Independência: mesmo modelo`.
 - `[measured]` Mapa de Fluxos por busca; status de cada arquivo e Fluxo nos 2 eixos.
 - `[measured]` Consolidação concluída antes do relatório: cada prova reexecutada na worktree limpa e na base, lacunas devolvidas, achados propagados aos consumidores do mesmo valor e divergências resolvidas.
 - `[measured]` Um só relatório com todos os achados provados da rodada, também com `[BLOCKER]`, e com `Descartados:` e `Da base:`.

@@ -20,6 +20,7 @@ Use este formato em `docs/agents/projeto.md` ou no destino existente. Os marcado
 - Executor: {{local, contêiner, wrapper do projeto ou outro}}.
 - Perfis de stack: {{`laravel`, ou `nenhum`; as skills leem o perfil em `references/` só quando esta linha o registra}}.
 - URL local: {{URL existente, ou não aplicável}}.
+- Feature flag: {{biblioteca, serviço ou tabela do projeto, com o comando ou a Costura que liga a flag; ou ausente}}.
 
 | Operação | Comando ou ferramenta | Estado da prova |
 | --- | --- | --- |
@@ -47,6 +48,8 @@ Use este formato em `docs/agents/projeto.md` ou no destino existente. Os marcado
 | Protocolos | local | {{pasta}} | {{por feature}} |
 | Evidências | local | {{pasta durável}} | {{nome <domínio>/<feature>/<id-da-sub-feature>.<extensão>, sem data; política de versionamento; sem segredos}} |
 | Mapa de Features | local | {{pasta; docs/features/ como sugestão}} | {{criado por /mapear; atualizar o Arquivo de Feature no mesmo diff da mudança de comportamento}} |
+| Registro de Impossíveis | local | {{arquivo; IMPOSSIBLE.md na raiz como sugestão}} | {{gravado por /decidir; 1 entrada por tentativa que falhou, com a data da próxima tentativa}} |
+| Métricas de Entrega | local | {{arquivo; docs/agents/metricas.md como sugestão}} | {{gravado por /decidir; 1 linha por entrega}} |
 
 ## Acesso ao tracker
 - Ferramenta: {{conector ou CLI real disponível; omita se tudo for local}}.
