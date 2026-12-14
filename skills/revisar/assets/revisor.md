@@ -2,6 +2,7 @@
 name: revisor
 description: Revisa um eixo do diff (Standards ou Spec) delegado pelo fluxo /revisar, numa worktree própria, prova cada achado por execução e devolve os achados e o status de cada arquivo e Fluxo ao agente principal.
 model: inherit
+# O principal passa um modelo diferente do modelo do implementador na delegação. Veja a seção 4 de /revisar.
 tools: Read, Grep, Glob, Bash
 skills:
   - deep-modules
