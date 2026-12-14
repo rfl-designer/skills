@@ -23,7 +23,7 @@ Parar o trabalho num ponto seguro e gravar uma nota de handoff. Um agente novo, 
 - **Grave a nota fora do repositório:** Use o diretório temporário do sistema (`$TMPDIR`, senão `/tmp`).
 
 ## 3. Processo
-1. **Fronteira:** Conclua ou desfaça o passo atual. Remova a instrumentação temporária (`dd`, `dump`, `Log::debug`) ou registre na nota onde ela está.
+1. **Fronteira:** Conclua ou desfaça o passo atual. Remova a instrumentação temporária (logs e despejos de valores) ou registre na nota onde ela está.
 2. **Estado do repositório:** Execute `git status`, `git branch --show-current` e `git log --oneline -5`. Aplique o modo pausa de `verification`: registre resultados existentes e o estado que cobrem; marque os invalidados como `desatualizado`. Não execute a suíte completa apenas para pausar.
 3. **Foco:** Se o usuário passou argumento, use-o como foco da próxima sessão e corte da nota o que não serve a esse foco.
 4. **Nota:** Normalize a branch para um nome de arquivo (troque `/` e caracteres especiais por `-`). Grave `$TMPDIR/handoff-<branch>-<AAAA-MM-DD>.md` com estas seções, nesta ordem:

@@ -14,7 +14,7 @@ O agente principal coordena os tickets planejados e delega cada Fatia Vertical c
 
 ## 2. Regras Inegociáveis
 - **Exija tickets planejados:** A unidade de trabalho é o ticket. A Spec dá o contexto. Se o usuário der uma Spec sem tickets, não implemente e não crie tickets. Informe a falta de tickets e recomende `/planejar`.
-- **Carregue as disciplinas de modelo:** Aplique rigorosamente `deep-modules`, `tdd-seams`, `verification` e `ste100-clean-code`.
+- **Carregue as disciplinas de modelo:** Aplique `deep-modules`, `tdd-seams`, `verification` e `ste100-clean-code`.
 - **Siga o ciclo Red-Green-Refactor:** Escreva o teste falhando antes de escrever o código de produção da fatia.
 - **Delegue a fatia inteira:** O mesmo implementador escreve o teste, confirma RED, implementa GREEN e refatora. Não separe teste e produção entre agentes. O principal mantém a coordenação; não configure esta skill inteira com `context: fork`.
 - **Proteja a janela de contexto ao delegar:** Passe ponteiros e um contrato curto de execução, sem o histórico bruto do chat. Cada agente precisa carregar as disciplinas de modelo; não presuma que herdou as skills do principal.

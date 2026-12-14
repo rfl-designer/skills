@@ -27,7 +27,7 @@ Extrair os requisitos reais da funcionalidade através de uma entrevista estrutu
 2. **Mapeamento de Lacunas:** Liste mentalmente os pontos cegos nos 5 eixos:
    - **Domínio e Estado:** Quais Enums, transições de estado ou invariantes existem?
    - **Fronteira:** Quais valores o cliente controla e não pode alterar? Onde a entrada é validada?
-   - **Autorização:** Qual `Policy` ou Gate controla o acesso (`$this->authorize()`)?
+   - **Autorização:** Qual regra de autorização controla o acesso, e onde o código a chama?
    - **Costura pública:** Qual interface pública já existe, quais dados recebe e quais transações ocorrem? Justifique nova Action/DTO apenas quando necessários.
    - **Efeitos Colaterais:** Há disparo de Jobs, Events, notificações ou chamadas externas?
 3. **Ciclo de Entrevista (1 por vez):** Faça a pergunta de maior impacto primeiro, incluindo sua recomendação técnica.
@@ -40,7 +40,7 @@ Extrair os requisitos reais da funcionalidade através de uma entrevista estrutu
    - Atualize o glossário configurado com os termos de domínio acordados.
    - Para cada decisão que passa nos 3 critérios, ofereça um ADR na pasta configurada (`docs/adr/NNNN-slug.md` como fallback) com Contexto, Decisão, Alternativas Rejeitadas e Consequências.
    - Se o setup ainda não criou as pastas, crie-as ao gravar o primeiro conteúdo. Crie o glossário configurado apenas quando houver termos para registrar.
-5. **Fechamento:** Ao atingir 95% de clareza em todos os ramos, resuma os pontos decididos em até 10 linhas, com a data-alvo quando houver, e instrua o usuário a rodar `/especificar`.
+5. **Fechamento:** Quando cada ramo da árvore tem uma decisão ou foi recusado, resuma os pontos decididos em até 10 linhas, com a data-alvo quando houver, e instrua o usuário a rodar `/especificar`.
 
 ## 4. Racionalizações Proibidas (Anti-Atalho)
 | Desculpa do Agente | Regra Correta |
