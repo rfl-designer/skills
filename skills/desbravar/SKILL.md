@@ -12,7 +12,7 @@ Leia a configuração apontada nas instruções do projeto; sem ponteiro, procur
 ## 1. Objetivo
 Uma ideia solta é grande demais para uma sessão de agente, e o caminho até o fim ainda não está visível. `/desbravar` encontra esse caminho; ele não constrói o resultado. A skill desenha o caminho como uma **Carta** no rastreador de Tickets configurado. Depois, resolve os **Tickets de Decisão** da Carta, um por sessão, até nenhuma decisão faltar antes da execução.
 
-Use `/alinhar` quando o pedido cabe numa sessão. Use `/desbravar` quando a entrevista mostra decisões que dependem de pesquisa, de protótipo ou de trabalho manual, ou quando o esforço precisa de mais de uma sessão.
+Use `/alinhar` quando o pedido cabe numa sessão e todas as decisões já têm pergunta precisa. Use `/desbravar` quando o esforço precisa de mais de uma sessão, ou quando há Neblina: decisões que ainda não têm pergunta precisa.
 
 ## 2. Termos
 - **Destino:** o que o fim da Carta entrega. Por exemplo: uma Spec para `/especificar`, uma decisão travada antes de `/planejar`, ou uma mudança no lugar, como uma migração de estrutura de dados. O Destino fixa o escopo.
@@ -23,9 +23,9 @@ Use `/alinhar` quando o pedido cabe numa sessão. Use `/desbravar` quando a entr
 - **Neblina:** as decisões que você vê chegar, mas não consegue ainda escrever como pergunta precisa. A seção `Ainda não especificado` da Carta guarda a Neblina.
 
 ## 3. Regras Inegociáveis
-- **Planeje, não execute:** Cada ticket resolve uma decisão. A Carta termina quando nenhuma decisão falta antes da execução. A vontade de fazer o trabalho mostra, em geral, a borda da Carta: é a hora da passagem para `/especificar` ou `/planejar`. Só a seção `Notas` da Carta pode autorizar execução dentro da Carta.
+- **Planeje, não execute:** Cada ticket resolve uma decisão. A Carta termina quando nenhuma decisão falta antes da execução. A vontade de fazer o trabalho mostra, em geral, a borda da Carta: é a hora da passagem para a próxima skill do Destino (Modo B, passo 6). Só a seção `Notas` da Carta pode autorizar execução dentro da Carta.
 - **Resolva um ticket por sessão:** Nunca resolva mais de um ticket na mesma sessão. Os tickets `pesquisa` são a exceção: subagentes os resolvem em paralelo.
-- **Reivindique antes de trabalhar:** A primeira escrita da sessão é a atribuição do ticket. Outras sessões podem editar a Carta ao mesmo tempo.
+- **Reivindique antes de trabalhar:** No Modo B, a primeira escrita da sessão é a atribuição do ticket. No Modo A, o subagente de um ticket `pesquisa` atribui o ticket antes de trabalhar. Outras sessões podem editar a Carta ao mesmo tempo.
 - **Chame pelo nome:** Em todo texto para o humano, cite a Carta e os tickets pelo título, com o link dentro do título. Nunca escreva só `#42, #43, #44`.
 - **Guarde cada decisão num só lugar:** A decisão fica no ticket, no comentário de resolução. A Carta só dá o resumo em 1 linha e o link.
 - **Use o bloqueio nativo do rastreador:** O bloqueio nativo mostra a Frente na interface do rastreador. Use uma linha `Bloqueado por:` no corpo só quando o rastreador não tem bloqueio nativo.
@@ -40,7 +40,7 @@ Cada ticket é **com humano** ou **sem humano**.
 |---|---|---|
 | `desbravar:pesquisa` | Sem humano | Um subagente novo lê documentação, APIs de terceiros ou bases de conhecimento e traz o fato de que uma decisão depende. Ele prefere fontes primárias e cita cada fonte. Use quando o conhecimento está fora do repositório. |
 | `desbravar:prototipo` | Com humano | Siga `/prototipar`: leia o `SKILL.md` de `prototipar`, instalado ao lado desta skill. Use quando a pergunta principal é "como deve ficar" ou "como deve funcionar". Ligue o protótipo ao ticket como ativo. |
-| `desbravar:entrevista` | Com humano | O caso padrão. Siga a entrevista em rodadas, o glossário e os ADRs de `/alinhar`: leia o `SKILL.md` de `alinhar`, instalado ao lado desta skill. No fim, registre a resolução no ticket, não mande para `/especificar`. |
+| `desbravar:entrevista` | Com humano | O caso padrão. Siga a entrevista em rodadas, o glossário e os ADRs de `/alinhar`: leia o `SKILL.md` de `alinhar`, instalado ao lado desta skill. O escopo é a pergunta do ticket: os 5 eixos, o Fechamento e a Prova de `/alinhar` não valem. No fim, registre a resolução no ticket, não mande para `/especificar`. |
 | `desbravar:tarefa` | Com ou sem humano | Trabalho manual que precisa acontecer antes de uma decisão: criar uma conta para avaliar uma API, dar acesso, mover dados para ver a forma deles. É o único tipo que faz, em vez de decidir. Faça sozinho quando puder; senão, dê ao humano uma lista de passos exata. A resolução registra o que foi feito e os fatos que os tickets seguintes usam, como a localização da credencial (nunca o valor), URLs novas e contagens. |
 
 As labels `desbravar:` são as únicas labels da Carta e dos tickets. Nunca use uma label de fila de implementação: os tickets são decisões, não trabalho de implementação.
@@ -96,7 +96,7 @@ Há dois modos.
 4. **Confirme o alvo:** Antes da primeira escrita no rastreador, mostre o repositório ou a pasta de destino e as labels que faltam. Peça o sim do usuário para criar as labels ausentes.
 5. **Crie a Carta:** Preencha `Destino` e `Notas`, deixe `Decisões até agora` vazia e escreva a Neblina em `Ainda não especificado`.
 6. **Crie os tickets que você já consegue especificar,** como filhos da Carta. Depois, numa segunda passagem, ligue os bloqueios: uma issue precisa de id antes de outra a citar. Escreva as referências cruzadas nessa passagem, com ids reais. Um marcador como `#<n>` liga a uma issue sem relação.
-7. **Dispare as pesquisas:** Para cada ticket `pesquisa` novo, delegue a um subagente novo, sem o histórico do chat. Os subagentes trabalham em paralelo. Cada um grava os achados como a [referência](references/rastreadores.md#pesquisa) manda, comenta a resolução no ticket e o fecha. Sem subagentes, deixe os tickets `pesquisa` na Frente para sessões futuras.
+7. **Dispare as pesquisas:** Para cada ticket `pesquisa` novo, delegue a um subagente novo, sem o histórico do chat. Os subagentes trabalham em paralelo. Cada um atribui o seu ticket, grava os achados como a [referência](references/rastreadores.md#pesquisa) manda, comenta a resolução no ticket e o fecha. Sem subagentes, deixe os tickets `pesquisa` na Frente para sessões futuras.
 8. **Pare:** Desenhar a Carta é o trabalho de uma sessão. Ela não resolve nenhum ticket com humano. Mostre a Carta pelo nome e a Frente pelos títulos.
 
 ### Modo B: Percorrer a Carta (`/desbravar <link ou número da Carta> [ticket]`)
