@@ -17,7 +17,7 @@ Extrair os requisitos reais da funcionalidade através de uma entrevista estrutu
 - **Pergunte em rodadas:** Modele a entrevista como uma árvore de decisão. A **Frente da entrevista** é o conjunto das decisões com todos os pré-requisitos já decididos. Faça todas as perguntas da Frente numa só mensagem, numeradas. Depois, espere as respostas antes da rodada seguinte.
 - **Adie a pergunta dependente:** Uma pergunta cuja resposta depende de outra pergunta aberta na mesma rodada vai para uma rodada posterior. Nunca adivinhe uma resposta para adiantar uma pergunta.
 - **Ofereça sempre uma recomendação:** Em cada pergunta, apresente a opção recomendada segundo as convenções da stack do projeto e da arquitetura `deep-modules`. Escreva a pergunta de modo que "sim" aceite a recomendação.
-- **Resolva caminhos de domínio:** Use o glossário e a pasta de ADRs configurados. `GLOSSARY.md` e `docs/adr/` abaixo são defaults, não diretórios adicionais.
+- **Resolva caminhos de domínio:** Use o glossário e a pasta de ADRs configurados. Sem configuração, use `GLOSSARY.md` na raiz e `docs/adr/`. Esses caminhos são defaults, não diretórios adicionais.
 - **Sincronize o vocabulário:** Sempre que surgir um conceito novo ou ambíguo, defina o termo no glossário configurado (ou proponha sua criação no caminho configurado).
 - **Investigue o problema antes da solução:** O código pode mostrar que o problema não existe, que ele já tem solução parcial ou que há uma abordagem melhor. Diga isso antes da primeira pergunta, com o caminho do arquivo.
 - **Ofereça o ramo de ambição, sem impor:** Quando o pedido é grande, adiado ou tem uma estimativa longa, ofereça o ramo Ambição e Restrições do passo 3. Em pedidos pequenos, não o ofereça.
@@ -29,8 +29,8 @@ Extrair os requisitos reais da funcionalidade através de uma entrevista estrutu
    - **Domínio e Estado:** Quais Enums, transições de estado ou invariantes existem?
    - **Fronteira:** Quais valores o cliente controla e não pode alterar? Onde a entrada é validada?
    - **Autorização:** Qual regra de autorização controla o acesso, e onde o código a chama?
-   - **Costura pública:** Qual interface pública já existe, quais dados recebe e quais transações ocorrem? Justifique nova Action/DTO apenas quando necessários.
-   - **Efeitos Colaterais:** Há disparo de Jobs, Events, notificações ou chamadas externas?
+   - **Costura pública:** Qual interface pública já existe, quais dados recebe e quais transações ocorrem? Justifique uma Costura ou um contrato de dados novos só quando necessários.
+   - **Efeitos Colaterais:** Há disparo de trabalhos em fila, eventos, notificações ou chamadas externas?
 3. **Ciclo de Entrevista em rodadas:** Calcule a Frente da entrevista. Faça todas as perguntas dela numa só mensagem, da pergunta de maior impacto para a de menor impacto. Use este formato:
 
    ```
@@ -57,7 +57,7 @@ Extrair os requisitos reais da funcionalidade através de uma entrevista estrutu
    - Atualize o glossário configurado com os termos de domínio acordados.
    - Para cada decisão que passa nos 3 critérios, ofereça um ADR na pasta configurada (`docs/adr/NNNN-slug.md` como fallback) com Contexto, Decisão, Alternativas Rejeitadas e Consequências.
    - Se o setup ainda não criou as pastas, crie-as ao gravar o primeiro conteúdo. Crie o glossário configurado apenas quando houver termos para registrar.
-5. **Fechamento:** Quando cada ramo da árvore tem uma decisão ou foi recusado, resuma os pontos decididos em até 10 linhas, com a data-alvo quando houver, e instrua o usuário a rodar `/especificar`.
+5. **Fechamento:** Quando cada ramo da árvore tem uma decisão ou foi recusado, resuma só os pontos decididos, um por linha, com a data-alvo quando houver, e instrua o usuário a rodar `/especificar`.
 
 ## 4. Racionalizações Proibidas (Anti-Atalho)
 | Desculpa do Agente | Regra Correta |
