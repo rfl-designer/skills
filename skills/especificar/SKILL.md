@@ -30,13 +30,15 @@ Congelar as decisões de produto e os contratos técnicos (Fronteira, dados de e
    - **2. Vocabulário de Domínio** (enumerações e termos do glossário configurado).
    - **3. Fronteira do Sistema:** O ponto de entrada (handler HTTP, componente de UI, comando ou job), a validação da entrada, cada valor que o cliente controla e não pode alterar, e a regra de autorização.
    - **4. Módulo Profundo e Costura (Seam):** Costura pública existente ou proposta, dados de entrada, retorno e invariantes. Justifique Costura ou contrato de dados novos, ou o uso de CRUD simples na Fronteira. Escreva em lista, não em código.
-     - **Máquina de estados, quando há estado:** responda às 6 perguntas, em lista:
+     - **Máquina de estados, quando há estado:** responda às 6 perguntas, em lista. Dê a cada item um id curto e estável, sem espaços (ex.: `pago-ate-total`). O id vira a parte do modelo e a linha do registro de propriedades de `verification`:
        1. **Estado:** os valores possíveis e onde ficam gravados.
        2. **Transições:** cada mudança permitida, com o evento que a dispara.
        3. **Pré-condições:** o que deve ser verdade antes de cada transição.
        4. **Pós-condições:** o que é verdade depois de cada transição.
        5. **Invariantes:** o que é sempre verdade, em qualquer estado.
        6. **Liveness:** o estado final que o fluxo sempre alcança, e o que acontece quando um passo nunca chega (timeout, nova tentativa).
+       - Em cada transição com um valor, liste os valores que o modelo tenta: zero, um negativo, uma fração e um valor acima de cada limite. Diga o que a Costura faz com cada um.
+       - Diga como a Costura recusa um passo proibido: exceção, ou o estado igual.
      - Quando 2 processos podem disparar a mesma transição (job, webhook, nova tentativa, duplo clique), recomende ao usuário a skill `investigar-maquinas-de-estado`, se ela está instalada. Ela modela a máquina em TLA+ e procura contraexemplos antes do código. Sem a skill, registre a transição concorrente no Plano de Testes como teste de 2 execuções.
    - **5. Plano de Testes na Costura:** Cenários testados na Costura escolhida e na Fronteira; navegador quando houver comportamento de UI.
    - **6. Fora de Escopo:** Itens excluídos desta entrega.

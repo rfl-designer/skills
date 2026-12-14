@@ -143,7 +143,7 @@ O agente carrega estas skills quando a tarefa exige.
 | --- | --- |
 | `deep-modules` | Costuras existentes e módulos profundos; Costura e contrato de dados novos quando úteis, CRUD simples quando suficiente. Estado inválido impossível de escrever, validação só na entrada, estado do cliente sem confiança, operação repetível e um só escritor. |
 | `tdd-seams` | TDD nas Costuras e nas Fronteiras, sem mocks da persistência, com testes de arquitetura quando a stack os tem. Apaga o teste que passa com a Costura vazia. Depois de 2 correções com a mesma premissa sem GREEN, prova a premissa antes da 3ª. |
-| `verification` | Feedback rápido e portão completo antes da entrega: formatação, análise estática, testes, qualidade dos testes e navegador. Mede mutação e CRAP < 10 nos arquivos do diff. É a única fonte da ordem do portão. Cada evidência tem destino e validade; o artefato tem nome estável e a condução nova o substitui. |
+| `verification` | Feedback rápido e portão completo antes da entrega: formatação, análise estática, propriedades, testes, qualidade dos testes e navegador. Verifica as máquinas de estado da Spec com um modelo que visita todos os estados e chama o código real (motor PHP e JS), e mantém um registro que mostra a propriedade cujo código mudou. Mede mutação e CRAP < 10 nos arquivos do diff. É a única fonte da ordem do portão. Cada evidência tem destino e validade; o artefato tem nome estável e a condução nova o substitui. |
 | `leitura-independente` | Um Leitor novo lê o rascunho da Spec ou dos tickets antes da gravação: Paráfrase, Prontidão e resolução de cada achado com o usuário. |
 | `ste100-clean-code` | Escrita técnica ASD-STE100 em português, sem comentários narrativos. O corpo do commit diz por que mudou e como você provou. |
 
@@ -163,7 +163,7 @@ O texto de cada skill usa só termos neutros: Costura, Fronteira, contrato de da
 | --- | --- | --- |
 | `deep-modules` | [laravel.md](skills/deep-modules/references/laravel.md) | `strict_types`, Action e DTO, `#[Locked]`, PHPStan, idempotência e travas. |
 | `tdd-seams` | [laravel.md](skills/tdd-seams/references/laravel.md) | Pest, `Livewire::test()`, Factories, fakes e Arch Tests. |
-| `verification` | [laravel.md](skills/verification/references/laravel.md) | Pint com Blade, PHPStan, Pest, mutação, Clover e Pest Agent. |
+| `verification` | [laravel.md](skills/verification/references/laravel.md) | Pint com Blade, PHPStan, Pest, motor de propriedades no Pest, mutação, Clover e Pest Agent. |
 | `/revisar` | [laravel.md](skills/revisar/references/laravel.md) | Guarda do ambiente de teste, worktrees com `vendor/`, suspeitas e provas. |
 | `/conduzir` | [laravel.md](skills/conduzir/references/laravel.md) | Comandos da guarda do banco. |
 | `/mapear` | [inventario-laravel.md](skills/mapear/references/inventario-laravel.md) | Comando de cada fonte do inventário. |
@@ -177,7 +177,8 @@ Numa stack sem perfil, `/setup` grava os comandos na tabela `Execução e verifi
 - Recomendado: formatador e analisador estático. Sem eles, `verification` registra a etapa como `não verificado`.
 - Opcional, para a qualidade dos testes: medição de cobertura, ferramenta de mutação e um relatório Clover com complexidade por método. Sem eles, `verification` registra mutação e CRAP como `não verificado`.
 - Recomendado: uma ferramenta de navegador, como o Playwright, para a verificação da interface.
-- Python 3 para os scripts do pacote: o conferidor do mapa, o cálculo de CRAP e o diagrama de slice.
+- Opcional, para as propriedades: PHP 8.1+ para o motor PHP, ou Node 18+ para o motor JS. Numa stack sem motor, `verification` usa o teste de propriedade da stack ou registra `não verificado`.
+- Python 3 para os scripts do pacote: o conferidor do mapa, o cálculo de CRAP, o registro de propriedades e o diagrama de slice.
 
 Os requisitos de um projeto Laravel estão no [perfil de `verification`](skills/verification/references/laravel.md).
 
@@ -195,13 +196,14 @@ Esta versão muda nomes e formatos. Num projeto que usa a versão anterior:
 
 Durante a edição, execute testes focados e verificadores do escopo afetado. Antes de commit, PR ou entrega de código, aplique o portão completo de `verification`. Ao pausar, registre o estado das provas sem repetir a suíte por rotina. Mudanças só de documentação usam os verificadores do pacote.
 
-Valide o pacote com Python 3.10+ e Node 18+. Sem Node, o teste do núcleo do diagrama de `/diagramar-slice` fica pulado:
+Valide o pacote com Python 3.10+, Node 18+ e PHP 8.1+. Sem Node, os testes do núcleo do diagrama de `/diagramar-slice` e do motor JS ficam pulados. Sem PHP, os testes do motor PHP ficam pulados:
 
 ```bash
 python3 -m pip install -r requirements-dev.txt
 python3 scripts/validate_skills.py
 python3 -m unittest discover -s tests -v
 python3 skills/mapear/scripts/conferir-mapa.py skills/mapear/references/exemplo
+php skills/verification/assets/propriedades/exemplo-pedido.php
 ```
 
 Os [cenários de avaliação](evals/cenarios.md) verificam decisões do agente. Validação estrutural não comprova eficácia; registre execução e comparação com a versão anterior antes de alegar melhoria.

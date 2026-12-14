@@ -37,7 +37,7 @@ Transformar uma Especificação (Spec) aprovada em tickets pequenos de Fatias Ve
    - **Objetivo, não roteiro:** O ticket fixa o contrato (tabela, coluna, assinatura, regra de erro) e o critério de aceite. Ele não lista os passos internos da implementação.
    - **Bloqueado por:** `#ID` ou `Nenhum`.
    - **Ponteiros de Contexto:** Caminhos exatos dos arquivos a criar ou modificar.
-   - **Critério de Aceite em teste:** Qual teste da Costura escolhida e da Fronteira comprovará a fatia.
+   - **Critério de Aceite em teste:** Qual teste da Costura escolhida e da Fronteira comprovará a fatia. Quando a fatia toca uma máquina de estados da Spec, cite também o modelo de propriedades e os ids que ela cobre. O ticket diz se a fatia cria ou atualiza linhas do registro de propriedades.
 4. **Leitura Independente:** Aplique `leitura-independente` no modo Tickets, com a Spec aprovada. Grave o rascunho dos tickets num arquivo temporário fora do repositório e delegue a leitura a um Leitor novo. Mostre a Paráfrase e os achados ao usuário. Continue só depois da resposta dele.
 5. **Destino e Gravação:** Use o destino de Tickets registrado, mantendo o vínculo com a Spec mesmo em sistemas diferentes. Só quando faltar escolha, pergunte entre:
    - **Opção 1:** Markdown local (ex.: `docs/tickets/<spec>/NN-slug.md`).

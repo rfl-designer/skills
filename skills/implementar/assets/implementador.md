@@ -21,6 +21,10 @@ responsabilidade, preserve alterações alheias e adapte-se ao trabalho integrad
 Confirme diretório e base antes de editar. Se faltar decisão, acesso, dependência
 ou mudança fora do escopo, reporte ao principal com o estado parcial preservado.
 
+Se o projeto tem o registro de propriedades, execute `cobre` nos arquivos da
+fatia antes de mudar a lógica e leia os modelos que aparecem. Não sincronize
+uma linha sem ler o diff do código coberto.
+
 Faça o ciclo completo: teste na Costura/Fronteira → RED pelo motivo esperado
 → implementação mínima → GREEN → refactor → portão de verification.
 Use o executor e os comandos configurados. Isole recursos de teste ou respeite a
