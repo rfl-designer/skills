@@ -1,6 +1,6 @@
 ---
 name: alinhar
-description: Conduz entrevista pré-código (1 pergunta por vez), atualiza o vocabulário no glossário configurado e registra decisões difíceis de reverter em ADRs. Use quando o usuário digitar /alinhar.
+description: Conduz entrevista pré-código em rodadas de perguntas numeradas, atualiza o vocabulário no glossário configurado e registra decisões difíceis de reverter em ADRs. Use quando o usuário digitar /alinhar.
 disable-model-invocation: true
 ---
 
@@ -10,12 +10,13 @@ disable-model-invocation: true
 Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, pergunte só pelas escolhas necessárias ausentes e ofereça `/setup` uma vez, sem bloquear a tarefa.
 
 ## 1. Objetivo
-Extrair os requisitos reais da funcionalidade através de uma entrevista estruturada (uma pergunta por vez) e alinhar os termos de negócio no glossário configurado antes de escrever código. Registrar em ADR as decisões que um leitor futuro não entenderá sem contexto.
+Extrair os requisitos reais da funcionalidade através de uma entrevista estruturada em rodadas e alinhar os termos de negócio no glossário configurado antes de escrever código. Registrar em ADR as decisões que um leitor futuro não entenderá sem contexto.
 
 ## 2. Regras Inegociáveis
 - **Leia o código antes de perguntar:** Se o schema, um modelo, uma Costura ou um componente de UI já responder à dúvida, inspecione os arquivos em silêncio. Nunca pergunte ao humano o que o repositório já informa.
-- **Faça apenas uma pergunta por mensagem:** Percorra a árvore de decisão um ramo por vez.
-- **Ofereça sempre uma recomendação:** Em cada pergunta, apresente a opção recomendada segundo as convenções da stack do projeto e da arquitetura `deep-modules`.
+- **Pergunte em rodadas:** Modele a entrevista como uma árvore de decisão. A **Frente da entrevista** é o conjunto das decisões com todos os pré-requisitos já decididos. Faça todas as perguntas da Frente numa só mensagem, numeradas. Depois, espere as respostas antes da rodada seguinte.
+- **Adie a pergunta dependente:** Uma pergunta cuja resposta depende de outra pergunta aberta na mesma rodada vai para uma rodada posterior. Nunca adivinhe uma resposta para adiantar uma pergunta.
+- **Ofereça sempre uma recomendação:** Em cada pergunta, apresente a opção recomendada segundo as convenções da stack do projeto e da arquitetura `deep-modules`. Escreva a pergunta de modo que "sim" aceite a recomendação.
 - **Resolva caminhos de domínio:** Use o glossário e a pasta de ADRs configurados. `GLOSSARY.md` e `docs/adr/` abaixo são defaults, não diretórios adicionais.
 - **Sincronize o vocabulário:** Sempre que surgir um conceito novo ou ambíguo, defina o termo no glossário configurado (ou proponha sua criação no caminho configurado).
 - **Investigue o problema antes da solução:** O código pode mostrar que o problema não existe, que ele já tem solução parcial ou que há uma abordagem melhor. Diga isso antes da primeira pergunta, com o caminho do arquivo.
@@ -30,8 +31,24 @@ Extrair os requisitos reais da funcionalidade através de uma entrevista estrutu
    - **Autorização:** Qual regra de autorização controla o acesso, e onde o código a chama?
    - **Costura pública:** Qual interface pública já existe, quais dados recebe e quais transações ocorrem? Justifique nova Action/DTO apenas quando necessários.
    - **Efeitos Colaterais:** Há disparo de Jobs, Events, notificações ou chamadas externas?
-3. **Ciclo de Entrevista (1 por vez):** Faça a pergunta de maior impacto primeiro, incluindo sua recomendação técnica.
-   - **Ramo opcional Ambição e Restrições:** Quando o usuário aceita o ramo, faça estas perguntas antes dos 5 eixos, 1 por vez:
+3. **Ciclo de Entrevista em rodadas:** Calcule a Frente da entrevista. Faça todas as perguntas dela numa só mensagem, da pergunta de maior impacto para a de menor impacto. Use este formato:
+
+   ```
+   ❓ **P1** - **<título da pergunta>**: <corpo da pergunta, com as opções quando existem>
+
+   ➡️ <sua recomendação>
+
+   ---
+
+   ❓ **P2** - **<título da pergunta>**: <corpo da pergunta>
+
+   ➡️ <sua recomendação>
+   ```
+
+   - O usuário pode responder por número (`P1 sim; P2 opção B`). Uma pergunta sem resposta continua aberta e volta na rodada seguinte.
+   - Cada resposta muda a árvore: as decisões novas abrem perguntas que dependiam delas. Calcule a Frente de novo e faça a rodada seguinte.
+   - Quando uma pergunta precisa de um fato do repositório, busque o fato antes da rodada. Os fatos são seu trabalho; as decisões são do usuário.
+   - **Ramo opcional Ambição e Restrições:** Quando o usuário aceita o ramo, faça estas perguntas antes dos 5 eixos. A pergunta 2 usa a resposta da pergunta 1, então ela vai para a rodada seguinte:
      1. Qual é a estimativa atual?
      2. Divida a estimativa por 30. O que precisa ser verdade para entregar nessa data?
      3. Qual restrição ninguém questionou? Procure em verificação, coordenação, aprovações e dependências externas.
@@ -45,7 +62,8 @@ Extrair os requisitos reais da funcionalidade através de uma entrevista estrutu
 ## 4. Racionalizações Proibidas (Anti-Atalho)
 | Desculpa do Agente | Regra Correta |
 |---|---|
-| "Vou fazer 5 perguntas de uma vez para economizar tempo." | **Proibido.** Faça apenas 1 pergunta por vez para não sobrecarregar a decisão. |
+| "Vou fazer só 1 pergunta por mensagem, por segurança." | **Proibido.** Faça todas as perguntas da Frente da entrevista na mesma rodada. Uma pergunta por vez gasta uma volta para cada decisão independente. |
+| "Vou perguntar tudo de uma vez, inclusive o que depende de outra resposta." | **Proibido.** Uma pergunta que depende de outra pergunta aberta vai para a rodada seguinte. |
 | "O requisito parece óbvio, já vou gerar a migração e o componente." | **Proibido.** `/alinhar` não escreve código de produção. Conclua a entrevista primeiro. |
 | "Vou perguntar ao usuário quais colunas existem na tabela `users`." | **Proibido.** Leia o schema e o modelo diretamente. |
 | "O usuário pediu a feature; não preciso conferir se o problema existe." | **Proibido.** Investigue antes de perguntar. O código pode mostrar que o problema não existe. |
@@ -59,4 +77,5 @@ Antes de encerrar `/alinhar`, confirme com rótulo explícito:
 - `[measured]` ADRs gravados por caminho, ou a declaração de que nenhuma decisão passou nos 3 critérios.
 - `[measured]` A confirmação de que o problema existe no código, com o caminho, ou a declaração de que o problema é novo.
 - `[measured]` Data-alvo e restrições registradas no resumo, quando o usuário aceitou o ramo de ambição.
+- `[measured]` Cada rodada com só perguntas da Frente da entrevista, numeradas e com recomendação.
 - `[measured]` Todos os ramos críticos (Autorização, Fronteira, Costura escolhida e Efeitos Colaterais) respondidos pelo usuário.
