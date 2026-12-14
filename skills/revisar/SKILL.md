@@ -59,6 +59,7 @@ Revise como o desenvolvedor que recebe o alerta quando a mudança quebra. Em cad
      - **Bug:** Resultado errado e caso de borda (vazio, zero, último item, arredondamento, fuso horário). Chamador quebrado pela mudança. Correção num só chamador, com a função compartilhada ainda errada.
      - **Teste ausente:** Lógica de risco sem teste que falhe quando ela quebra: ramo, parser, dinheiro, segurança, escrita de dados ou correção de bug. Teste que ainda passa com a Costura a devolver vazio, sem gravar nada. Peça um teste bom, não cobertura.
      - **Mapa desatualizado:** Com Mapa de Features configurado, comportamento visível alterado sem atualização do Arquivo de Feature no mesmo diff.
+     - **Propriedade enfraquecida ou sem leitura:** Com registro de propriedades, uma cláusula, um valor ou uma invariante que o diff tira do modelo sem prova na nota ou no PR; um `livres`, `fixo` ou `deixaFora` novo; uma linha sincronizada cuja nota não corresponde ao diff do código coberto; um arquivo dispensado que ganhou regra.
    - **Formas de prova:**
 
      | Suspeita | Prova |
@@ -72,6 +73,7 @@ Revise como o desenvolvedor que recebe o alerta quando a mudança quebra. Em cad
      | Requisito faltante ou escopo extra | Teste do caso da Spec |
      | Teste ausente ou que não prova | Mutação: quebre a linha de propósito, rode o teste e mostre que ele continua verde |
      | Mapa desatualizado | Execução do comportamento e a linha do Arquivo de Feature que a contradiz |
+     | Propriedade enfraquecida ou sem leitura | O modelo da base aplicado ao código do diff, ou o caso que a cláusula retirada barrava, executado e aceito |
      | Marcador de exceção novo | Mutação: remova o marcador, rode o verificador e mostre o erro que ele escondia; desfaça. Se o erro esconde um comportamento errado, prove-o também com um teste |
      | Atalho com comentário de porquê novo | Teste do caso que o atalho deixa passar |
 4. **Prova (revisor):** Antes de reportar, o revisor, para cada achado:

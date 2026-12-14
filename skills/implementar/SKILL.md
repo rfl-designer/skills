@@ -36,9 +36,10 @@ O agente principal coordena os tickets planejados e delega cada Fatia Vertical c
 Avise cada implementador que há outros agentes no repositório: não reverta mudanças alheias e ajuste sua implementação às alterações já integradas. Mudança necessária fora do escopo volta ao principal para replanejar. O implementador não delega novamente.
 
 ## 4. Processo (implementador, por Fatia Vertical)
-1. **Confirmar a Fatia Atribuída:** Leia o ticket recebido e siga seu vínculo para a Spec, mesmo quando ela estiver em outro sistema. Confira critérios, escopo e dependências indicados pelo principal. Use os comandos e diretório de execução do escopo afetado. Não selecione outro ticket.
+1. **Confirmar a Fatia Atribuída:** Leia o ticket recebido e siga seu vínculo para a Spec, mesmo quando ela estiver em outro sistema. Confira critérios, escopo e dependências indicados pelo principal. Use os comandos e diretório de execução do escopo afetado. Não selecione outro ticket. Quando o projeto tem o registro de propriedades, execute o subcomando `cobre` do script de propriedades de `verification` nos arquivos que a fatia vai mudar. Leia o modelo de cada linha que aparece antes de mudar a lógica.
 2. **Passo RED (Teste Falhando na Costura e Fronteira):**
    - Crie ou atualize o teste que exercita a Costura (módulo existente ou Fronteira simples) e/ou a superfície (teste de componente no servidor ou teste HTTP).
+   - Quando o ticket cita um modelo de propriedades, escreva ou atualize o modelo primeiro e acrescente as linhas novas ao registro (`tdd-seams`).
    - Execute o teste focado, com o comando da configuração, e confirme que falha pelo motivo esperado.
 3. **Passo GREEN (Implementação Mínima Profunda):**
    - Reutilize a Costura acordada. Crie enumeração, contrato de dados ou Costura nova apenas quando justificam a complexidade encapsulada. Preserve validação, autorização e proteção do estado que o cliente controla.
@@ -55,7 +56,7 @@ Avise cada implementador que há outros agentes no repositório: não reverta mu
 
 1. Aguarde o retorno e confira o diff contra a Spec, os critérios de aceite e o escopo atribuído. Um retorno parcial, sem RED esperado ou com verificação bloqueada não conclui a fatia. Retome o mesmo agente com a pendência e preserve o trabalho válido.
 2. Integre uma fatia por vez, por diff ou commits quando autorizados. Resolva conflitos sem descartar trabalho alheio. Se a resolução alterar comportamento, retorne ao ciclo de teste da fatia afetada.
-3. Execute o portão completo de `verification` sobre o estado integrado antes de commit ou entrega. Evidência de worktrees isolados não prova a combinação. Reutilize resultados apenas quando ainda cobrem exatamente o código, configuração e dependências relevantes; mudanças posteriores invalidam a cobertura afetada.
+3. Execute o portão completo de `verification` sobre o estado integrado antes de commit ou entrega. Evidência de worktrees isolados não prova a combinação. Reutilize resultados apenas quando ainda cobrem exatamente o código, configuração e dependências relevantes; mudanças posteriores invalidam a cobertura afetada. Uma linha do registro de propriedades que a integração deixa `desatualizada` é sua: leia o diff integrado, rode o modelo e sincronize com uma nota.
 4. Com o portão aprovado (`[measured]`), faça commit atômico se autorizado; caso contrário, registre o checkpoint no working tree. A mensagem do commit segue `ste100-clean-code`. Atualize dependências e selecione a próxima fatia desbloqueada. A evidência de um worktree é temporária: ela serve só para conferir o retorno. Grave na pasta de Evidências só os artefatos do estado integrado, segundo `verification`. Depois, limpe apenas os worktrees criados por este fluxo. Antes de remover um worktree, confira com `git -C <worktree> status` e o diff que todo o delta dele está integrado. Um worktree com mudança não integrada espera a decisão do usuário.
 5. Ao concluir todos os tickets, apresente as provas do estado integrado e instrua o usuário a rodar `/revisar`.
 

@@ -23,6 +23,7 @@ Garantir que todo comportamento seja guiado por testes focados nas Costuras púb
 - **Teste a Costura e a Superfície:**
   1. Teste regras pela Costura pública escolhida. CRUD trivial pode ser coberto na Fronteira sem criar uma Costura só para o teste.
   2. Teste autorização, validação e integração na Fronteira usada pelo projeto: teste de componente no servidor ou teste HTTP. Inclua a tentativa de alterar o estado que o cliente controla. Prove interação de UI no navegador quando aplicável.
+- **Para uma Costura com estado, o modelo é o RED:** Quando a Spec tem a seção `Máquina de estados` e a stack tem motor de propriedades, escreva o modelo antes do código, com as 6 respostas da Spec. Ele falha antes da implementação. O procedimento está na referência de propriedades de `verification`. Mantenha 1 ou 2 testes de exemplo do comportamento completo. Um contraexemplo do motor vira um teste de exemplo, como regressão.
 - **Proteja a arquitetura com testes de arquitetura:** Se a stack tem uma ferramenta de teste de arquitetura, mantenha um teste que codifique as restrições estruturais do projeto. Sem ferramenta, registre a lacuna; não instale uma por rotina.
 
 ## 3. Forma do teste
@@ -43,8 +44,10 @@ O perfil de stack mostra estes testes em código.
 | "Vou escrever o código primeiro e adicionar o teste depois." | **Proibido.** Siga o ciclo RED → GREEN → REFACTOR. |
 | "Afirmar que o retorno não é nulo já cobre a Costura." | **Proibido.** Esse teste passa com quase qualquer retorno. Afirme o status, o valor e o registro gravado. |
 | "Não consigo testar a condição de corrida; escrevo um teste que só chama o método." | **Proibido.** Um teste que não pode falhar esconde a lacuna. Registre o motivo e a prova mais próxima, marcada `parcial`. |
+| "O modelo passa; vou tirar o valor fracionário da lista para não incomodar." | **Proibido.** Os valores fazem parte da Spec. Um valor retirado sem prova enfraquece a propriedade. |
 | "A 2ª correção também falhou; tento uma 3ª variação." | **Proibido.** Duas falhas com a mesma premissa indicam uma premissa errada. Escreva a premissa e prove-a antes de outra correção. |
 
 ## 5. Prova de Execução (Critério de Saída)
 - `[measured]` Teste visto falhando (`RED`) antes da implementação e passando (`GREEN`) depois, com o comando de teste focado da configuração.
+- `[measured]` Para uma Costura com estado: o modelo visto falhando antes da implementação e passando depois, com o nível, os estados e as transições.
 - `[measured]` Depois de 2 correções com a mesma premissa sem GREEN: a premissa numa frase e a execução que a prova ou refuta.

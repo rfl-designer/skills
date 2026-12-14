@@ -31,6 +31,31 @@ Antes de commit, PR ou entrega:
 
 Se Pint falhar, formate o escopo alterado e repita os checks que a edição invalidou.
 
+## Propriedades
+Use o motor PHP, [Verificador.php](../assets/propriedades/Verificador.php), com PHP 8.1 ou mais novo. O procedimento está em [propriedades.md](propriedades.md).
+
+1. Copie `Verificador.php` para `tests/Propriedades/Verificador.php`, sem alterar o arquivo.
+2. Carregue-o pelo `composer.json`, em `autoload-dev.files`, e rode `composer dump-autoload`. Sem acesso ao `composer.json`, use `require_once __DIR__.'/Propriedades/Verificador.php';` no `tests/Pest.php`.
+3. Escreva um teste por máquina, em `tests/Propriedades/<Maquina>Test.php`. O modelo chama o núcleo puro da Costura, como no [exemplo do pedido](../assets/propriedades/exemplo-pedido.php).
+4. Declare a Costura coberta com `mutates()` ou `covers()` no topo do arquivo (confira na documentação do Pest instalado). Assim, `--mutate` muta o código que o modelo prova.
+
+```php
+use Propriedades\Verificador;
+
+mutates(App\Pedidos\CicloDoPedido::class);
+
+it('o ciclo do pedido cumpre as propriedades', function () {
+    $resultado = Verificador::verificar(require __DIR__.'/modelos/pedido.php');
+
+    expect($resultado->passou())->toBeTrue($resultado->relatorio());
+});
+```
+
+- O comando da linha do registro é o teste focado: `./vendor/bin/pest tests/Propriedades/<Maquina>Test.php`.
+- Para ver o relatório completo fora da suíte, execute o arquivo do modelo com `php`, quando ele termina com `Verificador::rodar($modelo, $argv)`.
+- Os limites (`MAX_STATES` e os outros) são variáveis de ambiente. Não os coloque no `phpunit.xml` para obter verde.
+- Para o caminho do banco por estado, use `RefreshDatabase` e uma transação por estado. Mantenha o modelo pequeno.
+
 ## Qualidade dos testes
 As duas medidas exigem driver de cobertura (PCOV ou Xdebug): `php -m` mostra o driver.
 
@@ -52,5 +77,6 @@ A interface inclui Blade, Livewire, Alpine, CSS e JavaScript. `Livewire::test()`
 
 ## Requisitos e opcionais
 - Pest, Larastan ou PHPStan e Laravel Pint.
+- Para propriedades: PHP 8.1 ou mais novo. O motor não tem dependências.
 - Opcional: `pestphp/pest-plugin-agent`, detectado por `pest --help`. Pest 5 exige PHP 8.4+; estas skills não o atualizam.
 - Recomendado: `pestphp/pest-plugin-browser`, numa versão compatível com o Pest instalado, e Playwright.

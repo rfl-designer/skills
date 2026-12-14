@@ -10,7 +10,7 @@ Como acrescentar a este pacote a verificação formal por bloco da 100x, sem per
 
 1. O verificador é **um teste da suíte do projeto**, não uma CLI externa. Ele chama a Costura real. Assim, a ferramenta de mutação da stack (Pest `--mutate`, Infection, Stryker) mede a força do modelo sem ferramenta nova.
 2. O pacote entrega **um motor por perfil de stack**, com um contrato neutro na skill. O primeiro motor é em PHP, no perfil Laravel.
-3. O pacote entrega **um registro de propriedades** (`verify/ledger.tsv`) e um script Python que detecta deriva por hash: `status`, `cobre` e `lacunas`.
+3. O pacote entrega **um registro de propriedades** (`docs/agents/propriedades.tsv`) e um script Python que detecta deriva por hash: `status`, `cobre` e `lacunas`.
 4. A fonte do modelo é a seção "Máquina de estados" da Spec, que já existe. O modelo nasce antes do código, como RED.
 5. A concorrência entre processos fica com `investigar-maquinas-de-estado` (TLA+). O motor cobre um processo de cada vez, mais a nova tentativa como passo do modelo.
 
@@ -86,14 +86,16 @@ O motor modela um processo de cada vez. Ele cobre a nova tentativa e o webhook r
 Colunas propostas: `id`, `tipo` (uma das 6), `propriedade` (uma frase), `cobre` (arquivos), `hash`, `comando`, `nível`, `commit`, `nota`. O estado é calculado, não gravado:
 
 - `vale`: hash igual ao código atual.
+- `nova`: a linha nunca foi sincronizada.
 - `desatualizada`: o código coberto mudou depois do último `sincronizar`.
-- `dispensa`: código sem regra (layout, texto), com motivo.
+- `ausente`: um caminho de `cobre` não existe.
+- `dispensa`: código sem regra (layout, texto), com motivo. A dispensa não acompanha o hash: uma pasta dispensada (views, migrações) mudaria a cada commit e bloquearia o portão sem motivo. O revisor confere se um arquivo dispensado ganhou regra.
 
 Script: `skills/verification/scripts/propriedades.py`, em Python, como `crap.py`, com testes em `tests/`. Subcomandos: `status`, `cobre <arquivo>`, `lacunas <arquivos do diff>`, `sincronizar <id> --nota`. Nenhum subcomando executa o comando de uma linha: o portão executa a suíte.
 
 ### D6. Prova de falha
 
-A 100x grava `verify/red/<id>.txt`. Aqui, a mutação da stack já faz esse papel. Um mutante vivo num arquivo coberto por uma propriedade é um buraco no modelo. O tratamento é o mesmo da seção "Qualidade dos testes" de `verification`. No Pest, a mutação exige `covers()` ou `mutates()` no teste (a confirmar no `--help` da versão do projeto). O teste do modelo declara a Costura que ele cobre.
+A 100x grava `verify/red/<id>.txt`. Aqui, a mutação da stack já faz esse papel. Um mutante vivo num arquivo coberto por uma propriedade é um buraco no modelo. O tratamento é o mesmo da seção "Qualidade dos testes" de `verification`. No Pest, a mutação exige `covers()` ou `mutates()` no topo do arquivo de teste (a confirmar na documentação da versão do projeto). O teste do modelo declara a Costura que ele cobre.
 
 ## Encaixe no fluxo
 
@@ -136,11 +138,35 @@ Conclusão `[measured]`: o motor em PHP é pequeno e pega o defeito que passou n
 4. **Força do motor.** `pinned`, liveness sob justiça forte, retrato do banco (D3, caminho 2).
 5. **Outras stacks.** Motor JS a partir da 100x (MIT), ADR da decisão D1.
 
-## Perguntas abertas
+## Decisões do usuário
 
-1. O registro fica em `verify/ledger.tsv`, como na 100x, ou em `docs/agents/propriedades.tsv`, perto da configuração?
-2. A etapa de propriedades bloqueia o commit, ou só aparece como `não verificado`, como a mutação hoje?
-3. O motor JS entra na 1ª entrega, ou só quando houver um projeto JS consumidor?
+As 3 perguntas abertas tiveram resposta em 14/12/2026:
+
+1. **Lugar do registro:** `docs/agents/propriedades.tsv`, perto da configuração. A linha `Propriedades` da configuração pode mudar o caminho.
+2. **Bloqueio:** a política recomendada.
+   - Sem registro, a etapa é `não aplicável`. Exceção: a Spec da entrega tem a seção "Máquina de estados"; então o registro nasce na Fatia.
+   - Bloqueiam o commit: um modelo vermelho, uma linha `desatualizada`, `nova` ou `ausente`, e um arquivo do diff com lógica em `SEM REGRA`.
+   - Não bloqueia: a stack sem motor e sem teste de propriedade. A etapa fica `não verificado`, com o motivo, como a mutação.
+3. **Motor JS:** entra na 1ª entrega, como cópia sem mudança do motor da 100x.
+
+## 1ª entrega
+
+As fatias 1, 2 e 3 e o motor JS da fatia 5 estão nesta entrega. `pinned` e liveness saíram da fatia 4 e entraram no motor PHP. Ficam para depois: o retrato do banco (D3, caminho 2) como recurso do motor e a ADR da decisão D1.
+
+| Peça | Caminho |
+|---|---|
+| Contrato e procedimento | `skills/verification/references/propriedades.md` |
+| Motor PHP (porte completo, mesmos ids) | `skills/verification/assets/propriedades/Verificador.php` |
+| Motor JS (cópia da 100x) e licença | `skills/verification/assets/propriedades/property-checker.mjs`, `NOTICE.md` |
+| Exemplo do pedido | `skills/verification/assets/propriedades/exemplo-pedido.php` |
+| Registro | `skills/verification/scripts/propriedades.py` |
+| Testes | `tests/test_propriedades_motor.py`, `tests/test_propriedades_registro.py` |
+
+Prova `[measured]`, com PHP 8.3 e Node 22:
+- O exemplo passa, `exaustivo`, com 13 estados e 15 transições.
+- 20 defeitos plantados, cada um com uma edição no código ou no modelo: o motor PHP acusa os 20 (saída 1).
+- Uma cláusula `cond || 'frase'` em PHP sempre passa; `pinned` a acusa. Por isso a referência manda usar `?:`.
+- O exemplo do motor JS passa, e os ids de verificação do PHP estão todos no JS.
 
 ## Fontes
 

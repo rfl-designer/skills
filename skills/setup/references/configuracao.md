@@ -31,6 +31,7 @@ Use este formato em `docs/agents/projeto.md` ou no destino existente. Os marcado
 | Build | {{comando ou não aplicável}} | {{estado}} |
 | Navegador | {{comando ou ferramenta disponível}} | {{estado}} |
 | Mutação | {{comando da ferramenta de mutação, limitado aos arquivos do diff, ou ausente}} | {{estado}} |
+| Propriedades | {{comando que executa os modelos de propriedade, por exemplo a pasta tests/Propriedades; ou ausente}} | {{estado}} |
 | Relatório Clover para CRAP | {{comando que grava o relatório fora do repositório, ou ausente}} | {{estado}} |
 | Probe | {{ferramenta de probe, ou ausente}} | {{estado}} |
 
@@ -49,6 +50,7 @@ Use este formato em `docs/agents/projeto.md` ou no destino existente. Os marcado
 | Evidências | local | {{pasta durável}} | {{nome <domínio>/<feature>/<id-da-sub-feature>.<extensão>, sem data; política de versionamento; sem segredos}} |
 | Mapa de Features | local | {{pasta; docs/features/ como sugestão}} | {{criado por /mapear; atualizar o Arquivo de Feature no mesmo diff da mudança de comportamento}} |
 | Registro de Impossíveis | local | {{arquivo; IMPOSSIBLE.md na raiz como sugestão}} | {{gravado por /decidir; 1 entrada por tentativa que falhou, com a data da próxima tentativa}} |
+| Registro de Propriedades | local | {{arquivo; docs/agents/propriedades.tsv como padrão}} | {{gravado pelo script de propriedades de `verification`; 1 linha por propriedade ou dispensa}} |
 | Métricas de Entrega | local | {{arquivo; docs/agents/metricas.md como sugestão}} | {{gravado por /decidir; 1 linha por entrega}} |
 
 ## Acesso ao tracker

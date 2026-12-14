@@ -1,6 +1,6 @@
 ---
 name: verification
-description: Verifica mudanças de código com feedback rápido durante a edição e portão completo antes de commit, PR ou entrega, em qualquer linguagem ou framework. Inclui formatação, análise estática, testes, mutação e CRAP no escopo alterado e prova no navegador. Use também ao registrar evidências para uma pausa.
+description: Verifica mudanças de código com feedback rápido durante a edição e portão completo antes de commit, PR ou entrega, em qualquer linguagem ou framework. Inclui formatação, análise estática, propriedades com verificação de modelo, testes, mutação e CRAP no escopo alterado e prova no navegador. Use também ao registrar evidências para uma pausa.
 ---
 
 # Verificação Proporcional (`verification`)
@@ -28,9 +28,10 @@ Use os comandos completos da configuração para o app afetado, no diretório de
 
 1. Formatação, em modo de conferência.
 2. Análise estática.
-3. Testes, com a suíte completa.
-4. Qualidade dos testes.
-5. Navegador, quando a seção 4 o exige.
+3. Propriedades, quando o projeto tem o registro.
+4. Testes, com a suíte completa. Ela executa os modelos.
+5. Qualidade dos testes.
+6. Navegador, quando a seção 4 o exige.
 
 Se a configuração não tem o comando de uma etapa, procure-o nos scripts do projeto e no perfil de stack. Se o projeto não tem a ferramenta, registre a etapa como `não verificado`, com o motivo. Não instale uma ferramenta para completar o portão.
 
@@ -38,10 +39,20 @@ Se a formatação falhar, formate o escopo alterado e repita os checks que a edi
 
 Nunca enfraqueça testes, tipos ou configuração para obter verde. Se uma ferramenta não pode executar, registre o comando, o erro e a cobertura ausente. Não declare o portão completo como aprovado.
 
+### Propriedades
+Leia [references/propriedades.md](references/propriedades.md) quando o projeto tem o registro (`docs/agents/propriedades.tsv`, ou o caminho da linha `Propriedades` da configuração), ou quando a Spec da entrega tem a seção `Máquina de estados`. Sem os dois, a etapa é `não aplicável`.
+
+Execute `python3 <pasta-desta-skill>/scripts/propriedades.py status` e `lacunas <arquivos de produção do diff>`. Estes casos bloqueiam o commit:
+- Uma linha em `desatualizada`, `nova` ou `ausente`. Siga a manutenção da referência. Não sincronize sem ler o diff do código coberto.
+- Um arquivo do diff, com lógica, em `SEM REGRA`. Escreva a propriedade, ou uma linha `dispensa` com o motivo.
+- Um modelo vermelho na suíte.
+
+A stack sem motor e sem teste de propriedade não bloqueia: registre `não verificado`, com o motivo.
+
 ### Qualidade dos testes
 Um teste verde prova só que ele passa. A mutação prova que o teste falha quando a regra quebra. Execute esta etapa depois dos testes verdes, só nos arquivos de produção do diff. As duas medidas exigem a medição de cobertura da stack. Sem cobertura ou sem ferramenta, registre `não verificado` com o motivo. Essa ausência não bloqueia o commit; ela aparece na evidência e no PR. Não instale dependências para esta etapa.
 
-1. **Mutação:** Use o comando da linha `Mutação` da configuração, limitado aos arquivos do diff. Sem configuração, procure a ferramenta de mutação da stack nos manifests e confira o help dela.
+1. **Mutação:** Use o comando da linha `Mutação` da configuração, limitado aos arquivos do diff. Inclua os arquivos que um modelo do registro cobre: um mutante que sobrevive mostra uma regra sem cláusula no modelo. Sem configuração, procure a ferramenta de mutação da stack nos manifests e confira o help dela.
 
    Trate cada mutante que sobrevive e cada linha sem cobertura:
    - Escreva o teste que mata o mutante.
@@ -76,7 +87,7 @@ Reporte comando, alcance, resultado, estado verificado (commit ou arquivos/diff)
 - `[inferred]` ou `[guess]`: conclusão sem execução; explique sua base e limite.
 - `desatualizado`, `não verificado` e `não aplicável`: use explicitamente quando corresponderem ao caso.
 
-Diga se o resultado veio de teste focado, probe ou suíte completa. Para UI, cite o fluxo exercitado e a prova de efeito. Para a qualidade dos testes, cite os mutantes mortos, sobreviventes, sem cobertura e equivalentes, com o motivo de cada equivalente. Cite também os métodos com CRAP 10 ou mais e o motivo de cada exceção.
+Diga se o resultado veio de teste focado, probe ou suíte completa. Para UI, cite o fluxo exercitado e a prova de efeito. Para as propriedades, cite o resultado de `status` e de `lacunas` e, para cada modelo, o nível, os estados, as transições e as suposições. Para a qualidade dos testes, cite os mutantes mortos, sobreviventes, sem cobertura e equivalentes, com o motivo de cada equivalente. Cite também os métodos com CRAP 10 ou mais e o motivo de cada exceção.
 
 ### Guardar a evidência
 Cada tipo de evidência tem um destino e uma validade. Não acumule arquivos por execução.
