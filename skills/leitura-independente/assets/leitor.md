@@ -1,6 +1,6 @@
 ---
 name: leitor
-description: Lê o rascunho de uma Spec ou de um plano de tickets sem o histórico do chat, nas condições do implementador, e devolve a Paráfrase e os achados ao agente principal. Delegado por /especificar e /planejar.
+description: Lê o rascunho de uma Spec ou de um plano de tickets sem o histórico do chat, nas condições do implementador, e devolve a Paráfrase e os achados ao agente principal. Delegado por /especificar, /planejar e /alinhar-em-trio.
 model: inherit
 tools: Read, Grep, Glob
 skills:

@@ -28,7 +28,7 @@ Localizar a causa raiz de um defeito através de hipóteses verificáveis e prov
    - Trace o fluxo da Fronteira até a Costura, o modelo e o banco.
    - Formule de 3 a 5 hipóteses falsificáveis, ordenadas por probabilidade. Cada hipótese declara sua previsão: "Se X é a causa, mudar Y faz o bug sumir."
    - Mostre a lista ao usuário antes de testar. Não espere a resposta para começar.
-   - Elimine hipóteses com logs temporários, `dump()` em teste ou leitura de queries (`DB::enableQueryLog()`) até confirmar a linha exata que corrompe o estado.
+   - Elimine hipóteses com logs temporários, despejo de valores num teste ou o log de consultas da stack até confirmar a linha exata que corrompe o estado.
    - Quando a evidência refuta uma hipótese, reverta toda alteração que ela motivou.
 3. **Corrigir na Causa Raiz:**
    - Aplique a menor alteração estrutural que elimina a causa raiz respeitando `deep-modules`.

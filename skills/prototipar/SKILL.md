@@ -34,7 +34,7 @@ Responder uma pergunta de design com o menor custo possível, antes de `/especif
    - Crie de 3 a 5 variantes como templates ou componentes de UI da stack do projeto (`VariantA`, `VariantB`, ...) na página real, com os dados reais da página.
    - Faça variantes estruturalmente diferentes: layout, hierarquia de informação e ação principal. Variantes que só mudam cor ou texto não contam.
    - Adicione uma barra flutuante com seta anterior, rótulo da variante e seta seguinte. As setas atualizam `?variant=`. As teclas `←` e `→` também trocam, exceto com foco em `input`, `textarea` ou `[contenteditable]`.
-   - Mostre a barra só em ambiente local (`@env('local')`). Ligue mutações a um stub, não a uma `Action` real.
+   - Mostre a barra só em ambiente local, com a checagem de ambiente da stack. Ligue mutações a um stub, não à Costura real.
 4. **Observação:** Para Tela, capture uma screenshot de cada variante no navegador. Para Lógica, execute cada cenário e registre o estado final.
 5. **Entrega:** Mostre ao usuário as variantes ou cenários, a evidência, as vantagens e desvantagens de cada um e sua recomendação. Informe o caminho ou a URL do protótipo.
 6. **Captura da decisão:** Depois que o usuário escolher:
