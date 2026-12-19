@@ -1,0 +1,10 @@
+{
+    "name": "rfl-designer/skills",
+    "description": "Skills para desenvolvimento com agentes de IA, instaláveis pelo Laravel Boost.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["laravel", "boost", "skills", "ai", "dev"],
+    "suggest": {
+        "laravel/boost": "Instala as skills nos agentes com boost:install e boost:update."
+    }
+}

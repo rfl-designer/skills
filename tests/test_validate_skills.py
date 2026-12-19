@@ -65,6 +65,10 @@ class PackageValidationTest(unittest.TestCase):
         self.skill.unlink()
         self.assertIn("no skills found", validate_package(self.root))
 
+    def test_laravel_boost_path_exposes_the_package_skills(self):
+        root = Path(__file__).resolve().parents[1]
+        self.assertEqual((root / "resources/boost/skills").resolve(), root / "skills")
+
 
 if __name__ == "__main__":
     unittest.main()

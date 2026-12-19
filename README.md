@@ -40,6 +40,24 @@ Veja as skills disponíveis sem instalar:
 npx skills add rfl-designer/skills --list
 ```
 
+### Laravel Boost
+
+Num projeto Laravel com o [Laravel Boost](https://laravel.com/docs/boost), o pacote também se instala como dependência Composer. Ele não está no Packagist, então registre o repositório antes:
+
+```bash
+composer config repositories.rfl-skills vcs https://github.com/rfl-designer/skills
+composer require --dev rfl-designer/skills:dev-main
+php artisan boost:install
+```
+
+Selecione `rfl-designer/skills` na lista de pacotes de terceiros. O Boost copia todas as skills para os agentes escolhidos. Depois de `composer update rfl-designer/skills`, execute `php artisan boost:update`.
+
+O Boost lê `resources/boost/skills`, um symlink para `skills/`. Se o pacote não aparecer na lista, o Composer extraiu o symlink como arquivo comum, o que ocorre sem o comando `unzip`. Instale o `unzip` e reinstale o pacote, ou adicione as skills sem Composer:
+
+```bash
+php artisan boost:add-skill rfl-designer/skills
+```
+
 ## Fluxo
 
 Execute `/setup` uma vez no projeto consumidor para combinar tecnologias, pastas e destinos. Reexecute quando essas escolhas mudarem. Depois, cada etapa do fluxo produz a entrada da próxima.
