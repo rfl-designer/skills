@@ -1,0 +1,14 @@
+{
+  "name": "rfl-designer",
+  "description": "Skills para desenvolvimento com agentes de IA.",
+  "owner": {
+    "name": "Rafael Oliveira"
+  },
+  "plugins": [
+    {
+      "name": "rfl-skills",
+      "source": "./",
+      "description": "Fluxo de desenvolvimento com agentes de IA: alinhar, especificar, planejar, implementar com TDD, revisar e ajustar."
+    }
+  ]
+}
