@@ -1,0 +1,9 @@
+{
+  "name": "rfl-skills",
+  "description": "Fluxo de desenvolvimento com agentes de IA: alinhar, especificar, planejar, implementar com TDD, revisar e ajustar.",
+  "author": {
+    "name": "Rafael Oliveira"
+  },
+  "homepage": "https://github.com/rfl-designer/skills",
+  "license": "MIT"
+}

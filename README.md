@@ -40,6 +40,19 @@ Veja as skills disponíveis sem instalar:
 npx skills add rfl-designer/skills --list
 ```
 
+### Plugin do Claude
+
+O repositório também é um marketplace de plugins do Claude, com um plugin: `rfl-skills`. No Claude AI, abra **Customize > Plugins > Add > Add marketplace**, informe `rfl-designer/skills` e instale `rfl-skills`.
+
+No Claude Code:
+
+```bash
+claude plugin marketplace add rfl-designer/skills
+claude plugin install rfl-skills@rfl-designer
+```
+
+As skills do plugin têm prefixo, como `/rfl-skills:revisar`. O nome curto, como `/revisar`, também funciona quando nenhum outro comando o usa. Para não carregar cada skill duas vezes, use o plugin ou `npx skills add`, não os dois.
+
 ### Laravel Boost
 
 Num projeto Laravel com o [Laravel Boost](https://laravel.com/docs/boost), o pacote também se instala como dependência Composer. Ele não está no Packagist, então registre o repositório antes:
@@ -221,6 +234,7 @@ python3 -m pip install -r requirements-dev.txt
 python3 scripts/validate_skills.py
 python3 -m unittest discover -s tests -v
 python3 skills/mapear/scripts/conferir-mapa.py skills/mapear/references/exemplo
+claude plugin validate .
 php skills/verification/assets/propriedades/exemplo-pedido.php
 ```
 
