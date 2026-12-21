@@ -1,6 +1,6 @@
 ---
 name: alinhar-em-trio
-description: Só no herdr. O Julgador conduz 3 agentes de modelos diferentes pela árvore de decisão de uma ideia, com unanimidade em cada nó, resolve impasses e perguntas de negócio sem humano, condensa as decisões numa SPEC que o trio aprova e a publica para review-for-human sem esperar a revisão. Substitui /alinhar, /prototipar e /especificar nesse fluxo. Use quando o fluxo rodar no herdr e uma ideia precisar de alinhamento por um trio de modelos, ou quando o usuário digitar /alinhar-em-trio.
+description: Só no herdr. O Julgador conduz 3 agentes de modelos diferentes pela árvore de decisão de uma ideia, com unanimidade em cada nó, resolve impasses e perguntas de negócio sem humano, condensa as decisões numa SPEC que o trio aprova e a publica para review-for-human sem esperar a revisão. Substitui /alinhar e /especificar nesse fluxo. Use quando o fluxo rodar no herdr e uma ideia precisar de alinhamento por um trio de modelos, ou quando o usuário digitar /alinhar-em-trio.
 argument-hint: "<ideia> | retomar <caminho da ata ou da nota> | <link da SPEC publicada>"
 ---
 
@@ -14,7 +14,7 @@ Leia também a seção `Trio de alinhamento`. Sem essa seção, use o trio padr�
 ## Execução autônoma
 Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
 - **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
-- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições.
+- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições. Uma Suposição não para o fluxo: continue e encadeie a etapa seguinte.
 - **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
 - **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
 
@@ -26,7 +26,7 @@ Levar uma ideia ou melhoria até uma SPEC sem humano no fluxo.
 - O trio confere a SPEC contra a ata.
 - A SPEC sai com a label `review-for-human`. Essa revisão é assíncrona: o fluxo não espera por ela.
 
-Esta skill substitui `/alinhar`, `/prototipar` e `/especificar`. Depois da publicação, o próximo passo é `/planejar`, sem esperar o review humano.
+Esta skill substitui `/alinhar` e `/especificar`. Depois da publicação, o próximo passo é `/planejar`, sem esperar o review humano.
 
 ## 2. Termos
 - **Julgador:** esta sessão. O Julgador esperado vem da configuração (padrão: Claude Code, Fable 5.2, esforço `medium`). Ele modera, orquestra o trio e não vota.
@@ -72,7 +72,7 @@ Esta skill substitui `/alinhar`, `/prototipar` e `/especificar`. Depois da publi
    - A ideia.
    - A raiz do repositório e a configuração.
    - O glossário e a pasta de ADRs configurados.
-   - Os caminhos absolutos de `deep-modules`, `ste100-clean-code` e `prototipar`, quando estão instaladas.
+   - Os caminhos absolutos de `deep-modules` e `ste100-clean-code`, quando estão instaladas.
    - O caminho da ata e o diretório de cada agente.
 4. Crie a tab `alinhar-<slug>` no workspace atual, com 3 panes. O diretório de cada pane é a raiz do repositório, exceto quando a referência indica outro diretório para o CLI.
 5. Inicie cada agente com o nome, o `--kind` e os argumentos da configuração. Os argumentos limitam a escrita ao diretório do agente.
