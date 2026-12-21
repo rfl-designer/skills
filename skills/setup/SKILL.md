@@ -1,11 +1,18 @@
 ---
 name: setup
-description: Configura este pacote de skills por projeto; detecta tecnologias, combina pastas e comandos e registra onde specs, tickets e documentos de domínio serão gravados. Use ao preparar o projeto, mudar essas convenções ou executar /setup; não instala o pacote nem cria uma aplicação.
+description: Configura este pacote de skills por projeto sem perguntar; detecta tecnologias, pastas e comandos e grava onde specs, tickets e documentos de domínio ficam, com um default registrado para cada escolha não detectada. Use ao preparar o projeto, mudar essas convenções ou executar /setup; não instala o pacote nem cria uma aplicação.
 ---
 
 # Configurar o Projeto (`/setup`)
 
 Prepare uma configuração persistente que as outras skills leem. Configure o projeto consumidor, não a pasta de instalação das skills.
+
+## Execução autônoma
+Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
+- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
+- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições. Uma Suposição não para o fluxo: continue e encadeie a etapa seguinte.
+- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
+- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
 
 ## 1. Descobrir o estado existente
 
@@ -29,27 +36,27 @@ Para a qualidade dos testes de `verification`, detecte também:
 
 ## 2. Completar as escolhas
 
-Apresente o que encontrou e a recomendação. Pergunte uma categoria por vez, apenas quando a sessão ou a configuração existente não resolver:
+Não pergunte. Resolva cada categoria nesta ordem de fontes: instrução da sessão, configuração existente, detecção da etapa 1, default desta skill. Grave cada default que não veio da sessão, da configuração nem da detecção como `Decisão autônoma: <escolha> — <motivo>` na seção `Decisões e pendências` da configuração. Os defaults locais não publicam nada; por isso, eles são os padrões.
 
-1. **Tecnologias e execução:** confirme as tecnologias planejadas ou divergências relevantes. Registre comandos completos, diretório de execução e URL; não proponha trocar uma stack existente por padrão.
-2. **Specs:** Markdown local, GitHub, GitLab ou outro destino descrito pelo usuário. Prefira a convenção existente; sem convenção, sugira `docs/specs/`.
-3. **Tickets:** escolha independente da Spec. Para Markdown, sugira `docs/tickets/<spec>/`; para tracker, registre host e projeto/repositório exatos. Inclua convenção de nomes, vínculo com a Spec e representação das dependências.
-4. **Documentação e pastas:** proponha um único conjunto para glossário, ADRs, protocolos, evidências, Mapa de Features, Registro de Impossíveis e Métricas de Entrega. Sugira `IMPOSSIBLE.md` na raiz e `docs/agents/metricas.md`; `/decidir` grava os dois. Registre o caminho do Registro de Propriedades, com `docs/agents/propriedades.tsv` como padrão; não crie o arquivo: `verification` o cria quando a primeira Spec com máquina de estados chega. Reutilize a organização do domínio e do código; pastas novas para Costuras ou contratos de dados não são obrigatórias. Para Evidências, pergunte também a política de versionamento da [configuração](references/configuracao.md#política-de-evidências) e recomende `Fora do Git`.
-5. **Trio de alinhamento:** ofereça esta categoria só quando a sessão roda no herdr ou quando o usuário pede. Ela configura `/alinhar-em-trio`.
-   - Mostre o trio padrão da [configuração](references/configuracao.md#trio-de-alinhamento). Confirme o nome, o `--kind`, o modelo, o esforço e os argumentos de cada agente.
-   - Para cada CLI do trio, execute `<cli> --help`. Confira cada flag dos argumentos e grave as flags reais. Para o Antigravity CLI, liste também os modelos com `agy models`.
+1. **Tecnologias e execução:** registre as tecnologias e os comandos detectados, com o diretório de execução e a URL. Registre tecnologia planejada só quando a sessão ou um documento do projeto a declara; sem declaração, escreva `nenhuma registrada`. Não troque uma stack existente.
+2. **Specs:** use a convenção existente. Sem convenção, use Markdown local em `docs/specs/`. Um remote GitHub ou GitLab detectado não muda o default: registre-o como alternativa em `Decisões e pendências`.
+3. **Tickets:** escolha independente da Spec. Use a convenção existente; sem convenção, use Markdown em `docs/tickets/<spec>/`, com nome `NN-<slug>.md`, a linha `Spec:` com o caminho da Spec e a linha `Bloqueado por:` para as dependências. Com tracker vindo da sessão ou da configuração, registre host e projeto/repositório exatos.
+4. **Documentação e pastas:** use as pastas existentes; para cada uma que falta, use o default: um único conjunto para glossário, ADRs, protocolos, evidências, Mapa de Features (`docs/features/`), Registro de Impossíveis e Métricas de Entrega. Use `IMPOSSIBLE.md` na raiz e `docs/agents/metricas.md`; `/decidir` grava os dois. Registre o caminho do Registro de Propriedades, com `docs/agents/propriedades.tsv` como padrão; não crie o arquivo: `verification` o cria quando a primeira Spec com máquina de estados chega. Reutilize a organização do domínio e do código; pastas novas para Costuras ou contratos de dados não são obrigatórias. Para Evidências, use a política `Fora do Git` da [configuração](references/configuracao.md#política-de-evidências), exceto quando o repositório já versiona evidências: aí registre a política que o repositório mostra.
+5. **Trio de alinhamento:** grave esta categoria só quando a sessão roda no herdr ou quando o usuário pede. Ela configura `/alinhar-em-trio`.
+   - Use o trio padrão da [configuração](references/configuracao.md#trio-de-alinhamento): o nome, o `--kind`, o modelo, o esforço e os argumentos de cada agente.
+   - Para cada CLI do trio, execute `<cli> --help`. Confira cada flag dos argumentos e grave as flags reais. Para o Antigravity CLI, liste também os modelos com `agy models` e procure no `--help` uma flag que libere a leitura fora do workspace; grave-a nos argumentos do `argon` quando ela existe.
    - Execute `herdr agent` (sem subcomando, que mostra a ajuda do grupo) e confira os `--kind` aceitos. Não execute `herdr` sem subcomando: esse comando abre a TUI.
    - Não instale um CLI ausente. Registre a pendência.
-   - Confirme as labels `review-for-human` e `aguardando-humano` e o timeout de cada resposta. Não crie labels no tracker.
+   - Registre a label `review-for-human` e o timeout de 15 minutos de cada resposta. Não crie labels no tracker.
 
-As escolhas já feitas dispensam nova confirmação. Para destinos externos, prefira o conector/CLI disponível e registre a capacidade de acesso sem confundir configuração com publicação. Se o usuário escolher outro tracker, documente a operação real disponível; não invente comandos.
+As escolhas já gravadas valem sem nova decisão. Para destinos externos, prefira o conector/CLI disponível e registre a capacidade de acesso sem confundir configuração com publicação. Se a sessão ou a configuração indica outro tracker, documente a operação real disponível; não invente comandos.
 
 ## 3. Gravar e conectar
 
 Use [references/configuracao.md](references/configuracao.md) como estrutura. Preencha só o que se aplica; não deixe marcadores de template na configuração final.
 
 - Por padrão, grave `docs/agents/projeto.md`, com caminhos relativos à raiz do repositório e diretório de execução explícito por app. Preserve outro destino já acordado.
-- Crie os diretórios locais confirmados para artefatos. Com a política `Fora do Git`, acrescente a pasta de Evidências ao `.gitignore` do projeto. Não trate URLs como pastas nem mova documentos existentes. Para convenções com `<spec>`, crie só a pasta base; a subpasta nasce com a Spec correspondente. Pastas vazias podem não entrar no Git; as skills as recriam ao gravar o primeiro conteúdo.
+- Crie os diretórios locais da configuração para artefatos. Com a política `Fora do Git`, acrescente a pasta de Evidências ao `.gitignore` do projeto. Não trate URLs como pastas nem mova documentos existentes. Para convenções com `<spec>`, crie só a pasta base; a subpasta nasce com a Spec correspondente. Pastas vazias podem não entrar no Git; as skills as recriam ao gravar o primeiro conteúdo.
 - Registre verificadores ausentes como pendências. Este setup não instala dependências, atualiza versões principais ou altera o ambiente global. Instalação solicitada separadamente exige executar e validar a mudança real, além de atualizar o registro.
 - Acrescente um bloco pequeno `Configuração das skills` no arquivo de instruções já utilizado, apontando para a configuração. Se nenhum existir, crie `AGENTS.md` mínimo. Se mais de um já existir, mantenha o mesmo ponteiro nos arquivos usados pelos agentes do projeto.
 - Delimite o bloco com `<!-- skills:config:start -->` e `<!-- skills:config:end -->`. Atualize o bloco existente; preserve todas as instruções fora dele. Se já houver um ponteiro sem esses marcadores, atualize-o sem criar outro concorrente.
@@ -58,12 +65,12 @@ O bloco instrui a ler a configuração antes do fluxo, usar o escopo correto e r
 
 ## 4. Reexecução e prova
 
-Reexecutar `/setup` atualiza somente escolhas alteradas ou evidência invalidada. Não peça novamente destinos válidos, não sobrescreva notas manuais e não migre artefatos antigos implicitamente. Se houver conflito entre registros ou entre o combinado e o ambiente, mostre a diferença e resolva apenas a escolha necessária.
+Reexecutar `/setup` atualiza somente escolhas alteradas ou evidência invalidada. Não troque destinos válidos, não sobrescreva notas manuais e não migre artefatos antigos implicitamente. Num conflito entre registros, use o registro que o ponteiro das instruções do projeto indica e grave `Decisão autônoma` com a diferença. Num conflito entre o registro e o ambiente (por exemplo, uma ferramenta registrada que não existe mais), mantenha a preferência e grave uma pendência com a diferença.
 
 Antes de encerrar:
 
 - Releia a configuração e os ponteiros. Confira caminhos locais e escopos; campos externos devem conter o host/projeto escolhido.
 - Distinga comandos encontrados, executados e ainda não verificados. Só marque como testado o que rodou no ambiente configurado.
-- Com a seção `Trio de alinhamento`, confirme que cada flag dos argumentos tem o estado `--help executado` ou uma pendência.
-- Confirme que `/especificar` e `/planejar` conseguem determinar os destinos sem nova pergunta. Se um acesso externo falhou, mantenha a preferência e registre o bloqueio; não troque silenciosamente para arquivos locais.
-- Informe o arquivo gravado, tecnologias detectadas, destinos escolhidos e pendências. Não abra issues nem faça commit só para provar o setup.
+- Com a seção `Trio de alinhamento`, confira que cada flag dos argumentos tem o estado `--help executado` ou uma pendência.
+- Confira que `/especificar` e `/planejar` conseguem determinar os destinos só pela configuração. Se um acesso externo falhou, mantenha a preferência e registre o bloqueio; não troque silenciosamente para arquivos locais.
+- No resumo final, dê o arquivo gravado, as tecnologias detectadas, os destinos, as linhas `Decisão autônoma` e as pendências. Não abra issues nem faça commit só para provar o setup.

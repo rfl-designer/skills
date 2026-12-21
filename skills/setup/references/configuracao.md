@@ -13,7 +13,7 @@ Use este formato em `docs/agents/projeto.md` ou no destino existente. Os marcado
 ## Tecnologias
 | Tecnologia | Versão resolvida/declarada | Fonte e estado da instalação | Planejado ou pendente |
 | --- | --- | --- | --- |
-| {{tecnologia do projeto}} | {{versão ou restrição declarada}} | {{lockfile/manifest; instalação confirmada ou não}} | {{decisão do usuário, se houver}} |
+| {{tecnologia do projeto}} | {{versão ou restrição declarada}} | {{lockfile/manifest; instalação confirmada ou não}} | {{decisão da sessão ou `Decisão autônoma`, se houver}} |
 
 ## Execução e verificação
 - Diretório de execução: {{caminho relativo à raiz}}.
@@ -36,7 +36,7 @@ Use este formato em `docs/agents/projeto.md` ou no destino existente. Os marcado
 | Probe | {{ferramenta de probe, ou ausente}} | {{estado}} |
 
 - Capacidades condicionais: {{probe, teste de navegador, formatador de templates, medição de cobertura; detectadas ou não disponíveis}}.
-- Banco da condução: {{gravada por `/conduzir` depois da confirmação do usuário; sem credenciais}}.
+- Banco da condução: {{gravada por `/conduzir`; sem credenciais}}.
 - Ordem do portão: a de `verification`. Registre aqui só as exceções do projeto.
 
 ## Destinos
@@ -63,7 +63,7 @@ Use este formato em `docs/agents/projeto.md` ou no destino existente. Os marcado
 - {{pastas existentes por responsabilidade; não criar camadas por obrigação}}.
 
 ## Decisões e pendências
-- {{escolhas confirmadas pelo usuário e o que ainda falta confirmar ou executar}}.
+- {{escolhas da sessão; cada default não detectado como `Decisão autônoma: <escolha> — <motivo>`; cada pendência com a ação concreta que a resolve}}.
 ```
 
 Se houver vários apps, repita as seções de tecnologias, execução e destinos dentro de cada escopo identificado por caminho. Declare destinos compartilhados uma vez e registre exceções por app. Um caminho de artefato continua relativo à raiz, mesmo quando o comando roda numa subpasta.
@@ -79,7 +79,7 @@ Instruções explícitas da sessão prevalecem; não regrave preferências sem p
 <!-- skills:config:end -->
 ```
 
-Uma escolha de destino da Spec nunca determina automaticamente o destino dos tickets. Configurar GitHub/GitLab não cria issues. Se faltarem informações de acesso, registre-as como pendentes e peça apenas quando a publicação fizer parte da tarefa.
+Uma escolha de destino da Spec nunca determina automaticamente o destino dos tickets. Configurar GitHub/GitLab não cria issues. Se faltarem informações de acesso, registre-as como pendentes. A skill que publica encerra a etapa com `Bloqueio` quando o acesso falta; ela não troca de destino.
 
 ## Política de Evidências
 
@@ -91,7 +91,7 @@ Registre uma política na linha `Evidências`. Recomende a primeira:
 | Git com substituição | o time revisa as provas no PR | Versione texto e poucas imagens. A condução nova substitui o arquivo. Cada substituição de binário aumenta o histórico do repositório. |
 | Git LFS | o time precisa do histórico das imagens | Configure o LFS para os tipos binários da pasta antes do primeiro artefato. Sem LFS instalado, registre a pendência; este setup não o instala. |
 
-Em todas as políticas, o nome do artefato é estável e sem data, e a condução nova substitui o arquivo. Não mova nem renomeie artefatos antigos sem pedido; mostre ao usuário os nomes fora da convenção.
+Em todas as políticas, o nome do artefato é estável e sem data, e a condução nova substitui o arquivo. Não mova nem renomeie artefatos antigos sem pedido; liste no resumo final os nomes fora da convenção.
 
 ## Trio de alinhamento
 
@@ -101,16 +101,16 @@ Grave esta seção só quando a sessão roda no herdr ou quando o usuário pede.
 ## Trio de alinhamento
 - Julgador esperado: Claude Code, `claude-fable-5-2`, esforço `medium`. Só registro: a configuração não escolhe o modelo da sessão do humano. O humano inicia o Julgador com `claude --model claude-fable-5-2 --effort medium`.
 - Timeout de cada resposta: 15 minutos.
-- Labels: `review-for-human` (SPEC para o review); `aguardando-humano` (escalada pendente).
+- Label: `review-for-human` (SPEC para o review assíncrono; o fluxo não espera esse review).
 - Versões conferidas: {{versão do herdr e de cada CLI, com a data do `--help`}}.
 
 | Nome | `--kind` | Diretório do pane | Argumentos depois de `--` | Estado da prova |
 | --- | --- | --- | --- | --- |
 | opus | claude | raiz do repositório | `--model claude-opus-5-5 --effort medium --permission-mode dontAsk --add-dir <dir-do-agente> --allowedTools "Read Grep Glob WebSearch WebFetch Write(/<dir-do-agente>/**) Edit(/<dir-do-agente>/**)"` | {{`--help` executado em AAAA-MM-DD, ou pendência}} |
-| sol | codex | raiz do repositório | `-m gpt-6.1-sol -c model_reasoning_effort=medium --sandbox workspace-write -C <dir-do-agente> --ask-for-approval on-request --search` | {{estado}} |
+| sol | codex | raiz do repositório | `-m gpt-6.1-sol -c model_reasoning_effort=medium --sandbox workspace-write -C <dir-do-agente> --ask-for-approval never --search` | {{estado}} |
 | argon | agy | `<dir-do-agente>` | `--model gemini-4-argon --effort low --mode accept-edits --sandbox` | {{estado}} |
 ```
 
 `<dir-do-agente>` não é um marcador de template. `/alinhar-em-trio` troca esse texto pelo caminho absoluto do diretório do agente em cada sessão. Mantenha-o na configuração final.
 
-Os argumentos limitam a escrita de cada agente ao seu diretório. Não troque esses limites por um modo sem permissões. Se um CLI não aceita uma flag, registre a flag real que o `--help` mostra, ou a pendência.
+Os argumentos limitam a escrita de cada agente ao seu diretório e evitam diálogos de aprovação, que `/alinhar-em-trio` conta como falha. Não troque esses limites por um modo sem permissões. Se um CLI não aceita uma flag, registre a flag real que o `--help` mostra, ou a pendência.

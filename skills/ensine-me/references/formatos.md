@@ -31,9 +31,9 @@ docs/ensino/<tema>/
 ```
 
 - **Prefira o concreto:** "Revisar PRs com consultas SQL sem ajuda" é melhor que "aprender SQL".
-- **Questione o vago:** Sem um motivo concreto, continue a entrevista. Uma Missão ruim é pior que nenhuma.
+- **Não deixe vago:** Sem um motivo concreto na conversa, escreva a hipótese mais concreta e marque-a como `Suposição:`. Uma Missão vaga é pior que uma hipótese marcada.
 - **Mantenha curta:** A Missão cabe numa tela.
-- **Atualize quando muda:** Confirme com o usuário e grave um Registro sobre a mudança.
+- **Atualize quando muda:** Quando a conversa muda o objetivo, atualize a Missão e grave um Registro sobre a mudança.
 
 ## `REGISTROS.md`
 

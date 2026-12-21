@@ -77,6 +77,8 @@ def validate_package(root):
                 raise ValueError("description must contain 1–1024 characters")
             if "disable-model-invocation" in meta and type(meta["disable-model-invocation"]) is not bool:
                 raise ValueError("disable-model-invocation must be a boolean")
+            if meta.get("disable-model-invocation") is True:
+                raise ValueError("disable-model-invocation must not be true: every skill must be model-invocable")
             if not skill.read_text()[match.end():].strip():
                 raise ValueError("missing skill instructions")
         except (yaml.YAMLError, ValueError) as error:

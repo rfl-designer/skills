@@ -13,8 +13,7 @@
   | argon | agy | gemini-4-argon | low | <pane_id> | 0 |
 - Diretório da sessão: <caminho absoluto>
 - Tab do herdr: <tab_id>
-- Issue de escalada: nenhuma | <URL>
-- Estado: em debate | aguardando humano | SPEC em avaliação | publicada
+- Estado: em debate | bloqueada | SPEC em avaliação | publicada
 - Próxima rodada: <número>
 
 ## Árvore
@@ -36,25 +35,25 @@ Ramos recusados:
 - Mudanças de posição: <agente, rodada, argumento e de quem veio; ou nenhuma>
 - Concordâncias sem argumento recusadas: <agente e rodada; ou nenhuma>
 - Decisão: <formulação do Julgador>
-- Origem: unanimidade | decidido pelo humano (impasse)
-- Fatos de negócio do humano: <pergunta e resposta; ou nenhum>. Um fato de negócio não decide o nó: o trio decide com ele.
+- Origem: unanimidade | decidido pelo Julgador (impasse)
+- Suposições de negócio: <fato assumido e efeito se estiver errado; ou nenhuma>. Uma Suposição não decide o nó: o trio decide com ela.
 - Evidências: <`arquivo:linha`, URLs, protótipos e o resultado observado>
 - Concordância: opus CONCORDO; sol CONCORDO; argon CONCORDO
 
-## Perguntas ao humano
-| Nó | Motivo | Pergunta | Resposta | Canal |
-| --- | --- | --- | --- | --- |
-| <NN> | negócio, impasse, falha, diálogo ou OK | <texto> | <texto, ou pendente> | pane, ou Issue <URL> |
+## Resolução autônoma
+| Nó | Motivo | Marcador | Texto |
+| --- | --- | --- | --- |
+| <NN> | negócio, impasse, falha, diálogo ou OK | `Suposição`, `Decisão autônoma` ou `Bloqueio` | <escolha ou fato assumido — motivo ou efeito se estiver errado> |
 
 ## Falhas e diálogos
-- <rodada>, <agente>: <timeout, stalled, ausente, arquivo vazio ou diálogo>. Ação: <reinício, escalada ou instrução do humano>.
+- <rodada>, <agente>: <timeout, stalled, ausente, arquivo vazio ou diálogo>. Ação: <reinício, seguir com 2 agentes ou Bloqueio>.
 
 ## SPEC
 - Rascunho: <caminho>; versão atual v<n>
 - Leitura Independente: <linha no formato de `leitura-independente`>
 - Leituras: <1 ou 2>; versão que cada Leitor leu: <v1, v3>
-- Achados do Leitor: <achado, severidade, classe (`corrigir`, `contestar`, `perguntar` ou `mover para tickets`) e resolução>
-- Paráfrase: <confirmada pelo trio, ou recusada na rodada de OK n>
+- Achados do Leitor: <achado, severidade, classe (`corrigir`, `contestar`, `supor` ou `mover para tickets`) e resolução>
+- Paráfrase: <aceita pelo trio, ou recusada na rodada de OK n>
 - Rodadas de OK:
   - v1: opus OK; sol RECUSA (fidelidade, nó 03); argon OK
 - Glossário: <termos>

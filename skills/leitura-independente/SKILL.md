@@ -1,15 +1,22 @@
 ---
 name: leitura-independente
-description: Um Leitor novo, sem o histórico do chat, lê o rascunho de uma Spec ou de um plano de tickets antes da gravação. Ele devolve a Paráfrase e os achados; o autor resolve cada achado com o usuário. Use em /especificar e /planejar, antes de gravar o documento.
+description: Um Leitor novo, sem o histórico do chat, lê o rascunho de uma Spec ou de um plano de tickets antes da gravação. Ele devolve a Paráfrase e os achados; o autor compara a Paráfrase com a intenção registrada e resolve cada achado sem parar o fluxo. Use em /especificar e /planejar, antes de gravar o documento.
 ---
 
 # Leitura Independente da Spec e dos Tickets (`leitura-independente`)
 
 ## Configuração do projeto
-Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, pergunte só pelas escolhas necessárias ausentes e ofereça `/setup` uma vez, sem bloquear a tarefa.
+Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, use os defaults desta skill, registre cada um como `Decisão autônoma` e cite `/setup` uma vez no resumo final, sem bloquear a tarefa.
+
+## Execução autônoma
+Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
+- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
+- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições. Uma Suposição não para o fluxo: continue e encadeie a etapa seguinte.
+- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
+- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
 
 ## 1. Objetivo
-O implementador lê a Spec e o ticket sem o histórico do chat. Uma suposição que o documento não escreve vira uma decisão silenciosa dele. Antes da gravação, um Leitor novo lê o rascunho nas mesmas condições. Ele devolve a Paráfrase e os achados. O Autor resolve cada achado com o usuário.
+O implementador lê a Spec e o ticket sem o histórico do chat. Uma suposição que o documento não escreve vira uma decisão silenciosa dele. Antes da gravação, um Leitor novo lê o rascunho nas mesmas condições. Ele devolve a Paráfrase e os achados. O Autor compara a Paráfrase com a intenção registrada e resolve cada achado sem parar o fluxo.
 
 ## 2. Termos
 - **Autor:** o agente principal que escreveu o rascunho. Ele tem o histórico do chat.
@@ -17,22 +24,23 @@ O implementador lê a Spec e o ticket sem o histórico do chat. Uma suposição 
 - **Paráfrase:** o texto do Leitor, com as palavras dele, sobre o que o documento propõe e como o sistema atual funciona segundo o documento.
 - **Decisão aberta:** escolha que o documento deixa ao implementador.
 - **Modo Spec:** leitura do rascunho de `/especificar`.
-- **Modo Tickets:** leitura do rascunho de `/planejar`, com a Spec aprovada.
+- **Modo Tickets:** leitura do rascunho de `/planejar`, com a Spec gravada.
+- **Intenção registrada:** o que o Autor usa para julgar a Paráfrase. No modo Spec: o pedido original e o arquivo de alinhamento de `/alinhar`. No modo Tickets: a Spec gravada.
 
 ## 3. Regras Inegociáveis
 - **Use um Leitor novo a cada leitura:** Não use `fork` nem retome um Leitor anterior. Os dois herdam contexto.
-- **Passe só ponteiros:** Envie o modo, o caminho do rascunho, a Spec aprovada (modo Tickets), o glossário, a pasta de ADRs e a configuração do projeto. Não envie o histórico do chat, sua opinião sobre o rascunho ou o motivo das escolhas. A leitura procura justamente o motivo que o documento não escreve.
+- **Passe só ponteiros:** Envie o modo, o caminho do rascunho, a Spec gravada (modo Tickets), o glossário, a pasta de ADRs e a configuração do projeto. Não envie o histórico do chat, sua opinião sobre o rascunho ou o motivo das escolhas. A leitura procura justamente o motivo que o documento não escreve.
 - **Grave o rascunho fora do repositório:** Use um arquivo temporário, como `$TMPDIR/leitura-<slug>-<AAAA-MM-DD>.md`. Assim, a leitura vale para todo destino: Markdown, Issue do GitHub ou do GitLab.
 - **O Leitor só lê:** Ele não edita arquivos, não executa comandos e não cria subagentes.
-- **Não leia no mesmo contexto:** O Autor lê o que quis dizer, não o que escreveu. Sem subagentes, não faça a leitura você mesmo. Antes de gravar, faça uma pergunta ao usuário: fazer a leitura numa sessão nova, com o rascunho guardado, ou gravar agora com `Leitura Independente: não executada (sem subagentes)`. Uma sessão sem o histórico também lê sem contexto.
-- **Mostre a Paráfrase sem alteração:** Só o usuário conhece a intenção. Uma Paráfrase errada é um achado, mesmo sem outro achado.
-- **Grave o documento só depois da resposta do usuário.**
+- **Não leia no mesmo contexto:** O Autor lê o que quis dizer, não o que escreveu. Sem subagentes, não faça a leitura você mesmo. Grave o documento com `Leitura Independente: não executada (sem subagentes)` e escreva nele `Suposição: o documento é legível sem o histórico do chat — o implementador pode tomar decisões silenciosas`.
+- **Compare a Paráfrase sem alteração:** Compare o texto do Leitor, sem resumo nem correção, com a intenção registrada. Uma Paráfrase que omite, muda ou acrescenta uma decisão é um achado `corrigir`, mesmo sem outro achado.
+- **Grave o documento só depois de dar uma classe e uma resolução a cada achado.**
 - **Faça no máximo 2 leituras por documento:** Cada Leitor novo acha coisas diferentes. Zero achados não é o alvo.
 
 ## 4. Processo do Leitor
 Você não conhece este projeto. Você conhece a linguagem e os frameworks que a configuração do projeto registra. Um termo geral dessas ferramentas não é achado.
 
-1. **Leitura:** Leia o rascunho inteiro, o glossário, a configuração e os ADRs citados. No modo Tickets, leia também a Spec aprovada.
+1. **Leitura:** Leia o rascunho inteiro, o glossário, a configuração e os ADRs citados. No modo Tickets, leia também a Spec gravada.
 2. **Paráfrase:** Antes de procurar achados, escreva com suas palavras, em 2 a 5 frases por título:
    - Modo Spec: `O que a Spec propõe` e `Como o sistema atual funciona, segundo a Spec`.
    - Modo Tickets: `O que o plano entrega, em ordem`, e 1 frase por ticket.
@@ -85,7 +93,7 @@ Não lido: docs/adr/ (pasta ausente).
 4. **Classificação:** Dê uma classe a cada achado:
    - `corrigir`: o achado vale. Corrija o rascunho.
    - `contestar`: o Leitor errou. Cite a prova que ele podia ler: trecho do rascunho, termo do glossário, ADR, ou arquivo e símbolo do código. "Foi intencional" não é prova.
-   - `perguntar`: só o usuário responde. São comportamento, regra de negócio ou fato fora do repositório, como uma convenção da equipe. Depois da resposta, escreva o fato no rascunho, no glossário ou num ADR. O implementador também não lê a conversa.
+   - `supor`: só o usuário conhece o fato. São comportamento, regra de negócio ou fato fora do repositório, como uma convenção da equipe. Aplique a opção recomendada mais conservadora e reversível. Escreva-a no rascunho como `Suposição: <fato assumido> — <efeito se estiver errado>`. O implementador não lê a conversa.
    - `mover para tickets` (só modo Spec): o achado pede caminho de arquivo ou código. A Spec não muda. `/planejar` recebe o achado.
 
    Siga estas regras:
@@ -93,19 +101,15 @@ Não lido: docs/adr/ (pasta ausente).
    - Não mude a severidade. Se um `[BLOCKER]` parece menor, conteste-o com a prova.
    - O contexto que o Leitor pede é o contexto que o implementador precisa. Não descarte um achado porque "só um agente sem contexto precisa disso".
    - Você escreveu o rascunho. A vontade de contestar não prova que o Leitor errou.
-5. **Usuário:** Mostre numa mensagem, nesta ordem:
-   1. A Paráfrase, sem alteração.
-   2. Cada achado, com a classe e a correção proposta ou a prova.
-
-   Depois, pergunte se a Paráfrase corresponde à intenção do usuário. Em seguida, faça as perguntas dos achados `perguntar`, uma por vez. Espere cada resposta.
-6. **Correção:** Aplique ao rascunho as correções e as respostas. Quando o usuário decide manter um achado aberto, registre o achado e o motivo para o fechamento.
+5. **Comparação da Paráfrase:** Compare a Paráfrase, sem alteração, com a intenção registrada. Cada decisão omitida, mudada ou acrescentada vira um achado `corrigir`, com o trecho da intenção registrada que a Paráfrase contradiz.
+6. **Correção:** Aplique ao rascunho as correções e as Suposições. Registre cada achado contestado e a prova para o fechamento.
 7. **Segunda leitura:** Faça a segunda leitura só quando a primeira teve `[BLOCKER]` ou Paráfrase errada. Use um Leitor novo, só com o rascunho corrigido. Compare os achados com os da primeira leitura:
    - Um achado igual a um achado contestado (mesmo trecho e mesmo problema) continua contestado.
    - Um achado no trecho de uma correção mostra que a correção falhou. Corrija de novo.
 
-   Depois da segunda leitura, leve ao usuário cada `[BLOCKER]` ou `[IMPORTANTE]` ainda aberto. Pergunte uma vez: gravar com os achados abertos, ou voltar à etapa anterior (`/alinhar` para a Spec, `/especificar` para os tickets).
+   Depois da segunda leitura, resolva cada `[BLOCKER]` ou `[IMPORTANTE]` ainda aberto pela opção recomendada mais conservadora e reversível. Escreva-o no rascunho como `Suposição` e grave. Não faça uma terceira leitura.
 8. **Fechamento:** Depois da gravação no destino, apague o rascunho temporário. Escreva 1 linha na mensagem de fechamento, por exemplo:
-   `Leitura Independente: 2 leituras; 4 achados: 2 corrigidos, 1 contestado, 1 aberto por decisão do usuário (motivo); Paráfrase confirmada.`
+   `Leitura Independente: 2 leituras; 4 achados: 2 corrigidos, 1 contestado, 1 resolvido por Suposição; Paráfrase igual à intenção registrada.`
    Nos outros casos, escreva `não executada (sem subagentes)` ou `falhou`.
 
 ## 6. No Claude Code
@@ -115,7 +119,7 @@ Use o agente customizado `leitor`, com `model: inherit` e as ferramentas `Read, 
 2. Instale `leitura-independente` e `ste100-clean-code` para o Claude Code. O campo `skills` do template pré-carrega as duas.
 3. Delegue com `subagent_type: leitor`. Não use o tipo `fork`.
 4. O template não usa `omitClaudeMd`. O implementador lê as instruções do projeto (`CLAUDE.md`), e o Leitor lê nas mesmas condições.
-5. Sem o agente registrado, use o subagente geral com o mesmo contrato e o caminho desta skill. Avise o usuário: o subagente geral tem todas as ferramentas, e a regra "só lê" fica só na instrução. Criar o primeiro diretório de agentes durante a sessão pode exigir reiniciar o Claude Code.
+5. Sem o agente registrado, use o subagente geral com o mesmo contrato e o caminho desta skill. Escreva no fechamento: o subagente geral tem todas as ferramentas, e a regra "só lê" fica só na instrução. Um diretório de agentes criado durante a sessão pode carregar só depois de reiniciar o Claude Code; até lá, use o subagente geral.
 
 Fonte: [subagentes do Claude Code](https://code.claude.com/docs/en/sub-agents).
 
@@ -125,18 +129,18 @@ Fonte: [subagentes do Claude Code](https://code.claude.com/docs/en/sub-agents).
 | "Eu escrevi o rascunho; releio eu mesmo." | **Proibido.** O Autor lê o que quis dizer, não o que escreveu. Use um Leitor novo. |
 | "Passo o histórico ao Leitor para ele entender melhor." | **Proibido.** O implementador não recebe o histórico. O Leitor lê nas mesmas condições. |
 | "Uso um `fork`; é mais rápido." | **Proibido.** O `fork` herda a conversa e lê com o contexto do Autor. |
-| "A Paráfrase está quase certa; resumo para o usuário." | **Proibido.** Mostre a Paráfrase sem alteração. Só o usuário a compara com a intenção. |
+| "A Paráfrase está quase certa; resumo e sigo." | **Proibido.** Compare a Paráfrase sem alteração com a intenção registrada. Cada divergência é um achado `corrigir`. |
 | "O Leitor não entendeu; contesto." | **Proibido.** Uma lacuna de compreensão não se contesta. Falta contexto no documento. |
-| "Foi intencional; contesto." | **Proibido.** Cite a prova que o Leitor podia ler, ou pergunte ao usuário. |
+| "Foi intencional; contesto." | **Proibido.** Cite a prova que o Leitor podia ler, ou classifique o achado como `supor` e escreva a `Suposição` no rascunho. |
 | "Só um agente sem contexto precisa desse detalhe." | **Proibido.** O implementador também lê sem contexto. Escreva o detalhe, ou mova-o para os tickets se ele é caminho ou código. |
-| "Faço leituras até não ter achados." | **Proibido.** Faça no máximo 2 leituras. Depois, leve os achados abertos ao usuário. |
-| "Sem subagente, faço a leitura aqui mesmo." | **Proibido.** Pergunte antes de gravar: leitura numa sessão nova, ou gravação com `não executada (sem subagentes)`. |
-| "Sem subagente, gravo agora e ofereço a leitura depois." | **Proibido.** Num destino como uma Issue, gravar e corrigir depois custa mais que uma pergunta. Pergunte antes de gravar. |
+| "Faço leituras até não ter achados." | **Proibido.** Faça no máximo 2 leituras. Depois, resolva os achados abertos como `Suposição` no rascunho. |
+| "Sem subagente, faço a leitura aqui mesmo." | **Proibido.** O Autor lê o que quis dizer. Grave com `não executada (sem subagentes)` e escreva a `Suposição` no documento. |
+| "Só o usuário sabe esta regra; paro e espero a resposta." | **Proibido.** Classifique o achado como `supor`. Aplique a opção mais conservadora e reversível e escreva a `Suposição` no rascunho. |
 
 ## 8. Prova de Execução (Critério de Saída)
 - `[measured]` Leitor novo, só com ponteiros e sem histórico. Tipo de agente informado: `leitor` registrado ou subagente geral.
-- `[measured]` Paráfrase mostrada ao usuário sem alteração, antes da gravação.
-- `[measured]` Cada achado com classe. Contestação com prova que o Leitor podia ler. Resposta de cada pergunta escrita no documento, no glossário ou num ADR.
+- `[measured]` Paráfrase comparada sem alteração com a intenção registrada, antes da gravação. Cada divergência tratada como achado `corrigir`.
+- `[measured]` Cada achado com classe. Contestação com prova que o Leitor podia ler. Cada achado `supor` escrito no documento como `Suposição`.
 - `[measured]` No máximo 2 leituras.
-- `[measured]` Sem subagentes: pergunta ao usuário antes da gravação, sem leitura no mesmo contexto.
+- `[measured]` Sem subagentes: documento gravado com `não executada (sem subagentes)` e a `Suposição`, sem leitura no mesmo contexto.
 - `[measured]` Linha `Leitura Independente:` na mensagem de fechamento.

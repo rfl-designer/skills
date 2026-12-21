@@ -1,18 +1,24 @@
 ---
 name: mapear
-description: Cria e mantém o Mapa de Features da aplicação, um índice e um arquivo por Feature com entradas do usuário, receitas de condução e armadilhas. Em aplicações com vários Domínios, delega cada Domínio a um subagente Mapeador. Atualiza o mapa depois de mudanças e o audita contra o código, sem operar o app. Use quando o usuário digitar /mapear.
+description: Cria e mantém o Mapa de Features da aplicação, um índice e um arquivo por Feature com entradas do usuário, receitas de condução e armadilhas. Em aplicações com vários Domínios, delega cada Domínio a um subagente Mapeador. Atualiza o mapa depois de mudanças e o audita contra o código, sem operar o app. Use para criar o Mapa de Features, atualizá-lo depois de uma mudança ou auditá-lo contra o código, ou quando o usuário digitar /mapear.
 argument-hint: "[auditar] [Domínio ou Feature]"
-disable-model-invocation: true
 ---
 
 # Mapear Features da Aplicação (`/mapear`)
 
 ## Configuração do projeto
-Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, pergunte só pelas escolhas necessárias ausentes e ofereça `/setup` uma vez, sem bloquear a tarefa.
+Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, use os defaults desta skill, registre cada um como `Decisão autônoma` e cite `/setup` uma vez no resumo final, sem bloquear a tarefa.
 
 **Perfil de stack:** Esta skill não assume linguagem nem framework. Se a configuração ou os manifests mostram Laravel, leia também o [inventário Laravel](references/inventario-laravel.md): ele dá o comando de cada fonte do inventário. Sem perfil para a stack do projeto, aplique cada regra com o mecanismo equivalente da stack.
 
-O destino do mapa vem da linha `Mapa de Features` na tabela de destinos. Sem essa linha, recomende `docs/features/` e confirme antes de gravar. Depois, acrescente a linha à configuração existente e preserve o resto.
+O destino do mapa vem da linha `Mapa de Features` na tabela de destinos. Sem essa linha, use `docs/features/` e grave `Decisão autônoma: destino docs/features/ — default da skill`. Depois, acrescente a linha à configuração existente e preserve o resto.
+
+## Execução autônoma
+Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
+- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
+- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições. Uma Suposição não para o fluxo: continue e encadeie a etapa seguinte.
+- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
+- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
 
 ## 1. Objetivo
 Manter na aplicação um inventário de comportamento, do ponto de vista do usuário: o **Mapa de Features**. Um agente lê só o Arquivo de Feature da mudança, conduz cada entrada listada e sabe que prova vale. Uma pessoa usa o mapa como checklist de regressão. Esta skill faz o inventário, cria e atualiza o mapa e o confere contra o código. Ela não opera o app: `/conduzir` executa as receitas e atualiza a linha `Estado:`.
@@ -57,24 +63,24 @@ Em monorepo, crie um mapa por app, no destino do escopo desse app.
 
 ## 5. Criar
 1. **Inventário:** Siga o [inventário](references/inventario.md). Grave `ancoras.txt` e `dominios.md` fora do repositório.
-2. **Confirmação:** Mostre os Domínios, as Features estimadas, o tamanho e o destino. Na aplicação grande, mostre também o número de Mapeadores e de ondas e aguarde a confirmação. Na pequena, continue sem esperar, exceto quando falta o destino.
+2. **Plano:** Grave no resumo final os Domínios, as Features estimadas, o tamanho e o destino. Na aplicação grande, grave também o número de Mapeadores e de ondas. Continue sem pausa. Sem destino configurado, use o destino default da seção Configuração.
 3. **README raiz:** Grave as seções comuns: pré-condições base com Diagnóstico, convenções, prova e lacunas, contrato e manutenção. Use os comandos, a URL e a ferramenta de navegador da configuração. Defina aqui o que todos os Arquivos de Feature repetem: a autenticação na condução, as sessões gravadas e o comando base da ferramenta. Os Mapeadores leem este arquivo e não inventam outra convenção.
 4. **Mapear:** Na aplicação pequena, grave cada Arquivo de Feature. Na grande, delegue os Domínios com o contrato do modo Criar. Aguarde cada onda antes da próxima.
 5. **Reconciliar:**
    - Confira cada retorno: arquivos gravados, cobertura das Âncoras e escrita só na pasta do Domínio. Prove a pasta com `git status`.
    - Resolva Âncoras repetidas ou sem dono. Decida cada proposta de `Fora do mapa`.
    - Unifique convenções divergentes entre Domínios, como nomes de variáveis e arquivos de sessão.
-   - Reúna as dúvidas dos retornos. Reporte ao usuário cada comportamento suspeito como possível defeito, com o caso concreto.
+   - Reúna as dúvidas dos retornos. Reporte no resultado cada comportamento suspeito como possível defeito, com o caso concreto.
    - Grave o índice, a seção `Fora do mapa` e `jornadas.md` com as jornadas candidatas.
    - Rode o conferidor com `--ancoras`. Corrija até passar.
-6. **Registrar:** Grave `Base: commit <HEAD> em <data>` no README. Grave a linha de destino na configuração. Rode o conferidor de novo. Ofereça `/conduzir` para provar as receitas.
+6. **Registrar:** Grave `Base: commit <HEAD> em <data>` no README. Grave a linha de destino na configuração. Rode o conferidor de novo. Indique `/conduzir` como próximo passo para provar as receitas.
 
 ## 6. Atualizar
 1. **Alcance:** Use o alvo do usuário. Sem alvo, use `git diff <Base>..HEAD` e o working tree. Se o commit da Base não está no histórico, use `git log --since=<data da Base>`.
 2. **Features afetadas:** Traduza cada arquivo alterado em Âncoras: a rota, o componente, o comando ou o componente que renderiza a view. Busque cada Âncora no mapa com `rg`. Gere o inventário atual e rode o conferidor com `--ancoras` para achar Âncoras novas e removidas.
 3. **Editar:** Atualize Sub-features, entradas, receitas e armadilhas das Features afetadas. Uma Feature nova recebe um arquivo e uma linha no índice. Uma Feature removida perde os dois e sai de `jornadas.md`.
 4. **Estado:** Marque `não conduzida` em cada Feature com receita nova ou alterada.
-5. **Registrar:** Mova a `Base:` para o HEAD só depois de reconciliar todo o alcance. Rode o conferidor. Ofereça `/conduzir` para as Features marcadas `não conduzida`.
+5. **Registrar:** Mova a `Base:` para o HEAD só depois de reconciliar todo o alcance. Rode o conferidor. Indique `/conduzir` como próximo passo para as Features marcadas `não conduzida`.
 
 Se o alcance toca 3 ou mais Domínios, delegue um Mapeador por Domínio afetado, como no Criar.
 
@@ -84,19 +90,19 @@ Se o alcance toca 3 ou mais Domínios, delegue um Mapeador por Domínio afetado,
 3. **Reconciliar:** Confira por amostra cada Deriva citada com `arquivo:linha`. Procure no histórico recente entradas novas sem Feature. Exija um caminho concreto antes de declarar uma falta.
 4. **Triagem:**
    - **Deriva do mapa:** o código está certo e o mapa está errado. Corrija o mapa e marque a receita alterada `não conduzida`.
-   - **Defeito do produto:** o código está errado. Reporte com o caso concreto e ofereça `/depurar`. Não altere o mapa nem o código.
+   - **Defeito do produto:** o código está errado. Reporte com o caso concreto e indique `/depurar` como próximo passo. Não altere o mapa nem o código.
 5. **Resultado:** Declare um destes resultados:
    - `em dia`: cobertura completa e nada para corrigir.
    - `corrigido`: um conjunto de correções provadas. Releia cada arquivo alterado.
    - `bloqueado`: a cobertura não terminou. Diga o que bloqueou.
 
-   A leitura do código não prova comportamento. Ofereça `/conduzir` com o mesmo alcance.
+   A leitura do código não prova comportamento. Indique `/conduzir` com o mesmo alcance como próximo passo.
 
 ## 8. Racionalizações Proibidas (Anti-Atalho)
 | Desculpa do Agente | Regra Correta |
 |---|---|
 | "Li o código do componente; posso marcar a receita `conduzida`." | **Proibido.** Esta skill grava só `não conduzida`. `/conduzir` prova a receita no app. |
-| "Vou rodar o seed para conferir uma receita." | **Proibido.** Esta skill não grava no banco. Deixe a receita `não conduzida` e ofereça `/conduzir`. |
+| "Vou rodar o seed para conferir uma receita." | **Proibido.** Esta skill não grava no banco. Deixe a receita `não conduzida` e indique `/conduzir`. |
 | "O app é grande; vou mapear só os menus principais." | **Proibido.** Cada Âncora vai para uma Feature ou para `Fora do mapa`, com o motivo. |
 | "O botão sumiu do template; vou tirar a Sub-feature do mapa." | **Proibido.** Classifique primeiro. Sem commit, Spec ou pedido que explique a remoção, é defeito do produto. Reporte-o. |
 | "Vou pedir aos Mapeadores o conteúdo dos arquivos para revisar tudo." | **Proibido.** Peça o retorno curto. Leia por amostra e rode o conferidor. |

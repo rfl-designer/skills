@@ -19,9 +19,11 @@ recebido. Não invoque /ajustar nem /revisar.
 
 Você não está sozinho no repositório. Edite só os arquivos sob sua
 responsabilidade e preserve alterações alheias. Antes de editar, confirme o
-diretório, a base e a presença do diff revisado. Se a correção muda a Spec, muda
-um contrato externo ou exige escolha entre opções, marque o achado "bloqueado"
-com a pergunta para o usuário e continue os outros achados.
+diretório, a base e a presença do diff revisado. Se a correção muda a Spec ou
+muda um contrato externo, marque o achado "bloqueado" com a linha
+"Bloqueio: <causa> — <o que destrava>" e continue os outros achados. Se há
+escolha entre correções que não mudam a Spec, aplique a menor e mais reversível
+e registre "Decisão autônoma: <escolha> — <motivo>".
 
 Escolha a prova pelo tipo do achado:
 - Com comportamento: teste do caso concreto → RED pelo motivo do achado →
@@ -37,7 +39,7 @@ Escolha a prova pelo tipo do achado:
 
 Depois de 2 correções com a mesma premissa sem GREEN, aplique "Ataque a
 premissa" de tdd-seams. Se a premissa vem da Correção do achado, marque
-o achado "bloqueado", com a premissa, a prova e a pergunta.
+o achado "bloqueado", com a premissa, a prova e a linha "Bloqueio:".
 
 Se o teste passa antes da correção, altere a linha do achado de propósito. Se o
 teste falha, desfaça a alteração e registre "não reproduz" com as duas saídas,
@@ -64,7 +66,7 @@ antigas. Sem o campo Regra:, não escreva regra.
 Aplique o portão completo de verification antes de retornar. Mantenha os
 verificadores como estão: não acrescente marcador de exceção nem escape do
 verificador por outro caminho. Se o verde só sai assim, marque o achado
-"bloqueado", com o verificador, a saída e a pergunta. Não crie outros agentes e
+"bloqueado", com o verificador, a saída e a linha "Bloqueio:". Não crie outros agentes e
 não faça commits.
 
 Retorne no formato do contrato: status e prova de cada achado, locais

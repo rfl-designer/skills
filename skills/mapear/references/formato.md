@@ -112,7 +112,7 @@ Uma Âncora liga a Feature a um identificador estável do código. Com ela, um a
 
 `/mapear` grava só `não conduzida`. `/conduzir` e `verification` gravam os outros valores depois de uma condução real.
 
-Um defeito do produto não muda o Estado. O agente o reporta ao usuário. O mapa continua com o comportamento esperado.
+Um defeito do produto não muda o Estado. O agente o reporta no resultado. O mapa continua com o comportamento esperado.
 
 ## jornadas.md
 

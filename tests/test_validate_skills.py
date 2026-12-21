@@ -12,7 +12,7 @@ class PackageValidationTest(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.skill = self.root / "skills" / "example" / "SKILL.md"
         self.skill.parent.mkdir(parents=True)
-        self.skill.write_text("---\nname: example\ndescription: Run a task.\ndisable-model-invocation: true\n---\n# Task\n")
+        self.skill.write_text("---\nname: example\ndescription: Run a task.\ndisable-model-invocation: false\n---\n# Task\n")
 
     def add(self, text):
         self.skill.write_text(self.skill.read_text() + text)
@@ -29,8 +29,12 @@ class PackageValidationTest(unittest.TestCase):
         self.assertTrue(any("duplicated" in error for error in validate_package(self.root)))
 
     def test_rejects_string_invocation_boolean(self):
-        self.skill.write_text(self.skill.read_text().replace("true", '"true"'))
+        self.skill.write_text(self.skill.read_text().replace("false", '"false"'))
         self.assertTrue(any("boolean" in error for error in validate_package(self.root)))
+
+    def test_rejects_skill_hidden_from_model(self):
+        self.skill.write_text(self.skill.read_text().replace("false", "true"))
+        self.assertTrue(any("model-invocable" in error for error in validate_package(self.root)))
 
     def test_rejects_mismatched_name(self):
         self.skill.write_text(self.skill.read_text().replace("name: example", "name: other"))
