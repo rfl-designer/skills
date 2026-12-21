@@ -1,7 +1,6 @@
 ---
 name: implementar
-description: Orquestra a implementação dos tickets planejados de uma Especificação com subagentes por fatia, TDD na Costura e o portão de verificação, em qualquer linguagem ou framework. Use quando o usuário digitar /implementar.
-disable-model-invocation: true
+description: Orquestra a implementação dos tickets planejados de uma Especificação com subagentes por fatia, TDD na Costura e o portão de verificação, em qualquer linguagem ou framework. Use quando os tickets planejados de uma Spec estiverem prontos para implementação, ou quando o usuário digitar /implementar.
 ---
 
 # Implementar Fatia Vertical com TDD (`/implementar`)

@@ -1,8 +1,7 @@
 ---
 name: ajustar
-description: Corrige os achados de um relatório de /revisar com subagentes Ajustadores. Agrupa os achados em Lotes, prova cada correção pelo tipo do achado, segue cada valor alterado até os consumidores e verifica o estado integrado. Use quando o usuário digitar /ajustar.
+description: Corrige os achados de um relatório de /revisar com subagentes Ajustadores. Agrupa os achados em Lotes, prova cada correção pelo tipo do achado, segue cada valor alterado até os consumidores e verifica o estado integrado. Use quando um relatório de /revisar tiver achados para corrigir, ou quando o usuário digitar /ajustar.
 argument-hint: "[números dos achados, ex.: 2 5]"
-disable-model-invocation: true
 ---
 
 # Corrigir os Achados da Revisão (`/ajustar`)

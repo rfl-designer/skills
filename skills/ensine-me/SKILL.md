@@ -1,8 +1,7 @@
 ---
 name: ensine-me
-description: Ensina um tema ou explica código do repositório em Lições HTML curtas, em português ASD-STE100, com fontes citadas. Pergunta antes se a Lição vai para um arquivo local ou um artefato Claude. Use quando o usuário digitar /ensine-me.
+description: Ensina um tema ou explica código do repositório em Lições HTML curtas, em português ASD-STE100, com fontes citadas. Pergunta antes se a Lição vai para um arquivo local ou um artefato Claude. Use quando o usuário pedir para aprender um tema ou entender código do repositório, ou quando digitar /ensine-me.
 argument-hint: "O que você quer aprender?"
-disable-model-invocation: true
 ---
 
 # Ensinar em Lições Curtas (`/ensine-me`)

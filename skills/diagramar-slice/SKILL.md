@@ -1,8 +1,7 @@
 ---
 name: diagramar-slice
-description: Gera um diagrama HTML de vertical slice a partir do diff de uma branch contra a base. Mostra os arquivos alterados por camada técnica e abre o diff de cada arquivo num modal. Com git, grava um HTML descartável fora do repositório; sem git, gera um artefato Claude a partir do diff colado. No fim, pergunta se o usuário já revisou e apaga o HTML. Use quando o usuário digitar /diagramar-slice.
+description: Gera um diagrama HTML de vertical slice a partir do diff de uma branch contra a base. Mostra os arquivos alterados por camada técnica e abre o diff de cada arquivo num modal. Com git, grava um HTML descartável fora do repositório; sem git, gera um artefato Claude a partir do diff colado. No fim, pergunta se o usuário já revisou e apaga o HTML. Use para mostrar as camadas alteradas por uma branch antes da revisão, ou quando o usuário digitar /diagramar-slice.
 argument-hint: "[base] [alvo] [--contexto <glob>] [--camadas <arquivo>]"
-disable-model-invocation: true
 ---
 
 # Diagramar a Slice de uma Branch (`/diagramar-slice`)

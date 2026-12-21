@@ -1,8 +1,7 @@
 ---
 name: conduzir
-description: Conduz as receitas do Mapa de Features no app local, atualiza a linha Estado e separa Deriva, lacuna de condução e defeito do produto. Antes da primeira condução, prova que o app e os testes usam o banco permitido. Use quando o usuário digitar /conduzir.
+description: Conduz as receitas do Mapa de Features no app local, atualiza a linha Estado e separa Deriva, lacuna de condução e defeito do produto. Antes da primeira condução, prova que o app e os testes usam o banco permitido. Use para conduzir as receitas do Mapa de Features no app local depois de uma mudança, ou quando o usuário digitar /conduzir.
 argument-hint: "[tudo | Domínio | Feature]"
-disable-model-invocation: true
 ---
 
 # Conduzir o Mapa de Features (`/conduzir`)

@@ -18,7 +18,7 @@ Instale também `deep-modules`, `tdd-seams`, `verification`
 e `ste100-clean-code` para o Claude Code. O campo `skills` pré-carrega essas
 disciplinas; confira sua disponibilidade e forneça os caminhos resolvidos no
 contrato de delegação. `/implementar` não deve entrar nessa lista, pois coordena
-o fluxo e tem invocação explícita.
+o fluxo: o principal a invoca, não o implementador.
 
 ## Iniciar e conferir
 

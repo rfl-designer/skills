@@ -1,7 +1,6 @@
 ---
 name: planejar
-description: Decompõe uma Especificação (Spec) aprovada em um grafo de Fatias Verticais com Throughput Checkpoint, usando o destino de tickets configurado e perguntando apenas se faltar. Antes de gravar, um Leitor novo lê os tickets. Use quando o usuário digitar /planejar.
-disable-model-invocation: true
+description: Decompõe uma Especificação (Spec) aprovada em um grafo de Fatias Verticais com Throughput Checkpoint, usando o destino de tickets configurado e perguntando apenas se faltar. Antes de gravar, um Leitor novo lê os tickets. Use quando uma Spec aprovada precisar virar tickets, ou quando o usuário digitar /planejar.
 ---
 
 # Planejar Grafo de Fatias Verticais (`/planejar`)

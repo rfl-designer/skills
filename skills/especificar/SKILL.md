@@ -1,7 +1,6 @@
 ---
 name: especificar
-description: Sintetiza o alinhamento em uma Especificação (Spec) com Fronteiras e contratos nas Costuras existentes ou propostas, usando o destino configurado e perguntando apenas se faltar. Antes de gravar, um Leitor novo lê o rascunho. Use quando o usuário digitar /especificar.
-disable-model-invocation: true
+description: Sintetiza o alinhamento em uma Especificação (Spec) com Fronteiras e contratos nas Costuras existentes ou propostas, usando o destino configurado e perguntando apenas se faltar. Antes de gravar, um Leitor novo lê o rascunho. Use depois do alinhamento, e do protótipo se houver, para gravar a Spec, ou quando o usuário digitar /especificar.
 ---
 
 # Especificar Funcionalidade e Fronteiras (`/especificar`)

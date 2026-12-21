@@ -1,8 +1,7 @@
 ---
 name: pausar
-description: Para o trabalho numa fronteira segura e grava uma nota de handoff para que um agente novo retome sem refazer nada. Use quando o usuário digitar /pausar.
+description: Para o trabalho numa fronteira segura e grava uma nota de handoff para que um agente novo retome sem refazer nada. Use quando a sessão precisar parar (contexto perto do limite, fim de etapa ou troca de agente) e outro agente for retomar, ou quando o usuário digitar /pausar.
 argument-hint: "Qual é o foco da próxima sessão?"
-disable-model-invocation: true
 ---
 
 # Pausar e Passar o Trabalho (`/pausar`)

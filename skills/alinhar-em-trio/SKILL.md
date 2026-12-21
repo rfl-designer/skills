@@ -1,8 +1,7 @@
 ---
 name: alinhar-em-trio
-description: Só no herdr. O Julgador conduz 3 agentes de modelos diferentes pela árvore de decisão de uma ideia, com unanimidade em cada nó, condensa as decisões numa SPEC que o trio aprova e a publica para review-for-human. Substitui /alinhar, /prototipar e /especificar nesse fluxo. Use quando o usuário digitar /alinhar-em-trio.
+description: Só no herdr. O Julgador conduz 3 agentes de modelos diferentes pela árvore de decisão de uma ideia, com unanimidade em cada nó, condensa as decisões numa SPEC que o trio aprova e a publica para review-for-human. Substitui /alinhar, /prototipar e /especificar nesse fluxo. Use quando o fluxo rodar no herdr e uma ideia precisar de alinhamento por um trio de modelos, ou quando o usuário digitar /alinhar-em-trio.
 argument-hint: "<ideia> | retomar <link da Issue ou caminho da nota> | <link da SPEC publicada>"
-disable-model-invocation: true
 ---
 
 # Alinhar em Trio no herdr (`/alinhar-em-trio`)

@@ -1,7 +1,6 @@
 ---
 name: depurar
-description: Diagnostica e corrige bugs por método científico, em qualquer linguagem ou framework (reproduzir num teste, localizar por busca binária, corrigir na causa raiz e validar). Use quando o usuário digitar /depurar.
-disable-model-invocation: true
+description: Diagnostica e corrige bugs por método científico, em qualquer linguagem ou framework (reproduzir num teste, localizar por busca binária, corrigir na causa raiz e validar). Use quando um bug, erro, teste com falha ou regressão precisar de diagnóstico e correção, ou quando o usuário digitar /depurar.
 ---
 
 # Diagnóstico Científico e Correção de Bugs (`/depurar`)

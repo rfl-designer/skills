@@ -95,9 +95,9 @@ Execute `/mapear` depois do `/setup` para criar o Mapa de Features: um índice e
 
 Use `/implmentar-em-par` no lugar de `/implementar` para revisar a implementação por componente. O agente explica RED e pausa antes da produção. Depois, implementa e explica um componente por vez, aguardando sua revisão. O teste pode continuar vermelho entre etapas; a Fatia Vertical termina com GREEN e verificação completa.
 
-## Skills de usuário
+## Skills de fluxo
 
-Use os comandos abaixo. `/setup` também pode ser solicitado em linguagem natural ao configurar o projeto.
+O modelo pode invocar todas as skills sozinho, pela descrição de cada uma. Isso permite um fluxo autônomo. Você também pode digitar os comandos abaixo. Nenhuma skill usa `disable-model-invocation: true`; o validador recusa esse campo com valor `true`.
 
 | Skill | Função |
 | --- | --- |

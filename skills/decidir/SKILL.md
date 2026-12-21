@@ -1,8 +1,7 @@
 ---
 name: decidir
-description: Decide o desfecho de uma entrega depois de /revisar (publicar atrás de feature flag, descartar ou registrar a tentativa no Registro de Impossíveis) e grava uma linha nas Métricas de Entrega. Também encerra uma entrega publicada na data da Spec e revisita as tentativas registradas. Use quando o usuário digitar /decidir.
+description: Decide o desfecho de uma entrega depois de /revisar (publicar atrás de feature flag, descartar ou registrar a tentativa no Registro de Impossíveis) e grava uma linha nas Métricas de Entrega. Também encerra uma entrega publicada na data da Spec e revisita as tentativas registradas. Use depois de /revisar para decidir o desfecho de uma entrega, na data de encerramento de uma Spec publicada, ou quando o usuário digitar /decidir.
 argument-hint: "[encerrar <Spec> | revisitar]"
-disable-model-invocation: true
 ---
 
 # Decidir o Desfecho (`/decidir`)

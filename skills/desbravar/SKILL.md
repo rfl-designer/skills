@@ -1,7 +1,6 @@
 ---
 name: desbravar
-description: Planeja um esforço grande demais para uma sessão de agente como uma Carta de Tickets de Decisão no rastreador configurado e resolve um ticket por sessão até o caminho ao Destino ficar claro. Use quando o usuário digitar /desbravar.
-disable-model-invocation: true
+description: Planeja um esforço grande demais para uma sessão de agente como uma Carta de Tickets de Decisão no rastreador configurado e resolve um ticket por sessão até o caminho ao Destino ficar claro. Use quando um esforço for grande ou incerto demais para uma sessão de agente, ou quando o usuário digitar /desbravar.
 ---
 
 # Desbravar um Esforço Grande (`/desbravar`)

@@ -1,8 +1,7 @@
 ---
 name: mapear
-description: Cria e mantém o Mapa de Features da aplicação, um índice e um arquivo por Feature com entradas do usuário, receitas de condução e armadilhas. Em aplicações com vários Domínios, delega cada Domínio a um subagente Mapeador. Atualiza o mapa depois de mudanças e o audita contra o código, sem operar o app. Use quando o usuário digitar /mapear.
+description: Cria e mantém o Mapa de Features da aplicação, um índice e um arquivo por Feature com entradas do usuário, receitas de condução e armadilhas. Em aplicações com vários Domínios, delega cada Domínio a um subagente Mapeador. Atualiza o mapa depois de mudanças e o audita contra o código, sem operar o app. Use para criar o Mapa de Features, atualizá-lo depois de uma mudança ou auditá-lo contra o código, ou quando o usuário digitar /mapear.
 argument-hint: "[auditar] [Domínio ou Feature]"
-disable-model-invocation: true
 ---
 
 # Mapear Features da Aplicação (`/mapear`)

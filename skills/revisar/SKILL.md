@@ -1,7 +1,6 @@
 ---
 name: revisar
-description: Executa Revisão Adversarial em contexto limpo (Standards + Spec + Segurança), em qualquer linguagem ou framework, com cada achado provado por execução, e gera o resumo de PR com Raio de Explosão. Use quando o usuário digitar /revisar.
-disable-model-invocation: true
+description: Executa Revisão Adversarial em contexto limpo (Standards + Spec + Segurança), em qualquer linguagem ou framework, com cada achado provado por execução, e gera o resumo de PR com Raio de Explosão. Use depois de implementar e antes de abrir ou atualizar um PR, ou quando o usuário digitar /revisar.
 ---
 
 # Revisão Adversarial e Briefing de Entrega (`/revisar`)

@@ -1,7 +1,6 @@
 ---
 name: prototipar
-description: Constrói um protótipo descartável para responder uma pergunta de design (modelo de estado ou layout de tela) antes da Especificação. Use quando o usuário digitar /prototipar.
-disable-model-invocation: true
+description: Constrói um protótipo descartável para responder uma pergunta de design (modelo de estado ou layout de tela) antes da Especificação. Use quando uma pergunta de design sobre modelo de estado ou layout bloquear a Spec, ou quando o usuário digitar /prototipar.
 ---
 
 # Protótipo Descartável (`/prototipar`)

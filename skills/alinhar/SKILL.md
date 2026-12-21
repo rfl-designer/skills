@@ -1,7 +1,6 @@
 ---
 name: alinhar
-description: Conduz entrevista pré-código em rodadas de perguntas numeradas, atualiza o vocabulário no glossário configurado e registra decisões difíceis de reverter em ADRs. Use quando o usuário digitar /alinhar.
-disable-model-invocation: true
+description: Conduz entrevista pré-código em rodadas de perguntas numeradas, atualiza o vocabulário no glossário configurado e registra decisões difíceis de reverter em ADRs. Use antes de especificar uma ideia ou mudança nova, quando faltar alinhamento de vocabulário ou de decisões, ou quando o usuário digitar /alinhar.
 ---
 
 # Alinhar Requisitos e Domínio (`/alinhar`)
