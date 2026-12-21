@@ -63,7 +63,7 @@ Use o agente customizado `mapeador`, com `model: claude-sonnet-5-5` e `effort: m
 1. Copie o [template](../assets/mapeador.md) para `.claude/agents/mapeador.md` na raiz do projeto consumidor. Se o arquivo já existe, preserve as customizações.
 2. Instale `ste100-clean-code` para o Claude Code. O campo `skills` do template pré-carrega essa skill.
 3. Delegue com `subagent_type: mapeador`, sem override de modelo. Envie vários Mapeadores na mesma mensagem para rodarem em paralelo.
-4. Confira o modelo e o esforço efetivos em `/tasks`. `CLAUDE_CODE_EFFORT_LEVEL` e políticas de modelo podem substituir o template. Se o resultado diverge, informe a causa; não declare Sonnet 5.5 medium sem confirmação.
+4. Confira o modelo e o esforço efetivos em `/tasks`. `CLAUDE_CODE_EFFORT_LEVEL` e políticas de modelo podem substituir o template. Se o resultado diverge, informe a causa; não declare Sonnet 5.5 medium sem a prova de `/tasks`.
 5. Sem o agente registrado, use o subagente geral com o mesmo contrato. Informe que ele herda o modelo do principal. Criar o primeiro diretório de agentes durante a sessão pode exigir reiniciar o Claude Code.
 
 ## Em outros ambientes

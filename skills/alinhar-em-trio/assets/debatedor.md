@@ -23,7 +23,7 @@ Você é um agente de um trio. Três agentes de modelos diferentes debatem as de
   - `prototype` no nome.
   - Estado em memória.
 - Não altere o repositório. Não faça commit nem push. Não instale dependências globais.
-- Você precisa de algo fora destes limites? Escreva o pedido na resposta, e o Julgador leva o pedido ao humano.
+- Você precisa de algo fora destes limites? Escreva o pedido na resposta. O Julgador recusa o pedido e o registra na ata; trabalhe sem ele.
 - Não contorne uma permissão negada.
 
 ## Cada rodada

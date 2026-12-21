@@ -28,14 +28,19 @@ o fluxo: o principal a invoca, não o implementador.
 - Confira o modelo e o esforço efetivos em `/tasks` durante a execução.
   `CLAUDE_CODE_EFFORT_LEVEL` prevalece sobre o esforço do arquivo, e uma política
   ou configuração forçada de modelo pode substituir o modelo solicitado. Se o
-  resultado divergir, informe a causa e resolva a configuração com o usuário;
-  não declare Sonnet 5.5 medium sem confirmação nem troque de modelo em silêncio.
-- Se o agente não aparecer, confirme seu registro. Criar o primeiro diretório
-  de agentes durante a sessão pode exigir reiniciar o Claude Code. Preserve o
-  checkpoint e informe o passo necessário; não finja que houve delegação.
-- Se a versão, conta ou provedor não aceitar o modelo ou o esforço, reporte o
-  erro e peça apenas a escolha necessária para continuar. Não instale ou
-  atualize o runtime automaticamente.
+  resultado divergir, não altere a variável nem a política. Continue com o
+  modelo efetivo e registre `Decisão autônoma: implementador em <modelo e
+  esforço efetivos> — <causa da divergência>` no resumo final. Não declare
+  Sonnet 5.5 medium sem a evidência de `/tasks` nem troque de modelo em silêncio.
+- Se o agente não aparecer, confira seu registro. Criar o primeiro diretório
+  de agentes durante a sessão pode exigir reiniciar o Claude Code. Sem o
+  agente, use o fallback sem subagentes da skill: execute o ciclo da fatia no
+  principal. Registre `Decisão autônoma: ciclo no principal — agente
+  implementador ausente; reiniciar o Claude Code o carrega`. Não finja que
+  houve delegação.
+- Se a versão, conta ou provedor não aceitar o modelo ou o esforço, use o mesmo
+  fallback e registre `Decisão autônoma: ciclo no principal — <erro do
+  runtime>`. Não instale nem atualize o runtime automaticamente.
 
 ## Isolamento e integração
 

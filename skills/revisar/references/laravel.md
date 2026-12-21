@@ -3,9 +3,9 @@
 Leia este perfil só quando o projeto usa PHP com Laravel. Ele traduz as etapas da skill; não acrescenta etapa nova. Os comandos da configuração do projeto prevalecem sobre os exemplos.
 
 ## Guarda do ambiente de teste
-Leia `DB_CONNECTION`, `DB_DATABASE`, `MAIL_MAILER` e `QUEUE_CONNECTION` em `phpunit.xml`. Se falta um deles, leia o valor com `php artisan tinker --env=testing`. Continue só com banco `:memory:` ou com um banco de teste que o usuário confirmou, e com e-mail `array` ou `log`.
+Leia `DB_CONNECTION`, `DB_DATABASE`, `MAIL_MAILER` e `QUEUE_CONNECTION` em `phpunit.xml`. Se falta um deles, leia o valor com `php artisan tinker --env=testing`. Continue só com banco `:memory:` ou com um banco de teste que a configuração do projeto ou uma instrução do usuário declara, e com e-mail `array` ou `log`. Se a guarda falha, encerre com o `Bloqueio:` da etapa 1 da skill.
 
-**ATENÇÃO:** `RefreshDatabase` roda `migrate:fresh` num banco que não está em memória. Esse comando apaga todas as tabelas. Com um banco que não está em memória, cada worktree precisa de um banco próprio, confirmado pelo usuário.
+**ATENÇÃO:** `RefreshDatabase` roda `migrate:fresh` num banco que não está em memória. Esse comando apaga todas as tabelas. Com um banco que não está em memória, cada worktree precisa de um banco próprio, declarado da mesma forma.
 
 Não use o `.env` do usuário.
 

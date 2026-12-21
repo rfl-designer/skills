@@ -6,13 +6,20 @@ description: Orquestra a implementação dos tickets planejados de uma Especific
 # Implementar Fatia Vertical com TDD (`/implementar`)
 
 ## Configuração do projeto
-Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, pergunte só pelas escolhas necessárias ausentes e ofereça `/setup` uma vez, sem bloquear a tarefa.
+Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, use os defaults desta skill, registre cada um como `Decisão autônoma` e cite `/setup` uma vez no resumo final, sem bloquear a tarefa.
+
+## Execução autônoma
+Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
+- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
+- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições.
+- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
+- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
 
 ## 1. Objetivo
 O agente principal coordena os tickets planejados e delega cada Fatia Vertical completa a um implementador. Cada implementador aplica Red-Green-Refactor na Costura pública escolhida e na Fronteira. O principal confere e integra as entregas, validando o estado integrado antes de commit ou entrega.
 
 ## 2. Regras Inegociáveis
-- **Exija tickets planejados:** A unidade de trabalho é o ticket. A Spec dá o contexto. Se o usuário der uma Spec sem tickets, não implemente e não crie tickets. Informe a falta de tickets e recomende `/planejar`.
+- **Exija tickets planejados:** A unidade de trabalho é o ticket. A Spec dá o contexto. Com uma Spec sem tickets, não implemente e não crie tickets. Encerre com `Bloqueio: Spec sem tickets planejados — /planejar cria os tickets` e encadeie `/planejar` com a Spec.
 - **Carregue as disciplinas de modelo:** Aplique `deep-modules`, `tdd-seams`, `verification` e `ste100-clean-code`.
 - **Siga o ciclo Red-Green-Refactor:** Escreva o teste falhando antes de escrever o código de produção da fatia.
 - **Delegue a fatia inteira:** O mesmo implementador escreve o teste, confirma RED, implementa GREEN e refatora. Não separe teste e produção entre agentes. O principal mantém a coordenação; não configure esta skill inteira com `context: fork`.
@@ -44,7 +51,7 @@ Avise cada implementador que há outros agentes no repositório: não reverta mu
    - Reutilize a Costura acordada. Crie enumeração, contrato de dados ou Costura nova apenas quando justificam a complexidade encapsulada. Preserve validação, autorização e proteção do estado que o cliente controla.
    - Durante as edições, use o ciclo rápido de `verification`; probes são opcionais quando disponíveis.
    - Execute o teste focado até ficar verde.
-   - Depois de 2 correções com a mesma premissa sem GREEN, aplique "Ataque a premissa" de `tdd-seams`. Se a premissa vem da Spec ou do ticket, pare e devolva a premissa e a prova ao principal. O principal leva a decisão ao usuário.
+   - Depois de 2 correções com a mesma premissa sem GREEN, aplique "Ataque a premissa" de `tdd-seams`. Se a premissa vem da Spec ou do ticket, pare e devolva a premissa e a prova ao principal. O principal encerra essa fatia com `Bloqueio: premissa da Spec ou do ticket refutada — <prova>; corrigir a Spec ou o ticket`, preserva o trabalho e segue com as fatias que não dependem dela.
 4. **Passo REFACTOR & PORTÃO DE VERIFICAÇÃO:**
    - Remova código morto, imports e opções sem uso e comentários desnecessários (`ste100-clean-code`).
    - Enxugue o próprio diff: reutilize o helper ou o módulo que o repositório já tem; use o que a linguagem e o framework já resolvem; tire a interface com uma só implementação e a configuração que ninguém altera; junte quase-cópias que mudam juntas; separe a função com várias responsabilidades. Aceite CRUD simples e Costuras existentes (`deep-modules`). `/revisar` não aponta estilo nem estrutura: esta é a etapa deles.
@@ -53,16 +60,16 @@ Avise cada implementador que há outros agentes no repositório: não reverta mu
 
 ## 5. Integrar e avançar (agente principal)
 
-1. Aguarde o retorno e confira o diff contra a Spec, os critérios de aceite e o escopo atribuído. Um retorno parcial, sem RED esperado ou com verificação bloqueada não conclui a fatia. Retome o mesmo agente com a pendência e preserve o trabalho válido.
+1. Receba o retorno e confira o diff contra a Spec, os critérios de aceite e o escopo atribuído. Um retorno parcial, sem RED esperado ou com verificação bloqueada não conclui a fatia. Retome o mesmo agente com a pendência e preserve o trabalho válido.
 2. Integre uma fatia por vez, por diff ou commits quando autorizados. Resolva conflitos sem descartar trabalho alheio. Se a resolução alterar comportamento, retorne ao ciclo de teste da fatia afetada.
 3. Execute o portão completo de `verification` sobre o estado integrado antes de commit ou entrega. Evidência de worktrees isolados não prova a combinação. Reutilize resultados apenas quando ainda cobrem exatamente o código, configuração e dependências relevantes; mudanças posteriores invalidam a cobertura afetada. Uma linha do registro de propriedades que a integração deixa `desatualizada` é sua: leia o diff integrado, rode o modelo e sincronize com uma nota.
-4. Com o portão aprovado (`[measured]`), faça commit atômico se autorizado; caso contrário, registre o checkpoint no working tree. A mensagem do commit segue `ste100-clean-code`. Atualize dependências e selecione a próxima fatia desbloqueada. A evidência de um worktree é temporária: ela serve só para conferir o retorno. Grave na pasta de Evidências só os artefatos do estado integrado, segundo `verification`. Depois, limpe apenas os worktrees criados por este fluxo. Antes de remover um worktree, confira com `git -C <worktree> status` e o diff que todo o delta dele está integrado. Um worktree com mudança não integrada espera a decisão do usuário.
-5. Ao concluir todos os tickets, apresente as provas do estado integrado e instrua o usuário a rodar `/revisar`.
+4. Com o portão aprovado (`[measured]`), faça commit atômico se autorizado; caso contrário, registre o checkpoint no working tree. A mensagem do commit segue `ste100-clean-code`. Atualize dependências e selecione a próxima fatia desbloqueada. A evidência de um worktree é temporária: ela serve só para conferir o retorno. Grave na pasta de Evidências só os artefatos do estado integrado, segundo `verification`. Depois, limpe apenas os worktrees criados por este fluxo. Antes de remover um worktree, confira com `git -C <worktree> status` e o diff que todo o delta dele está integrado. Não remova um worktree com mudança não integrada: preserve-o e liste no resumo final o caminho e o delta pendente.
+5. Ao concluir todos os tickets, registre as provas do estado integrado no resumo final e encadeie `/revisar` no mesmo alvo. Uma fatia com `Bloqueio:` fica fora do alvo e aparece no resumo final.
 
 ## 6. Racionalizações Proibidas (Anti-Atalho)
 | Desculpa do Agente | Regra Correta |
 |---|---|
-| "A Spec é pequena; implemento direto, sem tickets." | **Proibido.** Sem tickets planejados, pare e recomende `/planejar`. Não crie tickets por conta própria. |
+| "A Spec é pequena; implemento direto, sem tickets." | **Proibido.** Sem tickets planejados, registre o `Bloqueio:` e encadeie `/planejar`. Não crie tickets por conta própria. |
 | "Vou implementar os 4 tickets de uma vez e rodar os testes apenas no final." | **Proibido.** Cada implementador testa e verifica sua fatia completa antes de retornar; o principal verifica a integração. Faça commits por fatia quando autorizados. |
 | "O teste da Costura passou, não preciso testar a Fronteira." | **Proibido.** Teste regras na Costura escolhida e integração/autorização na Fronteira. CRUD simples pode usar o teste de Fronteira sem Costura artificial. |
 | "Vou commitar agora e corrigir os erros de análise estática e de formatação no último commit." | **Proibido.** Nenhum commit entra na branch com erro de tipo ou formatação pendente. |
@@ -71,4 +78,5 @@ Avise cada implementador que há outros agentes no repositório: não reverta mu
 ## 7. Prova de Execução (Critério de Saída)
 Para cada fatia entregue e para o estado integrado, apresente evidência medida, com comando, diretório e estado coberto:
 - `[measured]` Cada etapa do portão completo de `verification`, com o escopo efetivamente verificado.
-- `[measured]` Worktrees removidos só com o delta integrado; os outros, listados para a decisão do usuário.
+- `[measured]` Worktrees removidos só com o delta integrado; os outros, preservados e listados no resumo final com o delta pendente.
+- `[measured]` `/revisar` encadeado sobre o estado integrado, com as Decisões autônomas, Suposições e Bloqueios no resumo final.

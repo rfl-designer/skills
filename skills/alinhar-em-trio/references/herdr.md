@@ -64,7 +64,7 @@ claude --model claude-fable-5-2 --effort medium
 | Nome | `--kind` | Diretório do pane | Argumentos depois de `--` |
 | --- | --- | --- | --- |
 | `opus` | `claude` | raiz do repositório | `--model claude-opus-5-5 --effort medium --permission-mode dontAsk --add-dir <dir-do-agente> --allowedTools "Read Grep Glob WebSearch WebFetch Write(/<dir-do-agente>/**) Edit(/<dir-do-agente>/**)"` |
-| `sol` | `codex` | raiz do repositório | `-m gpt-6.1-sol -c model_reasoning_effort=medium --sandbox workspace-write -C <dir-do-agente> --ask-for-approval on-request --search` |
+| `sol` | `codex` | raiz do repositório | `-m gpt-6.1-sol -c model_reasoning_effort=medium --sandbox workspace-write -C <dir-do-agente> --ask-for-approval never --search` |
 | `argon` | `agy` | `<dir-do-agente>` | `--model gemini-4-argon --effort low --mode accept-edits --sandbox` |
 
 Inicie cada agente no seu pane:
@@ -76,7 +76,7 @@ herdr agent start <nome> --kind <kind> --pane <pane_id> --timeout 120000 -- <arg
 - O nome segue `[a-z][a-z0-9_-]{0,31}` e é único entre os agentes vivos.
 - O `--timeout` de `agent start` aceita de 3001 a 300000 ms.
 - O pane precisa estar no prompt do shell, sem outro processo em primeiro plano.
-- `agent_not_ready` significa um diálogo na inicialização. Leia o pane e leve o diálogo ao humano.
+- `agent_not_ready` significa um diálogo na inicialização. Leia o pane, grave o diálogo na ata e conte uma falha (4.6 da skill). Não envie teclas.
 
 ### Limites de escrita por CLI
 
@@ -90,12 +90,12 @@ herdr agent start <nome> --kind <kind> --pane <pane_id> --timeout 120000 -- <arg
   - `-C` muda a raiz de trabalho do agente para o seu diretório.
   - O sandbox `workspace-write` permite escrita só nessa raiz e nos diretórios de `--add-dir`.
   - `--search` liga a pesquisa na web.
-  - Com `on-request`, o próprio modelo decide quando pedir uma aprovação. O pedido aparece como `blocked`.
+  - Com `never`, o agente não pede aprovação. Uma ação fora do sandbox falha, e o modelo recebe o erro. O sandbox continua a limitar a escrita. Não troque `never` por `on-request`: o pedido de aprovação aparece como `blocked` e para a rodada.
   - O slug `gpt-6.1-sol` aceita `low`, `medium`, `high`, `xhigh`, `max` e `ultra`. O padrão do slug é `low`. Por isso, passe o esforço sempre.
 - **Antigravity CLI:**
   - O workspace do agente é o diretório do pane. Por isso, o pane do `argon` não usa a raiz do repositório.
   - O modo `accept-edits` aceita edições no workspace. `--sandbox` liga o sandbox do terminal.
-  - A leitura do repositório fica fora do workspace e pode pedir uma aprovação. Leve esse diálogo ao humano.
+  - A leitura do repositório fica fora do workspace e pode pedir uma aprovação. Esse diálogo conta como falha (4.6 da skill). Para evitar, `/setup` grava na configuração a flag que libera a leitura, quando o `agy --help` mostra uma. Sem essa flag, o `argon` pode sair do trio depois de 2 falhas.
   - O slug `gemini-4-argon` vem da issue 1228 de google-antigravity/antigravity-cli. Confira com o subcomando `agy models`.
   - O esforço `low` está `não verificado`. A issue 1228 cita a variante `gemini-4-argon-low`, e o CHANGELOG cita os níveis `low`, `medium` e `high` do `/effort`. Confira com `agy --help`.
 
@@ -120,8 +120,8 @@ Erros e o que fazer:
 
 | Erro ou estado | Significado | Ação |
 | --- | --- | --- |
-| `agent_blocked` | O agente já estava num diálogo. Nada foi enviado. | Leia o diálogo e leve-o ao humano. |
-| `blocked` no fim da espera | O agente abriu um diálogo durante o turno. | Leia o diálogo e leve-o ao humano. |
+| `agent_blocked` | O agente já estava num diálogo. Nada foi enviado. | Leia o diálogo, grave-o na ata e conte uma falha. Não envie teclas. |
+| `blocked` no fim da espera | O agente abriu um diálogo durante o turno. | Leia o diálogo, grave-o na ata e conte uma falha. Não envie teclas. |
 | `agent_prompt_stalled` | Nenhuma atividade em 5 s. | Leia o agente antes de reenviar. |
 | `timeout` | O prazo terminou. | Leia o agente antes de reenviar. |
 | arquivo ausente ou vazio | O agente respondeu fora do arquivo ou não terminou. | Leia o agente. Conte como falha. |
@@ -136,8 +136,9 @@ herdr agent read <nome> --source recent-unwrapped --lines 120
 ## Diálogos de aprovação
 
 - Leia o diálogo com `herdr agent read`.
-- Mostre o diálogo ao humano sem alteração.
-- Envie teclas só com a instrução do humano: `herdr agent send-keys <nome> <tecla>`.
+- Grave o diálogo na ata sem alteração.
+- Não use `herdr agent send-keys` num diálogo: nem para aprovar, nem para negar.
+- Conte uma falha e reinicie o agente, como a seção abaixo mostra. O reinício encerra o diálogo. A segunda falha tira o agente do trio (4.6 da skill).
 
 ## Reiniciar um agente
 

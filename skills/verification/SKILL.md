@@ -6,9 +6,16 @@ description: Verifica mudanças de código com feedback rápido durante a ediç�
 # Verificação Proporcional (`verification`)
 
 ## Configuração do projeto
-Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, pergunte só pelas escolhas necessárias ausentes e ofereça `/setup` uma vez, sem bloquear a tarefa.
+Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, use os defaults desta skill, registre cada um como `Decisão autônoma` e cite `/setup` uma vez no resumo final, sem bloquear a tarefa.
 
 **Perfil de stack:** Esta skill não assume linguagem nem framework. Os comandos vêm da tabela `Execução e verificação` da configuração. Se a configuração ou os manifests mostram Laravel, leia também [references/laravel.md](references/laravel.md): ele traz os comandos padrão de Pint, PHPStan e Pest. Sem perfil para a stack do projeto, use só os comandos da configuração e dos scripts do projeto.
+
+## Execução autônoma
+Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
+- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
+- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições.
+- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
+- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
 
 ## 1. Preparar o projeto
 Leia os manifests, lockfiles, testes e scripts existentes no escopo escolhido. Não invente arquivo ou ferramenta ausente. Respeite o executor existente, como um contêiner ou um wrapper do projeto. Confira o `--help` de cada ferramenta antes de usar uma opção condicional.
@@ -102,7 +109,7 @@ Cada tipo de evidência tem um destino e uma validade. Não acumule arquivos por
 - Dê ao artefato um nome estável, sem data: `<domínio>/<feature>/<id-da-sub-feature>.<extensão>`. Para mais de um arquivo, use `<id-da-sub-feature>.<detalhe>.<extensão>`. A linha `Estado:` guarda a data e o commit.
 - Sem Mapa de Features, use `<feature>/<caso>.<extensão>`. Guarde a prova de uma jornada na pasta da primeira Feature, com o ID da Sub-feature inicial.
 - Se a ferramenta grava o screenshot na pasta dela, mova o arquivo de prova para a pasta de Evidências, com o nome estável.
-- Siga a política de versionamento da linha `Evidências` na configuração. Sem política, não faça `git add` de artefatos binários e ofereça `/setup`.
+- Siga a política de versionamento da linha `Evidências` na configuração. Sem política, não faça `git add` de artefatos binários, grave `Decisão autônoma: artefatos binários fora do git — sem política de Evidências` e cite `/setup` no resumo final.
 - Quando uma Sub-feature sai do mapa, apague seus artefatos na mesma mudança. Com Mapa de Features, confira a pasta com o conferidor de `/mapear` e a opção `--evidencias`.
 - Não grave segredos, senhas ou valores de arquivos de ambiente em artefatos.
 - Guarde os artefatos fora de diretórios temporários que o executor de testes limpa.
