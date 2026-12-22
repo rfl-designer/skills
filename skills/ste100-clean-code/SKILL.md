@@ -17,22 +17,9 @@ Manter toda comunicação, documentação (`SPEC`, `GLOSSARY.md`, PRs) e código
 - **Escreva o commit com a prova:** O título diz o que mudou. O corpo diz por que mudou e como você provou. A prova é o comando e o resultado `[measured]`, por exemplo `<comando de teste focado> AprovaPedido: 3 aprovados`. Sem prova executada, escreva `não verificado` e o motivo.
 
 ## 3. Regras Inegociáveis de Código (`/no-comments`)
-- **Não narre o que o código já diz:** Remova todo comentário que apenas repete o nome do método ou variável (ex.: `// Busca o usuário pelo ID`).
+- **Não narre o que o código já diz:** Remova todo comentário que apenas repete o nome do método ou variável (ex.: `// Busca o usuário pelo ID`). Um método que precisa de divisórias como `// Passo 1` pede métodos privados com nomes claros.
 - **Codifique restrições na estrutura, não em comentários:** Se você sente vontade de escrever um comentário avisando sobre um tipo ou estado, substitua o comentário por um tipo estrito, um `enum`, um DTO `readonly` ou uma asserção.
 - **Quando um comentário é permitido:**
   1. Anotações de tipo exigidas pelo analisador estático do projeto.
   2. Explicação de um *porquê* não-óbvio (workaround de bug externo, link de RFC ou motivo de performance medido).
 - **Subtraia antes de adicionar:** Delete código comentado, métodos não chamados e imports órfãos no mesmo commit.
-
-## 4. Racionalizações Proibidas (Anti-Atalho)
-| Desculpa do Agente | Regra Correta |
-|---|---|
-| "Vou deixar comentários `// Passo 1`, `// Passo 2` dentro do método `handle()` para ficar didático." | **Proibido.** Se o método precisa de divisórias em comentário, extraia métodos privados com nomes claros. |
-| "Vou comentar o código antigo em vez de apagar, caso precisemos dele depois." | **Proibido.** O Git guarda o histórico. Delete código morto imediatamente. |
-| "Vou escrever uma introdução longa elogiando a pergunta do usuário." | **Proibido.** Comece a resposta diretamente pela decisão, diagnóstico ou resultado. |
-| "O título `fix: corrige aprovação` basta; o diff mostra o resto." | **Proibido.** O diff mostra o quê, não o porquê nem a prova. Escreva os dois no corpo. |
-
-## 5. Prova de Execução (Critério de Saída)
-- `[measured]` Zero código comentado ou comentários narrativos (`// valida dados`, `// salva no banco`) no `git diff`.
-- `[measured]` Texto da Spec, ticket ou PR escrito em voz ativa e frases curtas sob o padrão ASD-STE100.
-- `[measured]` Corpo de cada commit com o porquê e a prova, ou com `não verificado` e o motivo.

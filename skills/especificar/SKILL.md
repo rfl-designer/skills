@@ -5,15 +5,10 @@ description: Sintetiza o alinhamento em uma Especificação (Spec) com Fronteira
 
 # Especificar Funcionalidade e Fronteiras (`/especificar`)
 
-## Configuração do projeto
-Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, use os defaults desta skill, registre cada um como `Decisão autônoma` e cite `/setup` uma vez no resumo final, sem bloquear a tarefa.
+## Configuração e autonomia
+Leia a configuração do projeto pelo ponteiro das instruções locais ou em `docs/agents/projeto.md`. Sem ela, use os defaults desta skill e cite `/setup` uma vez no resumo final. Uma instrução da sessão prevalece.
 
-## Execução autônoma
-Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
-- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
-- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições. Uma Suposição não para o fluxo: continue e encadeie a etapa seguinte.
-- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
-- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
+Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escolha relevante no artefato da etapa como `Decisão autônoma: <escolha> — <motivo>`. Quando só o usuário conhece o fato, aplique a opção mais conservadora e reversível, grave `Suposição: <fato assumido> — <efeito se estiver errado>` e continue o fluxo. Se nenhuma opção é segura, não execute a ação: encerre com `Bloqueio: <causa> — <o que destrava>`.
 
 ## 1. Objetivo
 Congelar as decisões de produto e os contratos técnicos (Fronteira, dados de entrada e Costura pública) em uma Especificação concisa antes de planejar os tickets.
@@ -60,22 +55,5 @@ Congelar as decisões de produto e os contratos técnicos (Fronteira, dados de e
    - **Outro destino:** só quando a sessão ou a configuração o nomeia.
 5. **Gravação e Fechamento:** Grave a Spec no destino escolhido e apague o rascunho temporário. Informe o caminho ou link gerado, a linha `Leitura Independente:` e a lista de Suposições. Depois, invoque `/planejar` com a Spec gravada e os achados `mover para tickets`.
 
-## 4. Racionalizações Proibidas (Anti-Atalho)
-| Desculpa do Agente | Regra Correta |
-|---|---|
-| "Vou escrever todo o código de persistência e o template dentro da Spec." | **Proibido.** A Spec define apenas contratos, fronteiras, tipos e comportamento esperado. |
-| "Vou colar a classe `final readonly` do DTO e o caminho `app/Actions/...` para ficar preciso." | **Proibido.** Liste os campos e nomeie a Costura. O código e os caminhos nascem em `/implementar`. |
-| "Não há destino configurado; paro até alguém escolher." | **Proibido.** Use o destino da sessão ou da configuração. Sem ele, grave em Markdown local e registre a `Decisão autônoma`. |
-| "Não preciso especificar agora os valores que o cliente não pode alterar." | **Proibido.** A trava desses valores e a regra de autorização fazem parte do contrato da Spec. |
-| "O status tem só 3 valores; não preciso listar as transições." | **Proibido.** Poucos estados ainda permitem a transição dupla e a transição sem guarda. Responda às 6 perguntas. |
-| "A métrica de sucesso vem depois da entrega." | **Proibido.** Sem métrica e data antes da construção, qualquer resultado parece sucesso. Escreva a seção 7. |
-| "A Spec está clara para mim; gravo sem a Leitura Independente." | **Proibido.** O autor lê o que quis dizer, não o que escreveu. Um Leitor novo lê o que o implementador vai ler. |
-
-## 5. Prova de Execução (Critério de Saída)
-- `[measured]` Costura, dados de entrada e Fronteira nomeados sem ambiguidade, com a escolha da Costura gravada como `Decisão autônoma`.
-- `[measured]` Zero caminhos de arquivo e zero trechos de código na Spec, exceto formatos de protótipo marcados.
-- `[measured]` As 6 perguntas de estado respondidas quando o módulo tem estado, ou a declaração de que ele não tem estado.
-- `[measured]` Seção 7 com métrica, feature flag (ou `sem flag` com o motivo) e data de encerramento.
-- `[measured]` Paráfrase do Leitor comparada com o pedido original e o arquivo de alinhamento antes da gravação, e linha `Leitura Independente:` no fechamento.
-- `[measured]` Destino lido da sessão ou da configuração, ou Markdown local com `Decisão autônoma`, e Spec gravada com sucesso (caminho do arquivo ou URL da Issue exibido).
-- `[measured]` `/planejar` invocado com a Spec gravada, ou a linha `Bloqueio:` que encerrou a etapa.
+## 4. Critério de saída
+A Spec está no destino, com a Costura, a Fronteira e a seção 7 preenchidas e, quando o módulo tem estado, com as 6 respostas. O resumo final traz o caminho ou o link, a linha `Leitura Independente:` e as Suposições. `/planejar` recebeu a Spec, ou a etapa terminou com `Bloqueio:`.

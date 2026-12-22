@@ -6,17 +6,12 @@ argument-hint: "[base] [alvo] [--contexto <glob>] [--camadas <arquivo>]"
 
 # Diagramar a Slice de uma Branch (`/diagramar-slice`)
 
-## Configuração do projeto
-Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, use os defaults desta skill, registre cada um como `Decisão autônoma` e cite `/setup` uma vez no resumo final, sem bloquear a tarefa.
+## Configuração e autonomia
+Leia a configuração do projeto pelo ponteiro das instruções locais ou em `docs/agents/projeto.md`. Sem ela, use os defaults desta skill e cite `/setup` uma vez no resumo final. Uma instrução da sessão prevalece.
 
 As regras de camada do projeto ficam em `docs/agents/camadas-slice.txt`. A configuração pode apontar outro arquivo.
 
-## Execução autônoma
-Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
-- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
-- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições. Uma Suposição não para o fluxo: continue e encadeie a etapa seguinte.
-- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
-- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
+Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escolha relevante no artefato da etapa como `Decisão autônoma: <escolha> — <motivo>`. Quando só o usuário conhece o fato, aplique a opção mais conservadora e reversível, grave `Suposição: <fato assumido> — <efeito se estiver errado>` e continue o fluxo. Se nenhuma opção é segura, não execute a ação: encerre com `Bloqueio: <causa> — <o que destrava>`.
 
 ## 1. Objetivo
 Mostrar a **slice** de uma branch num diagrama. A slice é o conjunto de arquivos que a branch adicionou, alterou, removeu ou renomeou. O diagrama agrupa os arquivos por camada técnica. O clique num arquivo abre o diff dele num modal. O HTML é descartável: ele não entra no repositório.
@@ -82,26 +77,6 @@ Os dois modos usam o mesmo modelo. Assim, o diagrama, o modal e o comportamento 
 7. **Final:** Siga a seção 8. Ela cobre os arquivos temporários (diff e HTML) e o artefato publicado.
 
 ## 8. Final
-1. Termine o resumo com o caminho de cada arquivo que esta execução criou (HTML e, no modo artefato, o diff temporário) e, no modo artefato, o link do artefato. Não espere resposta.
+1. Termine o resumo com o caminho de cada arquivo que esta execução criou (HTML e, no modo artefato, o diff temporário) e, no modo artefato, o link do artefato. Confirme que `git status --short` está igual ao do início. Não espere resposta.
 2. Não apague os arquivos nem o artefato. Eles ficam na pasta temporária do sistema, que o sistema limpa. Grave `Decisão autônoma: HTML mantido em <caminho> — arquivo descartável fora do repositório`.
 3. Com o pedido explícito do usuário nesta sessão para apagar, apague só os arquivos que esta execução criou: `rm -f -- '<caminho>'`. Prove com `test ! -e '<caminho>'` e informe o caminho apagado.
-
-## 9. Racionalizações Proibidas (Anti-Atalho)
-| Desculpa do Agente | Regra Correta |
-|---|---|
-| "Dois pontos (`base..alvo`) mostram tudo que mudou; é mais completo." | **Proibido.** Use três pontos. Dois pontos mostram também as mudanças da base depois da branch. |
-| "A `main` local basta; o fetch é lento." | Prefira `origin/<base>` atualizada. O PR compara com a base remota. Sem rede, informe a falha. |
-| "Vou gravar o HTML em `docs/` para o usuário achar fácil." | **Proibido.** O HTML fica fora do repositório. O script recusa outro destino. |
-| "O script falhou; vou desenhar o diagrama com outro layout." | **Proibido.** Use o modelo. Sem Python, preencha o modelo como na seção 7. |
-| "No artefato, `git diff main...x` basta; as opções poluem o comando." | **Proibido.** Mostre o comando completo. As opções dão a mesma saída com qualquer configuração do git. |
-| "O usuário pediu contexto no artefato; vou montar o conteúdo pelo diff." | **Proibido.** O modo artefato só conhece o diff. Informe o limite. |
-| "Vi um risco no diff; vou comentar no PR." | **Proibido.** Fora do escopo. Indique `/revisar`. |
-| "Vou apagar o HTML no fim para limpar." | **Proibido.** Informe o caminho e mantenha o arquivo na pasta temporária. Apague só com o pedido explícito do usuário. |
-| "Não há diff nem git; vou parar e esperar o usuário colar o diff." | **Proibido.** Encerre com `Bloqueio:` e o comando que gera o diff. |
-
-## 10. Prova de Execução (Critério de Saída)
-- `[measured]` Comando do script e o resumo que ele imprimiu: intervalo, total por status e fonte das regras.
-- `[measured]` Caminho do HTML fora do repositório, ou o link do artefato.
-- `[measured]` `git status --short` igual ao do início.
-- `[measured]` Diff vazio ou ref inexistente: a mensagem do script, sem HTML, e o `Bloqueio:` quando a seção 6 o exige.
-- `[measured]` Caminho de cada arquivo criado, mantido na pasta temporária. Só com pedido explícito de apagar: a saída de `test ! -e '<caminho>'`.

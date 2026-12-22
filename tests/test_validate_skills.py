@@ -69,6 +69,22 @@ class PackageValidationTest(unittest.TestCase):
         self.skill.unlink()
         self.assertIn("no skills found", validate_package(self.root))
 
+    def add_plugin_skill(self, text):
+        skill = self.root / "plugins" / "extra" / "skills" / "other" / "SKILL.md"
+        skill.parent.mkdir(parents=True)
+        skill.write_text(text)
+
+    def test_validates_skills_of_other_plugins(self):
+        self.add_plugin_skill("---\nname: wrong\ndescription: Run a task.\n---\n# Task\n")
+        self.assertTrue(any("match directory" in error for error in validate_package(self.root)))
+
+    def test_rejects_plugin_skill_reference_outside_its_directory(self):
+        self.add_plugin_skill(
+            "---\nname: other\ndescription: Run a task.\n---\n# Task\n"
+            "[Guide](../../../../skills/example/SKILL.md)\n"
+        )
+        self.assertTrue(any("non-portable" in error for error in validate_package(self.root)))
+
     def test_laravel_boost_path_exposes_the_package_skills(self):
         root = Path(__file__).resolve().parents[1]
         self.assertEqual((root / "resources/boost/skills").resolve(), root / "skills")

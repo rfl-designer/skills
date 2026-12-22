@@ -6,17 +6,12 @@ argument-hint: "<ideia> | retomar <caminho da ata ou da nota> | <link da SPEC pu
 
 # Alinhar em Trio no herdr (`/alinhar-em-trio`)
 
-## Configuração do projeto
-Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, use os defaults desta skill, registre cada um como `Decisão autônoma` e cite `/setup` uma vez no resumo final, sem bloquear a tarefa.
+## Configuração e autonomia
+Leia a configuração do projeto pelo ponteiro das instruções locais ou em `docs/agents/projeto.md`. Sem ela, use os defaults desta skill e cite `/setup` uma vez no resumo final. Uma instrução da sessão prevalece.
 
 Leia também a seção `Trio de alinhamento`. Sem essa seção, use o trio padrão de [references/herdr.md](references/herdr.md), registre `Decisão autônoma: trio padrão — sem seção na configuração` na ata e cite `/setup` uma vez no resumo final.
 
-## Execução autônoma
-Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
-- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
-- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições. Uma Suposição não para o fluxo: continue e encadeie a etapa seguinte.
-- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
-- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
+Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escolha relevante no artefato da etapa como `Decisão autônoma: <escolha> — <motivo>`. Quando só o usuário conhece o fato, aplique a opção mais conservadora e reversível, grave `Suposição: <fato assumido> — <efeito se estiver errado>` e continue o fluxo. Se nenhuma opção é segura, não execute a ação: encerre com `Bloqueio: <causa> — <o que destrava>`.
 
 ## 1. Objetivo
 Levar uma ideia ou melhoria até uma SPEC sem humano no fluxo.
@@ -26,23 +21,23 @@ Levar uma ideia ou melhoria até uma SPEC sem humano no fluxo.
 - O trio confere a SPEC contra a ata.
 - A SPEC sai com a label `review-for-human`. Essa revisão é assíncrona: o fluxo não espera por ela.
 
-Esta skill substitui `/alinhar` e `/especificar`. Depois da publicação, o próximo passo é `/planejar`, sem esperar o review humano.
+Esta skill substitui `/alinhar` e `/especificar` e usa as regras deles. Ela precisa do plugin `rfl-skills` ou das skills dele instaladas. Depois da publicação, o próximo passo é `/planejar`, sem esperar o review humano.
 
 ## 2. Termos
 - **Julgador:** esta sessão. O Julgador esperado vem da configuração (padrão: Claude Code, Fable 5.2, esforço `medium`). Ele modera, orquestra o trio e não vota.
 - **Trio:** os 3 agentes da configuração, cada um num pane do herdr. Padrão:
-  - `opus`: Claude Code, Opus 5.5, `medium`.
+  - `opus`: Claude Code, Opus, `medium`.
   - `sol`: Codex, GPT-6.1 Sol, `medium`.
   - `argon`: Antigravity CLI, Gemini 4 Argon, `low`.
 - **Nó:** uma decisão da árvore. Um nó filho abre só depois da decisão do nó pai.
-- **Fronteira:** os nós abertos cujos pais já têm decisão.
-- **Rodada:** um arquivo do Julgador e uma resposta de cada agente. As rodadas têm numeração global (`001`, `002`, ...). Uma rodada pode ter vários nós da fronteira. Cada nó conta as próprias rodadas.
+- **Frente do debate:** os nós abertos cujos pais já têm decisão. `Fronteira` mantém o sentido de `deep-modules`.
+- **Rodada:** um arquivo do Julgador e uma resposta de cada agente. As rodadas têm numeração global (`001`, `002`, ...). Uma rodada pode ter vários nós da Frente do debate. Cada nó conta as próprias rodadas.
 - **Ata:** o registro da sessão. Ela tem a árvore e, para cada nó: a pergunta, as posições, as mudanças de posição, a decisão, a origem e as evidências. Ela também tem as Suposições, as Decisões autônomas, os Bloqueios, as falhas, as versões da SPEC e a publicação. A ata é a fonte da retomada.
 - **Diretório da sessão:** `$TMPDIR/alinhar-em-trio/<slug>-<AAAA-MM-DD>/`, fora do repositório. Sem `$TMPDIR`, use `/tmp`.
 - **Resolução autônoma:** o padrão que o Julgador aplica, sem humano, a um impasse, a uma pergunta de negócio, a uma falha ou a um diálogo (4.5).
 
 ## 3. Regras Inegociáveis
-- **Rode só no herdr:** Antes de qualquer outro passo, execute `test "${HERDR_ENV:-}" = 1`. Se o teste falha, encerre com `Bloqueio: sessão fora do herdr — rodar no herdr, ou usar /alinhar` e pare.
+- **Rode só no herdr:** Antes de qualquer outro passo, execute `test "${HERDR_ENV:-}" = 1`. Se o teste falha, encerre com `Bloqueio: sessão fora do herdr — rodar no herdr, ou usar /alinhar` e pare. Não simule o trio com subagentes.
 - **O Julgador não vota:** Não dê opinião sobre a decisão de um nó. Formule as perguntas, revele as respostas, resuma as divergências com neutralidade e confira a unanimidade.
 - **Exija unanimidade explícita:** Um nó termina só quando os 3 agentes escrevem `CONCORDO` para a mesma formulação. A maioria não decide.
 - **Exija o argumento da mudança:** O agente que muda de posição escreve o argumento que mudou a opinião dele e de quem veio esse argumento. Sem esse registro, a concordância não conta, e o nó continua.
@@ -93,7 +88,7 @@ Esta skill substitui `/alinhar` e `/especificar`. Depois da publicação, o pró
 6. Durante o debate, um agente também pode propor um nó filho. Aplique a mesma regra.
 
 ### 4.4 Protocolo de cada nó
-Envie todos os nós da fronteira na mesma rodada. Cada nó termina de forma independente.
+Envie todos os nós da Frente do debate na mesma rodada. Cada nó termina de forma independente.
 
 1. **Rodada 1, às cegas.** Para cada nó, o arquivo da rodada tem:
    - A pergunta.
@@ -108,7 +103,7 @@ Envie todos os nós da fronteira na mesma rodada. Cada nó termina de forma inde
    - Uma concordância vale só para a formulação exata.
    - Uma mudança de posição vale só com o argumento e a origem. Sem esses registros, marque a concordância como recusada na ata e mantenha o nó aberto.
    - Uma afirmação sem evidência (`arquivo:linha`, URL ou protótipo) vai ao resumo como `sem evidência`.
-4. **Decisão.** Com 3 `CONCORDO` válidos, registre a decisão na ata. Depois, abra os nós filhos na fronteira.
+4. **Decisão.** Com 3 `CONCORDO` válidos, registre a decisão na ata. Depois, abra os nós filhos na Frente do debate.
 5. **Impasse.** Depois de 3 rodadas de crítica sem unanimidade, aplique a resolução de impasse de 4.5 na hora. Não espere o humano.
 6. **Pergunta de negócio.** Um agente marca uma pergunta de negócio. Procure a resposta no código, na configuração e nos ADRs. Sem resposta, aplique a resolução de pergunta de negócio de 4.5 e continue o nó na próxima rodada.
 
@@ -155,7 +150,7 @@ O Julgador não leva nenhuma pergunta ao humano. Para cada situação, aplique o
    - A seção Sucesso e Encerramento. Sem métrica, flag ou data na ata, use o padrão da pergunta de negócio (4.5): o sucesso é os critérios de aceite da SPEC passarem, sem flag e sem data, gravado como `Suposição`.
 3. Cada decisão da SPEC vem de um nó da ata. A SPEC não acrescenta decisões.
 4. Prepare os termos do glossário e os ADRs no diretório da sessão. Um ADR só existe se a decisão passa nos 3 critérios de `/alinhar`. Esses arquivos entram no repositório só em 4.8.
-5. **Leitura Independente:** aplique `leitura-independente` no modo Spec. Passe ao Leitor também os rascunhos do glossário e dos ADRs: o glossário do repositório ainda não tem os termos novos. Nesta skill, o trio e o Julgador fazem o papel do usuário de `leitura-independente`. Dê a cada achado uma classe dessa skill:
+5. **Leitura Independente:** aplique `leitura-independente` no modo Spec. O trio tem o histórico do debate; o implementador não tem. Passe ao Leitor também os rascunhos do glossário e dos ADRs: o glossário do repositório ainda não tem os termos novos. Nesta skill, o trio e o Julgador fazem o papel do usuário de `leitura-independente`. Dê a cada achado uma classe dessa skill:
    - `corrigir`, sem mudar uma decisão da ata: o Julgador corrige o rascunho.
    - `corrigir`, quando a correção muda ou acrescenta uma decisão: o nó novo ou reaberto volta a 4.4.
    - `contestar`: só com a prova que o Leitor podia ler, como `leitura-independente` exige.
@@ -230,30 +225,3 @@ Executar `/alinhar-em-trio` autoriza a branch, o commit, o push, a Issue, o PR d
    - Se o PR ainda está aberto, use a mesma branch.
    - Se o PR já foi integrado ou fechado, crie uma branch nova.
    - Publique um comentário novo com o resumo dos nós reabertos.
-
-## 5. Racionalizações Proibidas (Anti-Atalho)
-| Desculpa do Agente | Regra Correta |
-|---|---|
-| "Dois agentes concordam, e o terceiro só repete a objeção. Fecho o nó pela maioria." | **Proibido.** Continue o protocolo. Depois de 3 rodadas de crítica, aplique a resolução de impasse de 4.5: a posição mais conservadora e reversível, com `Suposição`. |
-| "O impasse não fecha. Paro e espero o humano decidir." | **Proibido.** O fluxo não espera o humano. Aplique a resolução de impasse de 4.5. |
-| "No impasse, escolho a posição que eu acho melhor." | **Proibido.** O critério é o mais conservador e reversível, não a opinião do Julgador. |
-| "O `sol` mudou de posição para concordar. O nó está decidido." | Sem o argumento e a origem da mudança, a concordância não conta. |
-| "Sei a melhor resposta. Ponho a minha opinião no resumo." | **Proibido.** O Julgador não vota. O resumo é neutro. |
-| "O `argon` pede aprovação para ler um arquivo. É inofensivo, eu aprovo." | **Proibido.** Ninguém aprova um diálogo nesta skill. O diálogo conta como falha (4.6). |
-| "A pergunta de negócio tem uma resposta óbvia. Gravo como fato." | **Proibido.** Sem fonte no código, na configuração ou nos ADRs, a resposta é a mais conservadora e reversível, gravada como `Suposição`. |
-| "Colo a rodada inteira no prompt. É mais rápido." | **Proibido.** O prompt aponta para arquivos. A saída do terminal perde texto, e o Julgador perde o controle da revelação. |
-| "O `sol` não respondeu em 15 minutos. Reenvio o prompt." | Leia `agent get` e `agent read` primeiro. Um timeout não prova que o prompt não chegou. |
-| "Não estou no herdr. Simulo o trio com subagentes." | **Proibido.** Grave o `Bloqueio` da guarda, recomende `/alinhar` e pare. |
-| "Na avaliação da SPEC, o `opus` quer mudar a decisão do nó 04. Reabro o nó." | Reabra só com um fato novo que a ata ainda não tem. |
-| "O trio já aprovou a SPEC. Não preciso da Leitura Independente." | **Proibido.** O trio tem o histórico do debate. O implementador não tem. |
-| "A sessão tem um Bloqueio. Fecho a tab para liberar o terminal." | **Proibido.** Os panes ficam abertos durante o Bloqueio. Os agentes guardam o contexto do debate. |
-| "Publiquei para review-for-human. Espero o review antes de indicar `/planejar`." | **Proibido.** O review é assíncrono. Indique `/planejar` logo depois da publicação, exceto com um `Bloqueio`. |
-
-## 6. Prova de Execução (Critério de Saída)
-- `[measured]` A saída da guarda `HERDR_ENV`.
-- `[measured]` A ata com cada nó: as posições, as mudanças com o argumento, a decisão, a origem e os 3 `CONCORDO` (ou `decidido pelo Julgador (impasse)` com a `Suposição`).
-- `[measured]` Cada resolução autônoma de 4.5 na ata, com a linha `Suposição` ou `Decisão autônoma`; ou a linha `Bloqueio` com a nota de `/pausar`. Nenhuma pergunta ao humano.
-- `[measured]` A Paráfrase do Leitor na rodada de OK, cada achado do Leitor com a classe, no máximo 2 leituras e a linha `Leitura Independente:`.
-- `[measured]` O OK unânime do trio sobre a versão publicada da SPEC, ou as `RECUSA` abertas gravadas como `Suposição` (4.7.8).
-- `[measured]` Os links da SPEC, do PR draft (quando há arquivos) e do comentário com o resumo da ata, com a label `review-for-human`.
-- `[measured]` A tab fechada e as pastas `prototipos/` e `spec/` removidas, com a ata preservada.

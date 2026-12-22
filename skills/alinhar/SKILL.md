@@ -5,18 +5,13 @@ description: Conduz uma auto-entrevista pré-código em rodadas de perguntas num
 
 # Alinhar Requisitos e Domínio (`/alinhar`)
 
-## Configuração do projeto
-Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, use os defaults desta skill, registre cada um como `Decisão autônoma` e cite `/setup` uma vez no resumo final, sem bloquear a tarefa.
+## Configuração e autonomia
+Leia a configuração do projeto pelo ponteiro das instruções locais ou em `docs/agents/projeto.md`. Sem ela, use os defaults desta skill e cite `/setup` uma vez no resumo final. Uma instrução da sessão prevalece.
 
-## Execução autônoma
-Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
-- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
-- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições. Uma Suposição não para o fluxo: continue e encadeie a etapa seguinte.
-- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
-- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
+Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escolha relevante no artefato da etapa como `Decisão autônoma: <escolha> — <motivo>`. Quando só o usuário conhece o fato, aplique a opção mais conservadora e reversível, grave `Suposição: <fato assumido> — <efeito se estiver errado>` e continue o fluxo. Se nenhuma opção é segura, não execute a ação: encerre com `Bloqueio: <causa> — <o que destrava>`.
 
 ## 1. Objetivo
-Extrair os requisitos reais da funcionalidade através de uma auto-entrevista estruturada em rodadas e alinhar os termos de negócio no glossário configurado antes de escrever código. Gravar cada pergunta e cada decisão no arquivo de alinhamento, que `/especificar` lê. Registrar em ADR as decisões que um leitor futuro não entenderá sem contexto.
+Extrair os requisitos reais da funcionalidade através de uma auto-entrevista estruturada em rodadas e alinhar os termos de negócio no glossário configurado antes de escrever código. Gravar cada pergunta e cada decisão no arquivo de alinhamento, que `/especificar` lê. Registrar em ADR as decisões que um leitor futuro não entenderá sem contexto. `/alinhar` não escreve código de produção.
 
 ## 2. Regras Inegociáveis
 - **Leia o código antes de decidir:** Se o schema, um modelo, uma Costura ou um componente de UI já responder à dúvida, inspecione os arquivos em silêncio. Uma decisão que o repositório informa cita o caminho do arquivo.
@@ -75,26 +70,5 @@ Extrair os requisitos reais da funcionalidade através de uma auto-entrevista es
    - Se o setup ainda não criou as pastas, crie-as ao gravar o primeiro conteúdo. Crie o glossário configurado apenas quando houver termos para registrar.
 5. **Fechamento:** Quando cada ramo da árvore tem uma `Decisão autônoma` ou uma `Suposição`, escreva no fim do arquivo de alinhamento um resumo dos pontos decididos, um por linha, com a data-alvo quando houver, e a lista de todas as Suposições. Depois, invoque `/especificar` com o caminho do arquivo de alinhamento.
 
-## 4. Racionalizações Proibidas (Anti-Atalho)
-| Desculpa do Agente | Regra Correta |
-|---|---|
-| "Vou parar e perguntar ao usuário qual opção ele prefere." | **Proibido.** Aplique a recomendação. Um fato que só o usuário conhece vira `Suposição`, com a opção mais conservadora e reversível. |
-| "Vou decidir tudo de uma vez, inclusive o que depende de outra decisão." | **Proibido.** Uma pergunta que depende de outra pergunta aberta vai para a rodada seguinte. |
-| "Já decidi tudo de cabeça; não preciso gravar as rodadas." | **Proibido.** `/especificar` lê o arquivo de alinhamento, não o chat. Grave cada pergunta e cada decisão. |
-| "Adivinhei a regra de negócio; marco como Decisão autônoma." | **Proibido.** Um fato fora do repositório é `Suposição`, com o efeito se estiver errado. |
-| "O requisito parece óbvio, já vou gerar a migração e o componente." | **Proibido.** `/alinhar` não escreve código de produção. Conclua a auto-entrevista primeiro. |
-| "Vou supor quais colunas existem na tabela `users`." | **Proibido.** Leia o schema e o modelo diretamente. |
-| "O usuário pediu a feature; não preciso conferir se o problema existe." | **Proibido.** Investigue antes de decidir. O código pode mostrar que o problema não existe. |
-| "A data-alvo de 1/30 é uma meta; escrevo como compromisso." | **Proibido.** A data-alvo é experimento. Ela mostra as restrições, não promete a entrega. |
-| "Vou criar um ADR para cada decisão da entrevista." | **Proibido.** ADR em excesso esconde as decisões importantes. Aplique os 3 critérios. |
-
-## 5. Prova de Execução (Critério de Saída)
-Antes de encerrar `/alinhar`, verifique com rótulo explícito:
-- `[measured]` Arquivos de domínio existentes (modelos e schema afetados) lidos e citados por caminho.
-- `[measured]` Termos novos adicionados ou verificados no glossário configurado (se aplicável).
-- `[measured]` ADRs gravados por caminho, ou a declaração de que nenhuma decisão passou nos 3 critérios.
-- `[measured]` A prova de que o problema existe no código, com o caminho, ou a declaração de que o problema é novo.
-- `[measured]` Data-alvo e restrições registradas no resumo, quando o ramo de ambição foi aplicado.
-- `[measured]` Cada rodada com só perguntas da Frente da entrevista, numeradas, com recomendação e com uma linha `Decisão autônoma` ou `Suposição`.
-- `[measured]` Todos os ramos críticos (Autorização, Fronteira, Costura escolhida e Efeitos Colaterais) decididos e gravados no arquivo de alinhamento, citado por caminho.
-- `[measured]` `/especificar` invocado com o caminho do arquivo de alinhamento, ou a linha `Bloqueio:` que encerrou a etapa.
+## 4. Critério de saída
+Cada ramo da árvore tem uma `Decisão autônoma` ou uma `Suposição` no arquivo de alinhamento, inclusive Autorização, Fronteira, Costura e Efeitos Colaterais. O topo do arquivo cita a prova de que o problema existe, ou diz que ele é novo. `/especificar` recebeu o caminho do arquivo, ou a etapa terminou com `Bloqueio:`.

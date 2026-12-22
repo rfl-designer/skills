@@ -9,6 +9,11 @@
       "name": "rfl-skills",
       "source": "./",
       "description": "Fluxo de desenvolvimento com agentes de IA: alinhar, especificar, planejar, implementar com TDD, revisar e ajustar."
+    },
+    {
+      "name": "rfl-trio",
+      "source": "./plugins/rfl-trio",
+      "description": "Só no herdr: três agentes de modelos diferentes alinham uma ideia e publicam a SPEC. Usa as skills de rfl-skills."
     }
   ]
 }

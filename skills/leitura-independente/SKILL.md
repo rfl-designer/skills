@@ -6,14 +6,7 @@ description: Um Leitor novo, sem o histórico do chat, lê o rascunho de uma Spe
 # Leitura Independente da Spec e dos Tickets (`leitura-independente`)
 
 ## Configuração do projeto
-Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, use os defaults desta skill, registre cada um como `Decisão autônoma` e cite `/setup` uma vez no resumo final, sem bloquear a tarefa.
-
-## Execução autônoma
-Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
-- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
-- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições. Uma Suposição não para o fluxo: continue e encadeie a etapa seguinte.
-- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
-- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
+Use a configuração do projeto que o fluxo já leu. Sem ela, procure `docs/agents/projeto.md`.
 
 ## 1. Objetivo
 O implementador lê a Spec e o ticket sem o histórico do chat. Uma suposição que o documento não escreve vira uma decisão silenciosa dele. Antes da gravação, um Leitor novo lê o rascunho nas mesmas condições. Ele devolve a Paráfrase e os achados. O Autor compara a Paráfrase com a intenção registrada e resolve cada achado sem parar o fluxo.
@@ -122,25 +115,3 @@ Use o agente customizado `leitor`, com `model: inherit` e as ferramentas `Read, 
 5. Sem o agente registrado, use o subagente geral com o mesmo contrato e o caminho desta skill. Escreva no fechamento: o subagente geral tem todas as ferramentas, e a regra "só lê" fica só na instrução. Um diretório de agentes criado durante a sessão pode carregar só depois de reiniciar o Claude Code; até lá, use o subagente geral.
 
 Fonte: [subagentes do Claude Code](https://code.claude.com/docs/en/sub-agents).
-
-## 7. Racionalizações Proibidas (Anti-Atalho)
-| Desculpa do Agente | Regra Correta |
-|---|---|
-| "Eu escrevi o rascunho; releio eu mesmo." | **Proibido.** O Autor lê o que quis dizer, não o que escreveu. Use um Leitor novo. |
-| "Passo o histórico ao Leitor para ele entender melhor." | **Proibido.** O implementador não recebe o histórico. O Leitor lê nas mesmas condições. |
-| "Uso um `fork`; é mais rápido." | **Proibido.** O `fork` herda a conversa e lê com o contexto do Autor. |
-| "A Paráfrase está quase certa; resumo e sigo." | **Proibido.** Compare a Paráfrase sem alteração com a intenção registrada. Cada divergência é um achado `corrigir`. |
-| "O Leitor não entendeu; contesto." | **Proibido.** Uma lacuna de compreensão não se contesta. Falta contexto no documento. |
-| "Foi intencional; contesto." | **Proibido.** Cite a prova que o Leitor podia ler, ou classifique o achado como `supor` e escreva a `Suposição` no rascunho. |
-| "Só um agente sem contexto precisa desse detalhe." | **Proibido.** O implementador também lê sem contexto. Escreva o detalhe, ou mova-o para os tickets se ele é caminho ou código. |
-| "Faço leituras até não ter achados." | **Proibido.** Faça no máximo 2 leituras. Depois, resolva os achados abertos como `Suposição` no rascunho. |
-| "Sem subagente, faço a leitura aqui mesmo." | **Proibido.** O Autor lê o que quis dizer. Grave com `não executada (sem subagentes)` e escreva a `Suposição` no documento. |
-| "Só o usuário sabe esta regra; paro e espero a resposta." | **Proibido.** Classifique o achado como `supor`. Aplique a opção mais conservadora e reversível e escreva a `Suposição` no rascunho. |
-
-## 8. Prova de Execução (Critério de Saída)
-- `[measured]` Leitor novo, só com ponteiros e sem histórico. Tipo de agente informado: `leitor` registrado ou subagente geral.
-- `[measured]` Paráfrase comparada sem alteração com a intenção registrada, antes da gravação. Cada divergência tratada como achado `corrigir`.
-- `[measured]` Cada achado com classe. Contestação com prova que o Leitor podia ler. Cada achado `supor` escrito no documento como `Suposição`.
-- `[measured]` No máximo 2 leituras.
-- `[measured]` Sem subagentes: documento gravado com `não executada (sem subagentes)` e a `Suposição`, sem leitura no mesmo contexto.
-- `[measured]` Linha `Leitura Independente:` na mensagem de fechamento.

@@ -53,6 +53,8 @@ def validate_package(root):
     skills = sorted((root / "skills").glob("*/SKILL.md"))
     if not skills:
         errors.append("no skills found")
+    skills.extend(sorted((root / "plugins").glob("*/skills/*/SKILL.md")))
+    skill_roots = [root / "skills", *sorted((root / "plugins").glob("*/skills"))]
     allowed = {"name", "description", "disable-model-invocation", "argument-hint",
                "metadata", "license", "allowed-tools"}
     for skill in skills:
@@ -85,7 +87,7 @@ def validate_package(root):
             errors.append(f"{label}: {error}")
 
     documents = sorted(root.glob("*.md"))
-    for directory in ("skills", "docs", "evals"):
+    for directory in ("skills", "plugins", "docs", "evals"):
         documents.extend(sorted((root / directory).rglob("*.md")))
     for document in documents:
         label = document.relative_to(root)
@@ -110,10 +112,11 @@ def validate_package(root):
                 errors.append(f"{label}: missing reference: {target}")
                 continue
             # A single-skill install only carries the skill's own directory.
-            if document.is_relative_to(root / "skills"):
-                skill_root = root / "skills" / document.relative_to(root / "skills").parts[0]
-                if not linked.is_relative_to(skill_root):
-                    errors.append(f"{label}: non-portable skill reference: {target}")
+            for base in skill_roots:
+                if document.is_relative_to(base):
+                    skill_root = base / document.relative_to(base).parts[0]
+                    if not linked.is_relative_to(skill_root):
+                        errors.append(f"{label}: non-portable skill reference: {target}")
     return errors
 
 

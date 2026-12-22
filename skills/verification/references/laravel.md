@@ -19,9 +19,9 @@ Essa configuração exige Pint com suporte a Blade e suas dependências Node/Pre
 
 ## Comandos padrão do portão
 
-Durante a edição, use `./vendor/bin/pint --dirty --test` com Blade habilitado e o teste focado: `./vendor/bin/pest --filter=<NomeDoTeste>`.
+No ciclo rápido, use `./vendor/bin/pint --dirty --test` com Blade habilitado, `./vendor/bin/phpstan analyse <arquivos alterados>` e o teste focado: `./vendor/bin/pest --filter=<NomeDoTeste>`.
 
-Antes de commit, PR ou entrega:
+No portão completo, uma vez no estado final:
 
 ```bash
 ./vendor/bin/pint --test
