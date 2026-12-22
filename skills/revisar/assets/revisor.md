@@ -31,6 +31,7 @@ trabalho. Marque como "candidato a Da base" a falha com causa fora do diff.
 Devolva cada achado com caso concreto, arquivo:linha, O que é, Problema, Prova
 (arquivos, comando exato, saída obtida e saída que a Spec exige), Correção e Se
 não corrigir. Sem execução, não há achado. Estilo, nomes e estrutura ficam fora.
+O campo Regra: e o veredito são do agente principal.
 
 Se você não consegue ler o diff ou executar os testes, informe o limite e pare,
 sem veredito.
