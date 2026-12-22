@@ -63,7 +63,7 @@ claude --model claude-fable-5-2 --effort medium
 
 | Nome | `--kind` | Diretório do pane | Argumentos depois de `--` |
 | --- | --- | --- | --- |
-| `opus` | `claude` | raiz do repositório | `--model claude-opus-5-5 --effort medium --permission-mode dontAsk --add-dir <dir-do-agente> --allowedTools "Read Grep Glob WebSearch WebFetch Write(/<dir-do-agente>/**) Edit(/<dir-do-agente>/**)"` |
+| `opus` | `claude` | raiz do repositório | `--model opus --effort medium --permission-mode dontAsk --add-dir <dir-do-agente> --allowedTools "Read Grep Glob WebSearch WebFetch Write(/<dir-do-agente>/**) Edit(/<dir-do-agente>/**)"` |
 | `sol` | `codex` | raiz do repositório | `-m gpt-6.1-sol -c model_reasoning_effort=medium --sandbox workspace-write -C <dir-do-agente> --ask-for-approval never --search` |
 | `argon` | `agy` | `<dir-do-agente>` | `--model gemini-4-argon --effort low --mode accept-edits --sandbox` |
 

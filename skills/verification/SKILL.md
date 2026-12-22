@@ -1,21 +1,14 @@
 ---
 name: verification
-description: Verifica mudanças de código com feedback rápido durante a edição e portão completo antes de commit, PR ou entrega, em qualquer linguagem ou framework. Inclui formatação, análise estática, propriedades com verificação de modelo, testes, mutação e CRAP no escopo alterado e prova no navegador. Use também ao registrar evidências para uma pausa.
+description: Verifica mudanças de código com um ciclo rápido durante a edição e um só portão completo no estado final integrado, antes do PR ou da entrega, em qualquer linguagem ou framework. Inclui formatação, análise estática, propriedades com verificação de modelo, testes, mutação e CRAP no escopo alterado e prova no navegador. Use também ao registrar evidências para uma pausa.
 ---
 
 # Verificação Proporcional (`verification`)
 
 ## Configuração do projeto
-Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, use os defaults desta skill, registre cada um como `Decisão autônoma` e cite `/setup` uma vez no resumo final, sem bloquear a tarefa.
+Use a configuração do projeto que o fluxo já leu. Sem ela, procure `docs/agents/projeto.md` e, depois, os scripts do projeto.
 
 **Perfil de stack:** Esta skill não assume linguagem nem framework. Os comandos vêm da tabela `Execução e verificação` da configuração. Se a configuração ou os manifests mostram Laravel, leia também [references/laravel.md](references/laravel.md): ele traz os comandos padrão de Pint, PHPStan e Pest. Sem perfil para a stack do projeto, use só os comandos da configuração e dos scripts do projeto.
-
-## Execução autônoma
-Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
-- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
-- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições. Uma Suposição não para o fluxo: continue e encadeie a etapa seguinte.
-- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
-- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
 
 ## 1. Preparar o projeto
 Leia os manifests, lockfiles, testes e scripts existentes no escopo escolhido. Não invente arquivo ou ferramenta ausente. Respeite o executor existente, como um contêiner ou um wrapper do projeto. Confira o `--help` de cada ferramenta antes de usar uma opção condicional.
@@ -23,8 +16,10 @@ Leia os manifests, lockfiles, testes e scripts existentes no escopo escolhido. N
 O formatador e o analisador cobrem todos os tipos de arquivo do diff, inclusive templates. Se uma ferramenta não cobre um tipo de arquivo, use a ferramenta que o projeto já tem para esse tipo, ou registre o bloqueio. Não declare cobertura inexistente. Não atualize dependências incompatíveis como parte de uma verificação.
 
 ## 2. Escolher o alcance
-- **Durante a edição:** rode o teste da Costura ou Fronteira afetada. Rode o formatador em modo de conferência só nos arquivos alterados. Rode análise estática focada conforme os scripts do projeto; amplie se mudar contratos compartilhados.
-- **Antes de commit, PR ou entrega de código:** execute o portão completo abaixo. Uma fatia pode ter várias edições sem repetir toda a suíte entre elas.
+Verifique o que a mudança pede, uma vez. Repita uma verificação só quando o estado que ela cobre mudou. Num defeito difícil de reproduzir ou numa mudança arriscada, como uma migração, verifique o quanto for preciso.
+
+- **Ciclo rápido, por Fatia, Lote ou commit intermediário:** rode o teste da Costura ou Fronteira afetada, o formatador em modo de conferência nos arquivos alterados e a análise estática focada. Amplie a análise se a mudança toca contratos compartilhados. Nenhum commit entra com erro de tipo ou de formatação.
+- **Portão completo, uma vez por entrega:** quem integra o trabalho roda o portão da seção 3 no estado final integrado, antes do PR ou da entrega. `/implementar` o roda depois da última Fatia; `/ajustar`, depois de integrar os Lotes. O implementador, o Ajustador e o revisor não o rodam. `/revisar` e `/decidir` reutilizam o resultado do mesmo estado; sem ele, `/revisar` roda o portão.
 - **Só documentação:** valide links, exemplos e regras do pacote; marque as ferramentas de código como `não aplicável`. Se a mudança afeta configuração executável, rode também os verificadores afetados.
 - **Ao pausar:** registre o último resultado, seu escopo e o estado verificado. Reutilize evidência se os arquivos e dependências cobertos não mudaram. Caso contrário, marque `desatualizado` e deixe o comando pendente na retomada. Não rode a suíte completa apenas para pausar.
 
@@ -49,7 +44,7 @@ Nunca enfraqueça testes, tipos ou configuração para obter verde. Se uma ferra
 ### Propriedades
 Leia [references/propriedades.md](references/propriedades.md) quando o projeto tem o registro (`docs/agents/propriedades.tsv`, ou o caminho da linha `Propriedades` da configuração), ou quando a Spec da entrega tem a seção `Máquina de estados`. Sem os dois, a etapa é `não aplicável`.
 
-Execute `python3 <pasta-desta-skill>/scripts/propriedades.py status` e `lacunas <arquivos de produção do diff>`. Estes casos bloqueiam o commit:
+Execute `python3 <pasta-desta-skill>/scripts/propriedades.py status` e `lacunas <arquivos de produção do diff>`. Estes casos bloqueiam a entrega:
 - Uma linha em `desatualizada`, `nova` ou `ausente`. Siga a manutenção da referência. Não sincronize sem ler o diff do código coberto.
 - Um arquivo do diff, com lógica, em `SEM REGRA`. Escreva a propriedade, ou uma linha `dispensa` com o motivo.
 - Um modelo vermelho na suíte.
@@ -57,7 +52,7 @@ Execute `python3 <pasta-desta-skill>/scripts/propriedades.py status` e `lacunas 
 A stack sem motor e sem teste de propriedade não bloqueia: registre `não verificado`, com o motivo.
 
 ### Qualidade dos testes
-Um teste verde prova só que ele passa. A mutação prova que o teste falha quando a regra quebra. Execute esta etapa depois dos testes verdes, só nos arquivos de produção do diff. As duas medidas exigem a medição de cobertura da stack. Sem cobertura ou sem ferramenta, registre `não verificado` com o motivo. Essa ausência não bloqueia o commit; ela aparece na evidência e no PR. Não instale dependências para esta etapa.
+Um teste verde prova só que ele passa. A mutação prova que o teste falha quando a regra quebra. Execute esta etapa depois dos testes verdes, só nos arquivos de produção do diff. As duas medidas exigem a medição de cobertura da stack. Sem cobertura ou sem ferramenta, registre `não verificado` com o motivo. Essa ausência não bloqueia a entrega; ela aparece na evidência e no PR. Não instale dependências para esta etapa.
 
 1. **Mutação:** Use o comando da linha `Mutação` da configuração, limitado aos arquivos do diff. Inclua os arquivos que um modelo do registro cobre: um mutante que sobrevive mostra uma regra sem cláusula no modelo. Sem configuração, procure a ferramenta de mutação da stack nos manifests e confira o help dela.
 

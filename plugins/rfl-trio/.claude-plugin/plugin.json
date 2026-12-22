@@ -1,0 +1,10 @@
+{
+  "name": "rfl-trio",
+  "description": "Só no herdr: três agentes de modelos diferentes alinham uma ideia e publicam a SPEC. Usa as skills de rfl-skills.",
+  "author": {
+    "name": "Rafael Oliveira"
+  },
+  "homepage": "https://github.com/rfl-designer/skills",
+  "license": "MIT",
+  "dependencies": ["rfl-skills"]
+}

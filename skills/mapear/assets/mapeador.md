@@ -1,7 +1,7 @@
 ---
 name: mapeador
 description: Mapeia um Domínio delegado pelo fluxo /mapear. No modo Criar, grava só os Arquivos de Feature da pasta do Domínio; no modo Auditar, só lê e reporta deriva.
-model: claude-sonnet-5-5
+model: sonnet
 effort: medium
 disallowedTools: Agent
 skills:

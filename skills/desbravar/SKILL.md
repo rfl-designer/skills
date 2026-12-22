@@ -5,15 +5,10 @@ description: Planeja um esforço grande demais para uma sessão de agente como u
 
 # Desbravar um Esforço Grande (`/desbravar`)
 
-## Configuração do projeto
-Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, use os defaults desta skill, registre cada um como `Decisão autônoma` e cite `/setup` uma vez no resumo final, sem bloquear a tarefa.
+## Configuração e autonomia
+Leia a configuração do projeto pelo ponteiro das instruções locais ou em `docs/agents/projeto.md`. Sem ela, use os defaults desta skill e cite `/setup` uma vez no resumo final. Uma instrução da sessão prevalece.
 
-## Execução autônoma
-Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
-- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
-- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições. Uma Suposição não para o fluxo: continue e encadeie a etapa seguinte.
-- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
-- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
+Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escolha relevante no artefato da etapa como `Decisão autônoma: <escolha> — <motivo>`. Quando só o usuário conhece o fato, aplique a opção mais conservadora e reversível, grave `Suposição: <fato assumido> — <efeito se estiver errado>` e continue o fluxo. Se nenhuma opção é segura, não execute a ação: encerre com `Bloqueio: <causa> — <o que destrava>`.
 
 ## 1. Objetivo
 Uma ideia solta é grande demais para uma sessão de agente, e o caminho até o fim ainda não está visível. `/desbravar` encontra esse caminho; ele não constrói o resultado. A skill desenha o caminho como uma **Carta** no rastreador de Tickets configurado. Depois, resolve os **Tickets de Decisão** da Carta, um por sessão, até nenhuma decisão faltar antes da execução.
@@ -49,7 +44,7 @@ Todos os tipos se resolvem sem humano. Nenhum tipo pergunta ao usuário nem espe
 |---|---|---|
 | `desbravar:pesquisa` | Fato | Um subagente novo lê documentação, APIs de terceiros ou bases de conhecimento e traz o fato de que uma decisão depende. Ele prefere fontes primárias e cita cada fonte. Use quando o conhecimento está fora do repositório. |
 | `desbravar:prototipo` | Decisão | Siga a skill de protótipo instalada no ambiente; sem ela, faça um protótipo descartável fora do repositório, com uma pergunta declarada, `prototype` no nome e estado em memória. Use quando a pergunta principal é "como deve ficar" ou "como deve funcionar". Ligue o protótipo ao ticket como ativo. Decida pela Recomendação, a menos que o resultado observado no protótipo a refute. |
-| `desbravar:entrevista` | Decisão | O caso padrão. O nome da label fica por compatibilidade: não há entrevista com o usuário. Siga a inspeção, a decisão autônoma, o glossário e os ADRs de `/alinhar`: leia o `SKILL.md` de `alinhar`, instalado ao lado desta skill. O escopo é a pergunta do ticket: os 5 eixos, o Fechamento e a Prova de `/alinhar` não valem. Decida pela Recomendação. No fim, registre a resolução no ticket, não mande para `/especificar`. |
+| `desbravar:entrevista` | Decisão | O caso padrão. O nome da label fica por compatibilidade: não há entrevista com o usuário. Siga a inspeção, a decisão autônoma, o glossário e os ADRs de `/alinhar`: leia o `SKILL.md` de `alinhar`, instalado ao lado desta skill. O escopo é a pergunta do ticket: os 5 eixos, o Fechamento e o Critério de saída de `/alinhar` não valem. Decida pela Recomendação. No fim, registre a resolução no ticket, não mande para `/especificar`. |
 | `desbravar:tarefa` | Ação | Trabalho manual que precisa acontecer antes de uma decisão: criar uma conta para avaliar uma API, dar acesso, mover dados para ver a forma deles. É o único tipo que faz, em vez de decidir. Faça sozinho quando puder. Quando um passo exige algo que só o humano tem (uma conta, uma credencial, um acesso), não espere: comente no ticket `Bloqueio: <causa> — <lista exata de passos que destrava>`, tire a atribuição, deixe o ticket aberto e encerre a sessão. A resolução registra o que foi feito e os fatos que os tickets seguintes usam, como a localização da credencial (nunca o valor), URLs novas e contagens. |
 
 As labels `desbravar:` são as únicas labels da Carta e dos tickets. Nunca use uma label de fila de implementação: os tickets são decisões, não trabalho de implementação.
@@ -126,29 +121,6 @@ Há dois modos.
    - Se a decisão invalida outra parte da Carta, atualize ou feche os tickets afetados, com o motivo.
 6. **Fechamento:** No resumo final, mostre o ticket resolvido pelo nome, a Frente nova pelos títulos e as Suposições. Com Frente, o próximo passo é `/desbravar <Carta>` numa sessão nova. Quando não há ticket aberto e a Neblina está vazia, o caminho está claro: feche a Carta, grave `Decisão autônoma: Carta fechada — caminho claro` no último comentário dela e indique a próxima skill pelo Destino: `/especificar` para uma Spec, `/planejar` para uma Spec pronta, ou `/implementar` para uma mudança já planejada.
 
-## 7. Racionalizações Proibidas (Anti-Atalho)
-| Desculpa do Agente | Regra Correta |
-|---|---|
-| "Já resolvi este ticket; resolvo o próximo na mesma sessão." | **Proibido.** Um ticket por sessão, exceto `pesquisa`. A sessão seguinte começa com o contexto limpo e lê só a Carta. |
-| "A decisão está clara; já escrevo o código." | **Proibido.** `/desbravar` produz decisões, não entregas. Só a seção `Notas` autoriza execução. |
-| "Respondo esta pergunta de negócio como fato; o usuário provavelmente concorda." | **Proibido.** Sem fonte, a resposta é a opção mais conservadora e reversível, gravada como `Suposição`. |
-| "Espero o usuário escolher o ticket, aprovar a Carta ou decidir o ticket." | **Proibido.** O fluxo é autônomo. Escolha pelo Impacto e decida pela Recomendação. |
-| "Prefiro outra opção à Recomendação, sem fato novo." | **Proibido.** Troque a Recomendação só com o fato que a refuta, citado no comentário. |
-| "Vou desenhar agora todos os tickets até o Destino." | **Proibido.** O que não tem pergunta precisa fica na Neblina. Tickets especulativos envelhecem e enganam as sessões seguintes. |
-| "Copio a decisão completa para a Carta, para facilitar." | **Proibido.** A decisão fica só no ticket. A Carta dá 1 linha e o link. |
-| "Escrevo `#12` no corpo agora e crio a issue depois." | **Proibido.** Crie todas as issues primeiro. Ligue os bloqueios e as referências numa segunda passagem, com ids reais. |
-| "O ticket já está atribuído a outra pessoa, mas está parado; eu o pego." | **Proibido.** A atribuição é a reivindicação. Escolha outro ticket da Frente. Sem outro, encerre com `Bloqueio`. |
-
-## 8. Prova de Execução (Critério de Saída)
-Modo A:
-- `[measured]` Carta criada com a label `desbravar:carta`, com `Destino`, `Notas` e `Ainda não especificado` preenchidos, citada pelo nome e pelo link.
-- `[measured]` Cada ticket criado como filho da Carta, com uma label `desbravar:<tipo>`, uma só pergunta e a Recomendação.
-- `[measured]` Bloqueios ligados depois da criação, com ids reais e o mecanismo nativo quando o rastreador o tem.
-- `[measured]` Tickets `pesquisa` delegados a subagentes novos, ou a declaração de que não há subagentes.
-- `[measured]` Nenhum ticket resolvido na sessão, exceto `pesquisa`. Nenhuma pergunta ao usuário; cada escolha gravada como `Decisão autônoma` ou `Suposição`.
-
-Modo B:
-- `[measured]` Ticket escolhido pelo argumento ou pelo maior Impacto, com a linha `Decisão autônoma`, e reivindicado antes de qualquer outra escrita.
-- `[measured]` Um só ticket resolvido, exceto `pesquisa`, com comentário de resolução (decisão pela Recomendação ou o fato que a refutou, mais as Suposições), ticket fechado e 1 linha em `Decisões até agora`; ou o comentário `Bloqueio` com a lista exata de passos.
-- `[measured]` Neblina atualizada: trechos que viraram ticket apagados de `Ainda não especificado`.
-- `[measured]` Frente nova mostrada pelos títulos, ou a declaração de que o caminho está claro, com a próxima skill.
+## 7. Critério de saída
+- **Modo A:** a Carta existe com `Destino`, `Notas` e `Ainda não especificado`. Cada ticket tem uma pergunta, a Recomendação, o tipo e os bloqueios com ids reais. Nenhum ticket foi resolvido, exceto `pesquisa`.
+- **Modo B:** um ticket está resolvido e fechado, com 1 linha em `Decisões até agora`, ou tem o comentário `Bloqueio`. O resumo final mostra a Frente nova, ou a próxima skill quando o caminho está claro.

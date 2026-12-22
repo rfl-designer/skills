@@ -11,7 +11,7 @@ A ideia e o motor vêm da [100x-engineer-skill](https://github.com/DeadInternetS
 A etapa se aplica quando o projeto tem o registro (`docs/agents/propriedades.tsv`, ou o caminho da linha `Propriedades` da configuração).
 
 - **Sem registro:** a etapa é `não aplicável`. Exceção: a Spec da entrega tem a seção `Máquina de estados`. Então crie o registro com `iniciar`; o modelo e a linha fazem parte da Fatia.
-- **Bloqueia o commit:**
+- **Bloqueia a entrega:**
   - Uma verificação do modelo que falha (o teste do modelo fica vermelho).
   - Uma linha do registro em `desatualizada`, `nova` ou `ausente`.
   - Um arquivo de produção do diff, com lógica, que `lacunas` mostra como `SEM REGRA`.

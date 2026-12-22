@@ -2,6 +2,8 @@
 
 Nota de 16/11/2026: o texto das skills passou a ser neutro de linguagem e de framework. As adaptações para Laravel, Livewire e Pest que esta matriz cita agora estão nos perfis de stack, em `references/laravel.md` de cada skill. Os nomes `deep-modules`, `tdd-seams` e `verification` substituem os nomes com o prefixo `laravel-`. Os scripts de CRAP e do conferidor agora são Python.
 
+Nota de 22/12/2026: a versão enxuta segue 3 textos da Anthropic: [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) e [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/). Deles vêm o portão completo só no estado final, o limite de 2 rodadas de revisão, a rodada 2 só sobre o que mudou, o critério de saída curto e a retirada das tabelas de racionalizações. As guardas de banco, credencial, merge e apagamento continuam iguais.
+
 Consultada em 21/10/2026. As fontes abaixo descrevem correspondências no conteúdo, não autoria histórica comprovada nem eficácia medida. Os links apontam à branch corrente; registre uma revisão fixa ao repetir a pesquisa.
 
 | Prática local | Matt Pocock | Addy Osmani | pstack | Interpretação |

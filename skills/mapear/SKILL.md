@@ -6,19 +6,14 @@ argument-hint: "[auditar] [Domínio ou Feature]"
 
 # Mapear Features da Aplicação (`/mapear`)
 
-## Configuração do projeto
-Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, use os defaults desta skill, registre cada um como `Decisão autônoma` e cite `/setup` uma vez no resumo final, sem bloquear a tarefa.
+## Configuração e autonomia
+Leia a configuração do projeto pelo ponteiro das instruções locais ou em `docs/agents/projeto.md`. Sem ela, use os defaults desta skill e cite `/setup` uma vez no resumo final. Uma instrução da sessão prevalece.
 
 **Perfil de stack:** Esta skill não assume linguagem nem framework. Se a configuração ou os manifests mostram Laravel, leia também o [inventário Laravel](references/inventario-laravel.md): ele dá o comando de cada fonte do inventário. Sem perfil para a stack do projeto, aplique cada regra com o mecanismo equivalente da stack.
 
 O destino do mapa vem da linha `Mapa de Features` na tabela de destinos. Sem essa linha, use `docs/features/` e grave `Decisão autônoma: destino docs/features/ — default da skill`. Depois, acrescente a linha à configuração existente e preserve o resto.
 
-## Execução autônoma
-Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
-- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
-- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições. Uma Suposição não para o fluxo: continue e encadeie a etapa seguinte.
-- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
-- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
+Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escolha relevante no artefato da etapa como `Decisão autônoma: <escolha> — <motivo>`. Quando só o usuário conhece o fato, aplique a opção mais conservadora e reversível, grave `Suposição: <fato assumido> — <efeito se estiver errado>` e continue o fluxo. Se nenhuma opção é segura, não execute a ação: encerre com `Bloqueio: <causa> — <o que destrava>`.
 
 ## 1. Objetivo
 Manter na aplicação um inventário de comportamento, do ponto de vista do usuário: o **Mapa de Features**. Um agente lê só o Arquivo de Feature da mudança, conduz cada entrada listada e sabe que prova vale. Uma pessoa usa o mapa como checklist de regressão. Esta skill faz o inventário, cria e atualiza o mapa e o confere contra o código. Ela não opera o app: `/conduzir` executa as receitas e atualiza a linha `Estado:`.
@@ -34,12 +29,12 @@ Manter na aplicação um inventário de comportamento, do ponto de vista do usu�
 - **Deriva:** diferença entre o mapa e o comportamento real do app.
 
 ## 3. Regras Inegociáveis
-- **Siga o contrato:** Use o [formato](references/formato.md) em cada arquivo do mapa. Antes de entregar, rode o conferidor: `python3 <pasta-desta-skill>/scripts/conferir-mapa.py <destino> --ancoras="$INV/ancoras.txt"`.
+- **Siga o contrato:** Use o [formato](references/formato.md) em cada arquivo do mapa. Antes de entregar, rode o conferidor: `python3 <pasta-desta-skill>/scripts/conferir-mapa.py <destino> --ancoras="$INV/ancoras.txt"`. Ele prova forma e cobertura; só `/conduzir` prova comportamento.
 - **Descreva comportamento, não implementação:** Nomeie telas, botões, URLs, comandos e resultados visíveis. Caminhos de arquivo e classes internas ficam fora; as exceções são as Âncoras e os testes de regressão.
 - **Cubra cada entrada:** Cada Âncora do inventário pertence a uma Feature ou à seção `Fora do mapa`, com o motivo. Não omita uma entrada em silêncio.
 - **Não conduza o app:** Rode só os comandos de leitura do [inventário](references/inventario.md), o conferidor, `git` e `rg`. Seeds, migrações, filas, testes e navegador ficam com `/conduzir`.
 - **Grave só `não conduzida`:** Cada receita nova ou alterada recebe `Estado: não conduzida`. Preserve o Estado das receitas que não mudaram.
-- **Não altere o produto:** Escreva só no mapa e na linha de destino da configuração. Se o código contradiz o mapa, classifique a diferença: mapa errado é Deriva; código errado é defeito. Reporte o defeito; não ajuste o mapa para escondê-lo.
+- **Não altere o produto:** Escreva só no mapa e na linha de destino da configuração. Confira com `git status` antes de entregar. Se o código contradiz o mapa, classifique a diferença: mapa errado é Deriva; código errado é defeito. Reporte o defeito; não ajuste o mapa para escondê-lo.
 - **Registre o estado que falta:** Se o seed não cria um estado que a receita exige, registre a falta em `Armadilhas`.
 - **Proteja dados:** Não copie segredos, senhas ou valores de arquivos de ambiente.
 - **Use o glossário:** Nomeie Domínios e Features com os termos configurados. Use um termo para cada conceito.
@@ -97,23 +92,3 @@ Se o alcance toca 3 ou mais Domínios, delegue um Mapeador por Domínio afetado,
    - `bloqueado`: a cobertura não terminou. Diga o que bloqueou.
 
    A leitura do código não prova comportamento. Indique `/conduzir` com o mesmo alcance como próximo passo.
-
-## 8. Racionalizações Proibidas (Anti-Atalho)
-| Desculpa do Agente | Regra Correta |
-|---|---|
-| "Li o código do componente; posso marcar a receita `conduzida`." | **Proibido.** Esta skill grava só `não conduzida`. `/conduzir` prova a receita no app. |
-| "Vou rodar o seed para conferir uma receita." | **Proibido.** Esta skill não grava no banco. Deixe a receita `não conduzida` e indique `/conduzir`. |
-| "O app é grande; vou mapear só os menus principais." | **Proibido.** Cada Âncora vai para uma Feature ou para `Fora do mapa`, com o motivo. |
-| "O botão sumiu do template; vou tirar a Sub-feature do mapa." | **Proibido.** Classifique primeiro. Sem commit, Spec ou pedido que explique a remoção, é defeito do produto. Reporte-o. |
-| "Vou pedir aos Mapeadores o conteúdo dos arquivos para revisar tudo." | **Proibido.** Peça o retorno curto. Leia por amostra e rode o conferidor. |
-| "O seed não cria pedido entregue; vou tirar esse passo da receita." | **Proibido.** Escreva o passo e registre a falta em `Armadilhas`. |
-| "Mudei uma rota; atualizo o mapa num PR depois." | **Proibido.** Atualize o Arquivo de Feature no mesmo diff. |
-| "O conferidor passou; o mapa está certo." | **Proibido.** O conferidor prova forma e cobertura. Só `/conduzir` prova comportamento. |
-
-## 9. Prova de Execução (Critério de Saída)
-- `[measured]` Saída `OK` do conferidor com `--ancoras` sobre o inventário atual.
-- `[measured]` Por Feature, uma linha `Estado:`: `não conduzida` em cada receita nova ou alterada; o Estado anterior nas outras.
-- `[measured]` Comandos executados: só os de leitura do inventário, o conferidor, `git` e `rg`.
-- `[measured]` Na aplicação grande, um retorno por Mapeador, com Domínio, arquivos e cobertura.
-- `[measured]` `git status` sem mudança fora do mapa e da linha de destino na configuração.
-- `[measured]` No Auditar: o resultado, as Derivas corrigidas e os defeitos reportados.

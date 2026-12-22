@@ -6,6 +6,6 @@ Rejeitamos 2 alternativas. A frequência ("regra só na 2ª ocorrência") exige 
 
 ## Consequências
 
-- A regra é sobre a causa raiz, por isso o principal a escreve na Consolidação, e não o revisor.
+- A regra é sobre a causa raiz, por isso o principal a escreve ao confirmar o achado, e não o revisor.
 - O perfil Laravel prefere, nesta ordem: as travas do Eloquent no `AppServiceProvider` (`preventLazyLoading()` e afins), um teste Pest arch em `tests/Arch/` e uma opção do Larastan ou regra PHPStan com `tip()`. O Pest arch não aceita mensagem de falha customizada: a correção vai na descrição do `arch()`. `not->toUse` falha sem arquivo e linha: o `arquivo:linha` do RED vem do achado.
-- A etapa 4.4 de `/revisar` aceita como decisão só o comentário de porquê que já existia na base. Um projeto que documenta um limite novo o faz em ADR ou na Spec.
+- A regra "Separe decisão de suspeita" de `/revisar` aceita como decisão só o comentário de porquê que já existia na base. Um projeto que documenta um limite novo o faz em ADR ou na Spec.

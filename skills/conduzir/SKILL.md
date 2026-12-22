@@ -6,19 +6,14 @@ argument-hint: "[tudo | Domínio | Feature]"
 
 # Conduzir o Mapa de Features (`/conduzir`)
 
-## Configuração do projeto
-Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, use os defaults desta skill, registre cada um como `Decisão autônoma` e cite `/setup` uma vez no resumo final, sem bloquear a tarefa.
+## Configuração e autonomia
+Leia a configuração do projeto pelo ponteiro das instruções locais ou em `docs/agents/projeto.md`. Sem ela, use os defaults desta skill e cite `/setup` uma vez no resumo final. Uma instrução da sessão prevalece.
 
 **Perfil de stack:** Esta skill não assume linguagem nem framework. Se a configuração ou os manifests mostram Laravel, leia também [references/laravel.md](references/laravel.md): ele dá os comandos da guarda do banco. Sem perfil para a stack do projeto, aplique cada regra com o mecanismo equivalente da stack.
 
 O mapa vem da linha `Mapa de Features` na tabela de destinos. Sem mapa, encerre com `Bloqueio: sem Mapa de Features — /mapear destrava`. O banco permitido vem da linha `Banco da condução`, na seção `Execução e verificação`. A guarda do banco diz como gravá-la.
 
-## Execução autônoma
-Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
-- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
-- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições. Uma Suposição não para o fluxo: continue e encadeie a etapa seguinte.
-- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
-- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
+Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escolha relevante no artefato da etapa como `Decisão autônoma: <escolha> — <motivo>`. Quando só o usuário conhece o fato, aplique a opção mais conservadora e reversível, grave `Suposição: <fato assumido> — <efeito se estiver errado>` e continue o fluxo. Se nenhuma opção é segura, não execute a ação: encerre com `Bloqueio: <causa> — <o que destrava>`.
 
 ## 1. Objetivo
 Provar no app o comportamento que o Mapa de Features descreve. `/mapear` escreve cada receita a partir do código, com `Estado: não conduzida`. Esta skill executa as receitas, corrige o mapa errado, reporta os defeitos do produto e atualiza a linha `Estado:`.
@@ -92,27 +87,7 @@ Faça a guarda antes da primeira condução. Repita-a depois de cada mudança no
 6. **Conferir:** Rode o conferidor da skill `mapear`: `python3 <pasta-da-skill-mapear>/scripts/conferir-mapa.py <destino> --evidencias=<pasta de Evidências>`. Omita `--evidencias` quando a pasta não existe. Sem a skill `mapear`, registre `conferidor: não executado`.
    - Mova cada artefato que o conferidor aponta numa pasta errada.
    - Não apague os artefatos sem Sub-feature. Liste-os no resultado como `órfãos:`, com o caminho, e grave `Decisão autônoma: órfãos mantidos — apagar evidência exige pedido explícito`. Um nome antigo, com data, também aparece nessa lista. Apague-os só com o pedido explícito do usuário nesta sessão.
-7. **Resultado:** Declare um destes resultados:
+7. **Resultado:** Cite as conexões lidas na guarda, sem credenciais, e confirme com `git status` que nada mudou fora do mapa, das evidências e da linha `Banco da condução`. Declare um destes resultados:
    - `em dia`: cada Feature do alcance conduzida e nada para corrigir.
    - `corrigido`: um conjunto de correções provadas. Releia cada arquivo alterado.
    - `bloqueado`: a condução não terminou. Diga o que bloqueou.
-
-## 7. Racionalizações Proibidas (Anti-Atalho)
-| Desculpa do Agente | Regra Correta |
-|---|---|
-| "O ambiente é `local`; então o banco é local." | **Proibido.** Faça a guarda do banco. Só a linha `Banco da condução` autoriza uma conexão. |
-| "Não há linha `Banco da condução`; o banco parece de teste, então gravo a linha eu mesmo." | **Proibido.** Sem a linha ou a instrução explícita do usuário, encerre com `Bloqueio:`. |
-| "É só um probe; ele não grava no banco." | **Proibido.** O probe usa o banco dos testes e pode recriar o schema. Faça a guarda dos testes antes. |
-| "Li o código do componente; a receita está certa." | **Proibido.** A receita fica `não conduzida` até uma condução real. |
-| "O botão sumiu da tela; vou tirar a Sub-feature do mapa." | **Proibido.** Classifique primeiro. Sem commit, Spec ou pedido que explique a remoção, é defeito do produto. Reporte-o. |
-| "Posso conduzir as Features em paralelo com subagentes." | **Proibido.** O agente principal conduz em série. App, banco e sessão locais são compartilhados. |
-| "O seed não tem pedido entregue; vou pular esse passo." | **Proibido.** Registre a falta em `Armadilhas` e marque `parcial` ou `bloqueada`. |
-
-## 8. Prova de Execução (Critério de Saída)
-- `[measured]` Guarda do banco: a conexão do app e a dos testes, sem credenciais, e a linha `Banco da condução`; ou o `Bloqueio:` com as conexões lidas.
-- `[measured]` Saída do Diagnóstico antes da primeira condução.
-- `[measured]` Por condução: ação, comando, resultado e caminho da evidência.
-- `[measured]` Por Feature do alcance, uma linha `Estado:` coerente com o que rodou.
-- `[measured]` Saída `OK` do conferidor, com `--evidencias` quando a pasta existe, ou `não executado` com o motivo.
-- `[measured]` `git status` sem mudança fora do mapa, das evidências e da linha `Banco da condução`.
-- `[measured]` O resultado, as Derivas e lacunas corrigidas, os defeitos reportados e os `órfãos:` mantidos.

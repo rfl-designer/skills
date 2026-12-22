@@ -6,15 +6,10 @@ argument-hint: "O que você quer aprender?"
 
 # Ensinar em Lições Curtas (`/ensine-me`)
 
-## Configuração do projeto
-Leia a configuração apontada nas instruções do projeto; sem ponteiro, procure `docs/agents/projeto.md` na raiz do repositório. Reutilize-a enquanto não mudar. Use seus caminhos, comandos e escopo. A sessão prevalece. Sem configuração, use os defaults desta skill, registre cada um como `Decisão autônoma` e cite `/setup` uma vez no resumo final, sem bloquear a tarefa.
+## Configuração e autonomia
+Leia a configuração do projeto pelo ponteiro das instruções locais ou em `docs/agents/projeto.md`. Sem ela, use os defaults desta skill e cite `/setup` uma vez no resumo final. Uma instrução da sessão prevalece.
 
-## Execução autônoma
-Esta skill roda sem humano presente. Não pare para perguntar nem para esperar aprovação.
-- **Decida pela recomendação:** Onde uma escolha caberia ao usuário, aplique a opção recomendada pelas convenções do projeto, por `deep-modules` e pelos defaults desta skill. Grave cada escolha como `Decisão autônoma: <escolha> — <motivo>` no artefato da etapa (Spec, ticket, relatório, nota ou resumo final).
-- **Marque a incerteza:** Quando a escolha depende de um fato que só o usuário conhece (regra de negócio, convenção da equipe ou fato fora do repositório), aplique a opção mais conservadora e reversível e grave-a como `Suposição: <fato assumido> — <efeito se estiver errado>`. O resumo final lista todas as Suposições. Uma Suposição não para o fluxo: continue e encadeie a etapa seguinte.
-- **Pare só por bloqueio:** Quando nenhuma opção é segura (falta uma credencial, uma guarda falha, ou a ação apaga dados ou publica fora do fluxo acordado), não execute a ação e não pergunte. Encerre a etapa com `Bloqueio: <causa> — <o que destrava>`.
-- **A sessão prevalece:** Uma instrução explícita do usuário substitui a decisão autônoma correspondente.
+Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escolha relevante no artefato da etapa como `Decisão autônoma: <escolha> — <motivo>`. Quando só o usuário conhece o fato, aplique a opção mais conservadora e reversível, grave `Suposição: <fato assumido> — <efeito se estiver errado>` e continue o fluxo. Se nenhuma opção é segura, não execute a ação: encerre com `Bloqueio: <causa> — <o que destrava>`.
 
 ## 1. Objetivo
 Fazer o usuário entender e reter um tema ou um trecho do código. A unidade de ensino é a **Lição**: um HTML autocontido que ensina uma coisa só. O resultado é o entendimento do usuário, não uma mudança no código.
@@ -38,7 +33,7 @@ Fazer o usuário entender e reter um tema ou um trecho do código. A unidade de 
    - **Curso:** o usuário quer aprender um tema em várias sessões, ou a pasta do tema já tem `MISSAO.md`. Use a Missão e os Registros.
 2. **Pasta de ensino:** Leia `docs/ensino/<tema>/` antes de escrever. Escreva `<tema>` e `<nome>` em kebab-case, sem acento. No código, `<tema>` é o nome do subsistema ou da mudança. Siga os [formatos](references/formatos.md). Crie cada arquivo só ao gravar o primeiro conteúdo. Uma pasta indicada pelo usuário substitui `docs/ensino/`.
 3. **Destino:** Decida sem pausa, nesta ordem:
-   - **Artefato Claude:** só com pedido explícito de artefato no argumento ou na sessão. A ferramenta de artefato do ambiente publica a Lição. Sem a ferramenta, informe o limite em uma frase e use arquivo local.
+   - **Artefato Claude:** só com pedido explícito de artefato no argumento ou na sessão. A ferramenta de artefato do ambiente publica a Lição. Sem a ferramenta, ou se a publicação falha, informe o limite em uma frase e use arquivo local.
    - **Arquivo local:** o padrão. Grave em `docs/ensino/<tema>/licoes/NNNN-<nome>.html`, ou em `licoes/` da pasta que o usuário indicou. Ele funciona em todos os agentes e fica com o projeto.
    - **Conversa:** sem sistema de arquivos e sem pedido de artefato, ou quando o usuário recusa os dois destinos, ensine na conversa com as mesmas regras.
    - Grave a escolha como `Decisão autônoma: destino <destino> — <motivo>`.
@@ -58,7 +53,7 @@ Fazer o usuário entender e reter um tema ou um trecho do código. A unidade de 
    6. **Leia a seguir:** a fonte primária de maior confiança e a lista de fontes citadas. No código, a fonte primária é o arquivo ou o teste que melhor mostra o comportamento.
    7. **Próximo passo:** links para Lições anteriores do mesmo tema, o foco recomendado da próxima Lição e o lembrete de que o agente responde dúvidas na conversa.
 8. **Questões:** Dê às opções de múltipla escolha o mesmo número de palavras. Varie a posição da opção correta. No erro, mostre uma pista que leva ao mecanismo, sem a resposta. Dê a cada questão copiada um `name` novo.
-9. **Entrega:** Numere a Lição pelo índice de `REGISTROS.md`. Sem índice, comece em `0001`. Acrescente a Lição ao índice e grave o destino em `NOTAS.md`.
+9. **Entrega:** Numere a Lição pelo índice de `REGISTROS.md`. Sem índice, comece em `0001`. Acrescente a Lição ao índice e grave o destino em `NOTAS.md`. Antes de entregar, confira: a busca por `src="http`, `<link rel=`, `url(http` e `@import` não acha nada; a busca por `key`, `secret`, `password` e `token` não acha segredo; `git status` não mostra mudança nova fora da pasta de ensino.
    - **Arquivo local:** Grave a Lição em `licoes/NNNN-<nome>.html`. Informe o caminho. Abra o arquivo com `open` ou `xdg-open` só em máquina local com interface gráfica.
    - **Artefato Claude:** Siga as regras da ferramenta de artefato do ambiente. Elas prevalecem sobre o modelo. Use o nome da Lição como título, em 2 a 4 palavras. Informe o link e grave-o no índice.
    - Na conversa, dê a resposta mínima completa em 1 ou 2 frases e o caminho ou o link. Não cole a Lição.
@@ -69,28 +64,3 @@ Fazer o usuário entender e reter um tema ou um trecho do código. A unidade de 
     - `NOTAS.md`: as preferências de ensino.
     - Sem sistema de arquivos, como no chat do claude.ai, entregue esses documentos na resposta como blocos Markdown. Informe no resumo que eles entram no conhecimento do projeto.
 11. **Comunidade:** Quando a dúvida pede julgamento, não fato, responda e indique uma comunidade de alta reputação. Se o usuário recusa comunidades, registre em `NOTAS.md` e não indique mais.
-
-## 4. Racionalizações Proibidas (Anti-Atalho)
-| Desculpa do Agente | Regra Correta |
-|---|---|
-| "Conheço bem o framework; não preciso abrir a documentação." | **Proibido.** Detecte a versão instalada e cite a página oficial da série ou o código instalado. |
-| "Vou esperar o usuário escolher entre arquivo e artefato." | **Proibido.** Use arquivo local. Publique artefato só com pedido explícito. |
-| "`NOTAS.md` diz artefato; publico de novo como artefato." | **Proibido.** `NOTAS.md` não autoriza publicação. Sem pedido explícito nesta sessão, use arquivo local. |
-| "Vou entrevistar o usuário sobre a Missão antes de começar." | **Proibido.** Escreva a Missão a partir da conversa e marque cada hipótese como `Suposição:`. Um conceito pontual usa o modo Explicar, sem Missão. |
-| "Um diagrama completo no fim resume tudo." | **Proibido.** Um diagrama completo é referência. Monte a série, uma parte por figura. |
-| "O usuário leu a Lição, então aprendeu." | **Proibido.** Cobertura não é aprendizagem. Registre só com evidência. |
-| "A opção certa pode ser a mais detalhada." | **Proibido.** O tamanho revela a resposta. Iguale o número de palavras das opções. |
-| "Vou trocar 'Costura' por 'ponto de extensão' para variar o texto." | **Proibido.** Use um termo para cada conceito, o mesmo do glossário. |
-| "O commit diz 'fix: bloqueia aprovação duplicada'; o motivo deve ser concorrência." | Marque `[inferred]` e liste as hipóteses. O commit prova o que mudou, não por quê. |
-| "A ferramenta de artefato falhou; vou dizer que publiquei." | **Proibido.** Informe a falha e grave a Lição como arquivo local. |
-| "Vou fazer commit da Lição para não perder." | **Proibido.** Commit só com pedido explícito. |
-
-## 5. Prova de Execução (Critério de Saída)
-- `[measured]` Destino: `Decisão autônoma:` com o destino e o motivo (padrão local, pedido explícito de artefato citado ou limite do ambiente).
-- `[measured]` Caminho da Lição gravada ou link do artefato publicado, com a Lição no índice de `REGISTROS.md`.
-- `[measured]` Fonte para cada afirmação técnica: página oficial com série, `arquivo:linha` ou commit. O resto marcado `[inferred]`.
-- `[measured]` Lição autocontida: busca por `src="http`, `<link rel=`, `url(http` e `@import` sem resultado.
-- `[measured]` Questões de múltipla escolha com opções de mesmo número de palavras.
-- `[measured]` Nenhum segredo na Lição: busca por `key`, `secret`, `password` e `token`, sem distinção de maiúsculas, com cada resultado revisado.
-- `[measured]` `git status` sem mudança nova fora da pasta de ensino.
-- `[measured]` No fechamento, sem esperar resposta: cada Registro novo com a origem da evidência, ou a declaração "nenhum Registro novo".
