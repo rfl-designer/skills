@@ -94,6 +94,64 @@ O Boost lê `resources/boost/skills`, um symlink para `skills/`. Se o pacote nã
 php artisan boost:add-skill rfl-designer/skills
 ```
 
+## Atualização
+
+Para atualizar as skills num projeto que já usa o pacote, abra o Claude Code na raiz do projeto e cole este prompt:
+
+```text
+Atualize as skills do pacote rfl-designer/skills neste projeto. Quero a versão
+atual instalada, os agentes e a configuração de acordo com ela, e o diff no
+working tree para eu revisar.
+
+1. Preparação
+- Confira o git status. Se há mudança sem commit em .claude/, .agents/,
+  skills-lock.json ou docs/agents/, pare e me mostre: a atualização
+  sobrescreve esses arquivos.
+- Descubra como o pacote foi instalado: npx skills (skills-lock.json), plugin
+  do Claude (claude plugin list) ou Laravel Boost (composer.json).
+- A atualização apaga edições locais nas skills. Procure-as no histórico do
+  git antes de atualizar e guarde a lista para o relatório.
+
+2. Atualização, só pelo caminho já instalado
+- npx skills:
+  npx skills update -p -y --prune --source rfl-designer/skills
+- Plugin:
+  claude plugin marketplace update rfl-designer
+  claude plugin update rfl-skills@rfl-designer
+- Laravel Boost:
+  composer update rfl-designer/skills
+  php artisan boost:update
+- Remova só as pastas de skills deste pacote que ele não tem mais. Não toque
+  em skills de outras origens nem em instalações globais do npx skills.
+
+3. Migração
+- Leia as seções "Migração" em
+  https://raw.githubusercontent.com/rfl-designer/skills/main/README.md e
+  aplique só os passos que ainda valem para este projeto.
+- Em .claude/agents/, atualize os agentes deste pacote que já existem
+  (implementador, ajustador, revisor, leitor, mapeador) com o template novo,
+  em assets/ da skill de cada um. Compare o agente com o template antigo, no
+  git, e mantenha as personalizações do projeto. Não crie agentes novos.
+- Em docs/agents/projeto.md, CLAUDE.md e AGENTS.md, corrija só os nomes e os
+  comandos que mudaram.
+
+4. Limites
+- Não altere código de produção nem testes. Não faça commit nem push.
+- Não desative plugins. Se outros plugins têm skills de depuração, TDD ou
+  revisão que disputam com estas, só liste-os.
+
+5. Conferência
+- Nenhum arquivo do projeto cita uma skill que saiu do pacote.
+- Cada nome no campo skills dos agentes existe na instalação.
+
+Termine com um relatório curto: versão instalada (commit), skills removidas,
+agentes e configuração alterados, edições locais que a atualização apagou e o
+que depende de mim. Lembre-me de abrir uma sessão nova, porque a atual ainda
+usa a versão antiga.
+```
+
+O prompt não atualiza instalações globais. Para elas, execute `npx skills update -g -y --source rfl-designer/skills` e remova as skills que saíram do pacote com `npx skills remove <nome> -g`.
+
 ## Fluxo
 
 Execute `/setup` uma vez no projeto consumidor para combinar tecnologias, pastas e destinos. Reexecute quando essas escolhas mudarem. Depois, cada etapa do fluxo produz a entrada da próxima.
@@ -236,7 +294,7 @@ Os requisitos de um projeto Laravel estão no [perfil de `verification`](skills/
 
 ## Migração para a versão enxuta
 
-Esta versão corta passos repetidos para os modelos atuais. Num projeto que usa a versão anterior:
+Esta versão corta passos repetidos para os modelos atuais. O prompt de [Atualização](#atualização) aplica estes passos. Num projeto que usa a versão anterior:
 
 1. Copie de novo os templates de `implementador`, `ajustador`, `revisor` e `mapeador` para `.claude/agents/`. Os antigos fixam uma versão antiga do Sonnet e rodam o portão completo em cada worktree.
 2. Remova a pasta da skill `implmentar-em-par`, que saiu do pacote. Use `/implementar`.
