@@ -1,7 +1,7 @@
 ---
 name: implementar
-description: Orquestra a implementação dos tickets planejados de uma Especificação, com um subagente por Fatia, TDD na Costura e um portão completo no estado integrado, em qualquer linguagem ou framework. A opção em par troca a delegação por um Revisor nos pontos de decisão da Fatia. Use quando os tickets planejados de uma Spec estiverem prontos para implementação, ou quando o usuário digitar /implementar.
-argument-hint: "[Spec ou ticket] [em par]"
+description: Orquestra a implementação dos tickets planejados de uma Especificação, com um subagente por Fatia, TDD na Costura e um portão completo no estado integrado, em qualquer linguagem ou framework. Use quando os tickets planejados de uma Spec estiverem prontos para implementação, ou quando o usuário digitar /implementar.
+argument-hint: "[Spec ou ticket]"
 ---
 
 # Implementar Fatias Verticais com TDD (`/implementar`)
@@ -54,8 +54,5 @@ Aplique `deep-modules`, `tdd-seams`, `verification` e `ste100-clean-code`.
 6. **Limpeza:** Remova só os worktrees que este fluxo criou. Antes, confira com `git -C <worktree> status` e o diff que todo o delta está integrado. Preserve o worktree com mudança não integrada e liste o caminho e o delta pendente no resumo final.
 7. **Encadeamento:** Registre no resumo final as provas do estado integrado, as Decisões autônomas, as Suposições e os Bloqueios. Encadeie `/revisar` no mesmo alvo. Uma Fatia com `Bloqueio:` fica fora do alvo.
 
-## 6. Opção em par
-Com `em par` no argumento ou no pedido, leia [references/em-par.md](references/em-par.md). O principal escreve a Fatia, e um Revisor novo confere o RED e a Fatia pronta. Use em Fatias de alto risco ou quando o usuário quer acompanhar o raciocínio de cada etapa.
-
-## 7. Critério de saída
+## 6. Critério de saída
 Cada ticket do alvo tem os critérios de aceite atendidos ou um `Bloqueio:`. O portão completo passou no estado integrado, com comando e resultado citados. `/revisar` recebeu o mesmo alvo.

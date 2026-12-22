@@ -118,8 +118,6 @@ Execute `/mapear` depois do `/setup` para criar o Mapa de Features: um índice e
 
 O portão completo de `verification` roda uma vez por entrega, no estado integrado: depois da última Fatia de `/implementar` e, quando há correções, depois dos Lotes de `/ajustar`. Durante o trabalho, cada Fatia e cada Lote usam o ciclo rápido: teste focado, formatação e análise estática dos arquivos alterados.
 
-Use `/implementar em par` numa Fatia de alto risco. O agente principal escreve a Fatia, e um Revisor em contexto limpo confere o RED antes da produção e a Fatia pronta.
-
 ## Skills de fluxo
 
 O modelo pode invocar todas as skills sozinho, pela descrição de cada uma, e nenhuma skill para para perguntar ou esperar aprovação. Isso permite um fluxo autônomo. Onde uma escolha caberia ao usuário, a skill aplica a recomendação e grava `Decisão autônoma: <escolha> — <motivo>`. Quando só o usuário conhece o fato, ela aplica a opção mais conservadora e reversível e grava `Suposição:`. Quando nenhuma opção é segura, ela não executa a ação e grava `Bloqueio: <causa> — <o que destrava>`. Cada skill encadeia a próxima etapa do fluxo. Você também pode digitar os comandos abaixo. Nenhuma skill usa `disable-model-invocation: true`; o validador recusa esse campo com valor `true`.
@@ -132,7 +130,7 @@ O modelo pode invocar todas as skills sozinho, pela descrição de cada uma, e n
 | `/alinhar-em-trio` | Plugin `rfl-trio`, só no herdr. O Julgador conduz 3 agentes de modelos diferentes pela árvore de decisão, com unanimidade em cada nó. Resolve sem humano as perguntas de negócio, os impasses e os diálogos de permissão: cada resolução vira `Suposição`, `Decisão autônoma` ou `Bloqueio` na ata. Condensa as decisões numa SPEC: um Leitor novo lê a SPEC, e o trio confere a fidelidade dela à ata. Publica a SPEC com a label `review-for-human` e encadeia `/planejar` sem esperar o review. |
 | `/especificar` | Escreve a Especificação com fronteiras, DTOs e Costuras, sem caminhos nem código. Um Leitor novo lê o rascunho e devolve a Paráfrase antes da gravação. Usa o destino configurado de Specs. |
 | `/planejar` | Divide a Especificação em fatias verticais (expand–contract para refactor amplo). Um Leitor novo aponta cada decisão de design deixada ao implementador antes da gravação. Usa o destino configurado de Tickets. |
-| `/implementar` | Implementa os tickets de `/planejar`; sem tickets, registra `Bloqueio:` e encadeia `/planejar`. Coordena um subagente por Fatia, com TDD na Costura; integra as Fatias e roda um portão completo no fim. Com `em par`, o principal escreve a Fatia e um Revisor novo confere o RED e a Fatia pronta. |
+| `/implementar` | Implementa os tickets de `/planejar`; sem tickets, registra `Bloqueio:` e encadeia `/planejar`. Coordena um subagente por Fatia, com TDD na Costura; integra as Fatias e roda um portão completo no fim. |
 | `/depurar` | Reproduz o bug num teste, testa de 3 a 5 hipóteses e corrige na raiz. Depois de 2 correções com a mesma premissa sem GREEN, prova a premissa antes da 3ª. |
 | `/revisar` | Revisão adversarial (Standards, Spec e segurança): segue cada valor alterado até os consumidores e prova cada achado por execução. É leve por padrão, com 1 revisor novo. É completa, com 1 revisor por eixo e cada prova repetida numa worktree limpa, quando o diff altera autenticação, autorização, dinheiro, migração de dados ou concorrência. Faz no máximo 2 rodadas. Estilo e estrutura ficam com `/implementar`. Só relatório, prova do fato de segurança e resumo de PR. |
 | `/ajustar` | Corrige os achados escolhidos de `/revisar` com subagentes Ajustadores: Lotes por Fluxo, prova por tipo de achado (RED e GREEN quando há comportamento), busca dos consumidores de cada valor alterado e portão no estado integrado. Registra os achados aceitos por instrução explícita e decide o vaivém pela direção que a Spec sustenta. Encaminha requisito de Fatia nova a `/implementar` e defeito sem causa a `/depurar`. |
@@ -241,7 +239,7 @@ Os requisitos de um projeto Laravel estão no [perfil de `verification`](skills/
 Esta versão corta passos repetidos para os modelos atuais. Num projeto que usa a versão anterior:
 
 1. Copie de novo os templates de `implementador`, `ajustador`, `revisor` e `mapeador` para `.claude/agents/`. Os antigos fixam uma versão antiga do Sonnet e rodam o portão completo em cada worktree.
-2. Troque `/implmentar-em-par` por `/implementar em par` e remova a pasta antiga da skill.
+2. Remova a pasta da skill `implmentar-em-par`, que saiu do pacote. Use `/implementar`.
 3. Se você usa o herdr, instale o plugin `rfl-trio`. Na seção `Trio de alinhamento` da configuração, troque o modelo do `opus` por `--model opus`.
 4. `/revisar` agora faz no máximo 2 rodadas. Peça `/revisar completa` quando quiser a revisão completa num diff que não a exige.
 
