@@ -13,7 +13,7 @@ Manter toda comunicação, documentação (`SPEC`, `GLOSSARY.md`, PRs) e código
 - **Escreva em voz ativa:** Prefira "A Costura atualiza o pedido" em vez de "O pedido é atualizado pela Costura".
 - **Mantenha frases curtas:** Limite instruções procedimentais a no máximo 20 palavras e explicações descritivas a no máximo 25 palavras.
 - **Dê uma instrução por frase:** Separe passos múltiplos em listas numeradas.
-- **Corte muletas de IA (`/unslop`):** Proíba expressões vazias como *"Certamente!"*, *"Vamos mergulhar nisso"*, *"É importante notar que"*, *"Robusto e escalável"*, *"Sem mais delongas"*. Vá direto ao fato técnico.
+- **Comece pelo fato (`/unslop`):** A primeira frase traz a resposta, a decisão ou a instrução. Cada frase seguinte acrescenta um fato técnico; apague a que não acrescenta.
 - **Escreva o commit com a prova:** O título diz o que mudou. O corpo diz por que mudou e como você provou. A prova é o comando e o resultado `[measured]`, por exemplo `<comando de teste focado> AprovaPedido: 3 aprovados`. Sem prova executada, escreva `não verificado` e o motivo.
 
 ## 3. Regras Inegociáveis de Código (`/no-comments`)
