@@ -33,7 +33,7 @@ Localizar a causa raiz de um defeito através de hipóteses verificáveis e prov
    - Quando a evidência refuta uma hipótese, reverta toda alteração que ela motivou.
 3. **Corrigir na Causa Raiz:**
    - Aplique a menor alteração estrutural que elimina a causa raiz respeitando `deep-modules`.
-   - Remova qualquer instrumentação temporária (`dd`, `dump`, `Log::debug`).
+   - Remova qualquer instrumentação temporária: logs temporários e despejos de valores.
 4. **Proteger (Guard & Verification):**
    - Durante o diagnóstico, execute o teste de regressão focado; use probes se disponíveis. Antes de entregar, aplique uma vez o portão completo de `verification`.
    - Quando a sessão autoriza commits, grave o teste de regressão em um commit antes do commit da correção. O histórico mostra o vermelho e depois o verde.
