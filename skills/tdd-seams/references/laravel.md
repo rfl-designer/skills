@@ -11,7 +11,7 @@ Leia este perfil só quando o projeto usa PHP com Laravel e Pest. Ele traduz as 
 | Fronteira | `Livewire::test()` para componentes Livewire, inclusive a tentativa de `set()` numa propriedade `#[Locked]`. Teste HTTP para Controllers. |
 | Mocks internos da persistência | Nunca faça mock de `Builder`, `Model` ou repositórios internos. Use `RefreshDatabase` (ou `lazilyRefreshDatabase`) com Factories reais. |
 | Fronteiras externas reais | `Http::fake()`, `Bus::fake()`, `Queue::fake()`, `Mail::fake()` ou `Storage::fake()`. |
-| Testes de arquitetura | Pest Arch Tests em `tests/ArchTest.php`. |
+| Testes de arquitetura | Pest Arch Tests, num diretório de uma suíte que o `phpunit.xml` já roda, como `tests/Unit/ArchTest.php`. |
 
 **ATENÇÃO:** `RefreshDatabase` roda `migrate:fresh` num banco que não está em memória. Esse comando apaga todas as tabelas. Confira o banco de testes em `phpunit.xml` antes da primeira execução.
 
@@ -56,7 +56,7 @@ it('bloqueia usuário sem permissão na fronteira do Livewire', function (): voi
 });
 ```
 
-## Exemplo de Pest Architecture Test (`tests/ArchTest.php`)
+## Exemplo de Pest Architecture Test
 Aplique as convenções aos módulos adotados pelo projeto; não force migração de DTOs existentes só para satisfazer este exemplo.
 
 ```php
