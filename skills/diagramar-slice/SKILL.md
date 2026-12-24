@@ -72,7 +72,7 @@ Os dois modos usam o mesmo modelo. Assim, o diagrama, o modal e o comportamento 
    python3 <pasta-desta-skill>/scripts/gerar-slice.py --diff /tmp/slice.diff --base main --alvo minha-branch
    ```
    Para regras de camada dadas na conversa, grave-as num arquivo e passe `--camadas`. O script grava um fragmento HTML sem `<!doctype>`, como a ferramenta de artefato pede.
-5. **Sem Python:** Copie o [modelo](assets/slice.html). Troque `__TITULO__` pelo alvo, com escape HTML. Troque `__DADOS__` por um JSON com `modo` (`"artefato"`), `nome`, `base`, `alvo`, `diff`, `contexto` (`[]`), `camadas` (texto das regras ou `""`) e `fonteCamadas`. No JSON, escreva `<` como `<`, `>` como `>` e `&` como `&`. Assim, um `</script>` no diff não fecha o bloco.
+5. **Sem Python:** Copie o [modelo](assets/slice.html). Troque `__TITULO__` pelo alvo, com escape HTML. Troque `__DADOS__` por um JSON com `modo` (`"artefato"`), `nome`, `base`, `alvo`, `diff`, `contexto` (`[]`), `camadas` (texto das regras ou `""`) e `fonteCamadas`. No JSON, escreva `<` como `\u003c`, `>` como `\u003e` e `&` como `\u0026`. Assim, um `</script>` no diff não fecha o bloco.
 6. **Publicar:** Publique o HTML como artefato, com as regras da ferramenta de artefato do ambiente. O título é `Slice <alvo>`. O artefato tem uma caixa de texto e o botão "Gerar slice" para outro diff. O hash `#file=` abre o arquivo dentro da página. Diga que o link compartilhado do artefato pode perder o hash.
 7. **Final:** Siga a seção 8. Ela cobre os arquivos temporários (diff e HTML) e o artefato publicado.
 
