@@ -104,7 +104,7 @@ Ache o que quebra em produção e prove cada achado por execução. Revise como 
 Escreva esta parte quando o veredito é `pode entregar` e sempre na rodada 2.
 
 - **Fato de segurança:** o único fato que torna a mudança segura, como "a migração só adiciona uma coluna que aceita nulo". Prove-o com um teste ou um script que executa o código real, ou escreva `não provado`.
-- **Briefing, em no máximo 40 linhas:**
+- **Briefing, para quem decide o merge sem ler o relatório:**
   - **Por que:** 1 ou 2 frases sobre o problema resolvido.
   - **O que mudou:** as Fronteiras e as Costuras. Não liste cada arquivo: o Git já mostra.
   - **Porta de Decisão e Raio de Explosão:** **Porta de 2 Vias** (reversível sem perda de dados) ou **Porta de 1 Via** (como migração destrutiva ou mudança de contrato externo). Liste as rotas, as tabelas e os componentes que a mudança pode afetar, o fato de segurança e os **Riscos aceitos**.
