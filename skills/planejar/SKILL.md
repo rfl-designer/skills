@@ -13,7 +13,7 @@ Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escol
 ## 1. Objetivo
 Transformar uma Especificação (Spec) gravada em tickets pequenos de Fatias Verticais (*Tracer Bullets*) com relações de bloqueio explícitas e um *Throughput Checkpoint* antes da execução.
 
-## 2. Regras Inegociáveis
+## 2. Regras
 - **Proíba fatiamento horizontal:** Nunca separe tarefas por camada técnica isolada (ex.: "Ticket 1: Criar todas as migrações", "Ticket 2: Criar todas as Costuras"). Cada ticket entrega uma fatia vertical verificável de ponta a ponta e inclui o próprio teste.
 - **Use expand–contract para refactor amplo:** Uma mudança mecânica que quebra muitos pontos de chamada de uma vez (renomear coluna, mudar o tipo de um Enum ou contrato de dados compartilhado) não cabe numa fatia vertical. Sequencie em 3 etapas:
   1. **Expand:** Adicione a forma nova ao lado da antiga. Nada quebra.

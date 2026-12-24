@@ -24,7 +24,7 @@ A skill tem 3 modos:
 - **Métricas de Entrega:** o arquivo da linha `Métricas de Entrega` da configuração (`docs/agents/metricas.md` como fallback). Uma linha por entrega.
 - **Retrabalho:** as rodadas de `/revisar` ⇄ `/ajustar` e os achados corrigidos de uma entrega. Retrabalho alto mostra checks que faltaram no início do fluxo.
 
-## 3. Regras Inegociáveis
+## 3. Regras
 - **Decida pela regra de desfecho:** Aplique a primeira linha da tabela da seção 4 que a evidência satisfaz. Grave `Decisão autônoma: <desfecho> — <linha da regra e evidência>` no relatório e na coluna `Observação` da métrica. Não escolha pelo gosto e não espere uma escolha externa.
 - **Não faça ação irreversível sem pedido:** Não apague branch nem worktree, não faça merge, não faça push e não ligue a flag em produção sem o pedido explícito do usuário nesta sessão. Sem esse pedido, mantenha a branch e entregue o resto do desfecho.
 - **Exija a revisão:** O modo Desfecho começa só com uma **revisão fechada**: `Veredito: pode entregar.`; ou a rodada 2 de `/revisar` com o relatório de `/ajustar` em que cada achado do veredito está `corrigido` ou `não reproduz`. Um achado em `Aceitos:`, com o motivo, não reabre a revisão. Sem relatório de `/revisar`, encerre com `Bloqueio: sem relatório de /revisar — uma rodada de /revisar destrava`. A exceção é Registrar: uma tentativa que parou antes da revisão também entra no Registro de Impossíveis.

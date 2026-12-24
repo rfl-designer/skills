@@ -13,7 +13,7 @@ Use a configuração do projeto que o fluxo já leu. Sem ela, procure `docs/agen
 ## 1. Objetivo
 Garantir que todo comportamento seja guiado por testes focados nas Costuras públicas e nas Fronteiras, proibindo mocks frágeis de detalhes internos.
 
-## 2. Regras Inegociáveis
+## 2. Regras
 - **Escreva o teste antes do código:** Siga RED → GREEN → REFACTOR. Veja o teste falhar pelo motivo esperado antes de implementar.
 - **Teste comportamento, nunca implementação:** Não teste um método privado por reflexão. Avalie a saída da Costura escolhida, o estado gravado no banco de dados e a resposta da Fronteira.
 - **Apague o teste que passa com a Costura vazia:** Imagine a Costura a devolver nulo ou uma coleção vazia, sem gravar nada. Se o teste ainda passa, ele não prova a regra. Reescreva-o para afirmar o valor e o estado que o usuário vê.

@@ -14,7 +14,7 @@ Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escol
 ## 1. Objetivo
 Parar o trabalho num ponto seguro e gravar uma nota de handoff. Um agente novo, sem o histórico do chat, lê a nota e continua do ponto exato. Ele não refaz investigação, teste ou decisão já concluída.
 
-## 2. Regras Inegociáveis
+## 2. Regras
 - **Pare numa fronteira segura:** Termine o passo atômico atual ou desfaça-o. Não comece trabalho novo. Cancele os subagentes em execução.
 - **Não faça ação irreversível para pausar:** Sem commit, sem push e sem PR. Registre na nota que as alterações ficam sem commit no working tree.
 - **Preserve a configuração na retomada:** Cite o arquivo de configuração e o escopo da aplicação na nota. Specs e tickets podem estar em destinos diferentes.

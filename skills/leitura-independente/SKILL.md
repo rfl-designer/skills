@@ -20,7 +20,7 @@ O implementador lê a Spec e o ticket sem o histórico do chat. Uma suposição 
 - **Modo Tickets:** leitura do rascunho de `/planejar`, com a Spec gravada.
 - **Intenção registrada:** o que o Autor usa para julgar a Paráfrase. No modo Spec: o pedido original e o arquivo de alinhamento de `/alinhar`. No modo Tickets: a Spec gravada.
 
-## 3. Regras Inegociáveis
+## 3. Regras
 - **Use um Leitor novo a cada leitura:** Não use `fork` nem retome um Leitor anterior. Os dois herdam contexto.
 - **Passe só ponteiros:** Envie o modo, o caminho do rascunho, a Spec gravada (modo Tickets), o glossário, a pasta de ADRs e a configuração do projeto. Não envie o histórico do chat, sua opinião sobre o rascunho ou o motivo das escolhas. A leitura procura justamente o motivo que o documento não escreve.
 - **Grave o rascunho fora do repositório:** Use um arquivo temporário, como `$TMPDIR/leitura-<slug>-<AAAA-MM-DD>.md`. Assim, a leitura vale para todo destino: Markdown, Issue do GitHub ou do GitLab.

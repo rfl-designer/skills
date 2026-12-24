@@ -23,7 +23,7 @@ Mostrar a **slice** de uma branch num diagrama. A slice é o conjunto de arquivo
 - **Regra de camada:** uma expressão regular que liga um caminho a uma camada. Siga as [regras de camada](references/camadas.md).
 - **Arquivo de contexto:** um arquivo sem mudança que a opção `--contexto` pede para ver. Ele aparece em cinza, sem status.
 
-## 3. Regras Inegociáveis
+## 3. Regras
 - **Compare com o merge-base:** Use `base...alvo`, com três pontos. Assim, o diagrama mostra os mesmos arquivos que o PR. As mudanças que entraram na base depois da criação da branch não aparecem.
 - **Use o script e o modelo:** Gere o HTML com `python3 <pasta-desta-skill>/scripts/gerar-slice.py`. O [modelo](assets/slice.html) lê o diff, classifica os arquivos e desenha o diagrama nos dois modos. Não escreva outro layout.
 - **Mantenha o HTML fora do repositório:** O script grava na pasta temporária do sistema e recusa um caminho dentro do repositório. Não copie o HTML para o repositório. Não faça commit dele.

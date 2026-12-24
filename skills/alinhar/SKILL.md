@@ -13,7 +13,7 @@ Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escol
 ## 1. Objetivo
 Extrair os requisitos reais da funcionalidade através de uma auto-entrevista estruturada em rodadas e alinhar os termos de negócio no glossário configurado antes de escrever código. Gravar cada pergunta e cada decisão no arquivo de alinhamento, que `/especificar` lê. Registrar em ADR as decisões que um leitor futuro não entenderá sem contexto. `/alinhar` não escreve código de produção.
 
-## 2. Regras Inegociáveis
+## 2. Regras
 - **Leia o código antes de decidir:** Se o schema, um modelo, uma Costura ou um componente de UI já responder à dúvida, inspecione os arquivos em silêncio. Uma decisão que o repositório informa cita o caminho do arquivo.
 - **Decida em rodadas:** Modele a entrevista como uma árvore de decisão. A **Frente da entrevista** é o conjunto das decisões com todos os pré-requisitos já decididos. Escreva todas as perguntas da Frente numa só rodada, numeradas, e decida cada uma antes da rodada seguinte.
 - **Adie a pergunta dependente:** Uma pergunta cuja resposta depende de outra pergunta aberta na mesma rodada vai para uma rodada posterior. Nunca decida uma pergunta antes dos pré-requisitos dela.

@@ -14,7 +14,7 @@ Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escol
 ## 1. Objetivo
 Fazer o usuário entender e reter um tema ou um trecho do código. A unidade de ensino é a **Lição**: um HTML autocontido que ensina uma coisa só. O resultado é o entendimento do usuário, não uma mudança no código.
 
-## 2. Regras Inegociáveis
+## 2. Regras
 - **Use arquivo local por padrão:** O destino padrão é o arquivo HTML local `docs/ensino/<tema>/licoes/NNNN-<nome>.html`. Publique como artefato Claude só quando o argumento ou uma instrução explícita da sessão pede artefato. `NOTAS.md` só registra o destino usado; ele não autoriza artefato.
 - **Escreva em ASD-STE100:** Aplique `ste100-clean-code` à Lição e às respostas. Use voz ativa e uma instrução por frase. Limite instruções a 20 palavras e descrições a 25.
 - **Use um termo para cada conceito:** Defina o termo novo no primeiro uso e mantenha-o em todas as Lições. Termos de domínio vêm do glossário configurado do projeto.

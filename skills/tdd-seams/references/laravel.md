@@ -78,9 +78,9 @@ arch('código de produção não contém helpers de debug')
     ->not->toBeUsed();
 ```
 
-## Racionalizações neste perfil
-| Desculpa do Agente | Regra Correta |
+## Atalhos que não provam a regra
+| Atalho | Regra |
 |---|---|
-| "Vou usar `Mockery::mock(Order::class)` para o teste rodar sem banco." | **Proibido.** Mocks de Eloquent mentem sobre SQL e relacionamentos. Use Factories + `RefreshDatabase`. |
-| "Vou usar `ReflectionClass` para testar um método `private` da Action." | **Proibido.** Teste a interface pública escolhida. |
-| "`expect($pedido)->not->toBeNull()` já cobre a Action." | **Proibido.** Afirme o status, o valor e o registro gravado. |
+| "Vou usar `Mockery::mock(Order::class)` para o teste rodar sem banco." | Mocks de Eloquent mentem sobre SQL e relacionamentos. Use Factories + `RefreshDatabase`. |
+| "Vou usar `ReflectionClass` para testar um método `private` da Action." | Teste a interface pública escolhida. |
+| "`expect($pedido)->not->toBeNull()` já cobre a Action." | Afirme o status, o valor e o registro gravado. |

@@ -13,7 +13,7 @@ Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escol
 ## 1. Objetivo
 Congelar as decisões de produto e os contratos técnicos (Fronteira, dados de entrada e Costura pública) em uma Especificação concisa antes de planejar os tickets.
 
-## 2. Regras Inegociáveis
+## 2. Regras
 - **Carregue a disciplina `deep-modules`:** Descreva o módulo, a Costura e os dados que ela recebe e devolve. Não escreva a implementação interna.
 - **Não ponha caminhos de arquivo nem código na Spec:** Caminhos e trechos de código ficam desatualizados rápido. Descreva contratos em prosa e listas. Exceção: um formato de tipo, Enum ou máquina de estados que veio de um protótipo e é mais preciso que prosa. Marque a origem.
 - **Escolha as Costuras pela recomendação:** Prefira Costuras que já existem. Escolha a Costura mais alta possível e o menor número de Costuras. Grave a escolha na seção 4 como `Decisão autônoma: <Costura> — <motivo>`.

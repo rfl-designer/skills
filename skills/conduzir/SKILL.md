@@ -27,7 +27,7 @@ Provar no app o comportamento que o Mapa de Features descreve. `/mapear` escreve
 - **Lacuna de condução:** o app funciona, mas a receita não o conduz.
 - **Defeito do produto:** o app está errado.
 
-## 3. Regras Inegociáveis
+## 3. Regras
 - **Conduza só no banco permitido:** Faça a guarda do banco antes da primeira condução. O nome do ambiente, como `local`, não prova que o banco é local.
 - **Não declare condução sem condução:** A linha `Estado:` diz o que você conduziu, em que data e em que commit.
 - **Conduza em série:** Só o agente principal conduz. App, banco e sessão locais são compartilhados.

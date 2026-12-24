@@ -28,7 +28,7 @@ Manter na aplicação um inventário de comportamento, do ponto de vista do usu�
 - **Mapeador:** subagente que mapeia um Domínio.
 - **Deriva:** diferença entre o mapa e o comportamento real do app.
 
-## 3. Regras Inegociáveis
+## 3. Regras
 - **Siga o contrato:** Use o [formato](references/formato.md) em cada arquivo do mapa. Antes de entregar, rode o conferidor: `python3 <pasta-desta-skill>/scripts/conferir-mapa.py <destino> --ancoras="$INV/ancoras.txt"`. Ele prova forma e cobertura; só `/conduzir` prova comportamento.
 - **Descreva comportamento, não implementação:** Nomeie telas, botões, URLs, comandos e resultados visíveis. Caminhos de arquivo e classes internas ficam fora; as exceções são as Âncoras e os testes de regressão.
 - **Cubra cada entrada:** Cada Âncora do inventário pertence a uma Feature ou à seção `Fora do mapa`, com o motivo. Não omita uma entrada em silêncio.
