@@ -322,6 +322,11 @@ class NucleoDoDiagramaTest(unittest.TestCase):
         bloco = re.search(r"```text\n(.*?)```", referencia, re.S)[1]
         self.assertEqual(bloco, padrao)
 
+    def test_escapes_do_modo_sem_python_iguais_aos_do_script(self):
+        skill = (SKILL / "SKILL.md").read_text()
+        for original, escape in (("<", r"\u003c"), (">", r"\u003e"), ("&", r"\u0026")):
+            self.assertIn(f"`{original}` como `{escape}`", skill)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -16,7 +16,7 @@ Encapsular regras de negócio atrás de interfaces pequenas e testáveis. Prefir
 - **Costura:** a interface pública de um módulo de regra de negócio. O teste e o resto do sistema chamam o módulo por ela.
 - **Fronteira:** o ponto em que a entrada externa entra no sistema: handler HTTP, componente de UI com estado no servidor, comando, job ou consumidor de fila.
 
-## 2. Regras Inegociáveis
+## 2. Regras
 - **Use o modo mais estrito da linguagem:** Ative a checagem estrita de tipos que a linguagem e o analisador do projeto oferecem. Não baixe o nível de rigor já configurado.
 - **Preserve a arquitetura existente:** Antes de criar um módulo, identifique a Costura pública e a complexidade que ela esconde. Não converta código vizinho só para impor este padrão.
 - **Mantenha a Fronteira magra:** Valide entrada e autorização na Fronteira. Extraia regras, transações e coordenação quando houver complexidade a encapsular. CRUD trivial pode continuar na Fronteira se seguir a arquitetura do projeto e permanecer testável.

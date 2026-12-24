@@ -14,7 +14,7 @@ Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escol
 ## 1. Objetivo
 Fazer o usuário entender e reter um tema ou um trecho do código. A unidade de ensino é a **Lição**: um HTML autocontido que ensina uma coisa só. O resultado é o entendimento do usuário, não uma mudança no código.
 
-## 2. Regras Inegociáveis
+## 2. Regras
 - **Use arquivo local por padrão:** O destino padrão é o arquivo HTML local `docs/ensino/<tema>/licoes/NNNN-<nome>.html`. Publique como artefato Claude só quando o argumento ou uma instrução explícita da sessão pede artefato. `NOTAS.md` só registra o destino usado; ele não autoriza artefato.
 - **Escreva em ASD-STE100:** Aplique `ste100-clean-code` à Lição e às respostas. Use voz ativa e uma instrução por frase. Limite instruções a 20 palavras e descrições a 25.
 - **Use um termo para cada conceito:** Defina o termo novo no primeiro uso e mantenha-o em todas as Lições. Termos de domínio vêm do glossário configurado do projeto.
@@ -22,7 +22,7 @@ Fazer o usuário entender e reter um tema ou um trecho do código. A unidade de 
 - **Ensine uma coisa por Lição:** A Lição cabe em cerca de 10 minutos e entrega um ganho concreto, ligado ao motivo do usuário.
 - **Mostre o mecanismo concreto:** Diga o problema que a ideia resolve e como ela funciona. Uma analogia só complementa o mecanismo. Uma lista de funções é referência, não ensino.
 - **Monte diagramas em série:** Com 3 ou mais partes, cada figura repete a anterior e acrescenta uma parte. Para antes e depois, use duas figuras lado a lado. Use até 6 caixas por figura e até 4 palavras por caixa.
-- **Não encene:** Não escreva "TL;DR", "o ponto-chave", "esta é a parte difícil" ou "Pausa". Diga o fato.
+- **Diga o fato direto:** Escreva o conteúdo sem frase que o anuncia, o resume ou diz que ele é difícil.
 - **Separe cobertura de aprendizagem:** Uma Lição lida não prova aprendizagem. Registre um aprendizado só com evidência.
 - **Proteja dados sensíveis:** Tire da Lição chaves, senhas, tokens, dados de `.env` e dados pessoais. O artefato sai do ambiente local.
 - **Não altere o projeto:** Leia o código e escreva só na pasta de ensino. Sem commit, salvo pedido explícito.

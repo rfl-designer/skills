@@ -13,7 +13,7 @@ Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escol
 ## 1. Objetivo
 Congelar as decisões de produto e os contratos técnicos (Fronteira, dados de entrada e Costura pública) em uma Especificação concisa antes de planejar os tickets.
 
-## 2. Regras Inegociáveis
+## 2. Regras
 - **Carregue a disciplina `deep-modules`:** Descreva o módulo, a Costura e os dados que ela recebe e devolve. Não escreva a implementação interna.
 - **Não ponha caminhos de arquivo nem código na Spec:** Caminhos e trechos de código ficam desatualizados rápido. Descreva contratos em prosa e listas. Exceção: um formato de tipo, Enum ou máquina de estados que veio de um protótipo e é mais preciso que prosa. Marque a origem.
 - **Escolha as Costuras pela recomendação:** Prefira Costuras que já existem. Escolha a Costura mais alta possível e o menor número de Costuras. Grave a escolha na seção 4 como `Decisão autônoma: <Costura> — <motivo>`.
@@ -27,7 +27,7 @@ Congelar as decisões de produto e os contratos técnicos (Fronteira, dados de e
 ## 3. Processo
 1. **Revisão de Contexto:** Leia o arquivo de alinhamento de `/alinhar` (o caminho recebido; sem caminho, `<pasta de Specs>/<slug>-alinhamento.md` ou `docs/specs/<slug>-alinhamento.md`) e os arquivos-alvo do projeto. Copie para a Spec cada `Suposição` que afeta o contrato. Sem arquivo de alinhamento, use o pedido original e grave `Suposição: o pedido original basta como alinhamento — decisões de Fronteira e de autorização podem divergir da intenção`.
 2. **Redação da Spec (Padrão ASD-STE100):** Monte a estrutura contendo:
-   - **1. Problema e Comportamento Observável** (máximo 4 frases).
+   - **1. Problema e Comportamento Observável** (só o problema e o que o usuário passa a ver).
    - **2. Vocabulário de Domínio** (enumerações e termos do glossário configurado).
    - **3. Fronteira do Sistema:** O ponto de entrada (handler HTTP, componente de UI, comando ou job), a validação da entrada, cada valor que o cliente controla e não pode alterar, e a regra de autorização.
    - **4. Módulo Profundo e Costura (Seam):** Costura pública existente ou proposta, dados de entrada, retorno e invariantes. Justifique Costura ou contrato de dados novos, ou o uso de CRUD simples na Fronteira. Escreva em lista, não em código.

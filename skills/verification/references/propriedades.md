@@ -97,7 +97,7 @@ Saída: 0 passa, 1 falha, 2 modelo inválido ou limite ilegível. Os limites sã
 ### Ligar o modelo ao código
 `guard:` e `post:` ligam o modelo às funções reais. Uma função que o modelo não chama não está provada. Duas formas:
 
-- **Núcleo puro (padrão):** a regra fica numa função pura dentro da Costura: recebe o estado, devolve o estado novo ou lança exceção. O Model ou o Action chama o núcleo e grava. O modelo chama o núcleo.
+- **Núcleo puro (padrão):** a regra fica numa função pura dentro da Costura: recebe o estado, devolve o estado novo ou lança exceção. O código que grava chama o núcleo. O modelo chama o núcleo.
 - **Banco por estado:** quando a regra mora na consulta, cada estado do modelo vira linhas do banco de teste, dentro de uma transação desfeita a cada estado. É mais lento: use um modelo menor e registre o tempo.
 
 ### Concorrência e repetição

@@ -11,7 +11,7 @@ Leia este perfil só quando o projeto usa PHP com Laravel e Pest. Ele traduz as 
 | Fronteira | `Livewire::test()` para componentes Livewire, inclusive a tentativa de `set()` numa propriedade `#[Locked]`. Teste HTTP para Controllers. |
 | Mocks internos da persistência | Nunca faça mock de `Builder`, `Model` ou repositórios internos. Use `RefreshDatabase` (ou `lazilyRefreshDatabase`) com Factories reais. |
 | Fronteiras externas reais | `Http::fake()`, `Bus::fake()`, `Queue::fake()`, `Mail::fake()` ou `Storage::fake()`. |
-| Testes de arquitetura | Pest Arch Tests em `tests/ArchTest.php`. |
+| Testes de arquitetura | Pest Arch Tests, num diretório de uma suíte que o `phpunit.xml` já roda, como `tests/Unit/ArchTest.php`. |
 
 **ATENÇÃO:** `RefreshDatabase` roda `migrate:fresh` num banco que não está em memória. Esse comando apaga todas as tabelas. Confira o banco de testes em `phpunit.xml` antes da primeira execução.
 
@@ -56,7 +56,7 @@ it('bloqueia usuário sem permissão na fronteira do Livewire', function (): voi
 });
 ```
 
-## Exemplo de Pest Architecture Test (`tests/ArchTest.php`)
+## Exemplo de Pest Architecture Test
 Aplique as convenções aos módulos adotados pelo projeto; não force migração de DTOs existentes só para satisfazer este exemplo.
 
 ```php
@@ -78,9 +78,9 @@ arch('código de produção não contém helpers de debug')
     ->not->toBeUsed();
 ```
 
-## Racionalizações neste perfil
-| Desculpa do Agente | Regra Correta |
+## Atalhos que não provam a regra
+| Atalho | Regra |
 |---|---|
-| "Vou usar `Mockery::mock(Order::class)` para o teste rodar sem banco." | **Proibido.** Mocks de Eloquent mentem sobre SQL e relacionamentos. Use Factories + `RefreshDatabase`. |
-| "Vou usar `ReflectionClass` para testar um método `private` da Action." | **Proibido.** Teste a interface pública escolhida. |
-| "`expect($pedido)->not->toBeNull()` já cobre a Action." | **Proibido.** Afirme o status, o valor e o registro gravado. |
+| "Vou usar `Mockery::mock(Order::class)` para o teste rodar sem banco." | Mocks de Eloquent mentem sobre SQL e relacionamentos. Use Factories + `RefreshDatabase`. |
+| "Vou usar `ReflectionClass` para testar um método `private` da Action." | Teste a interface pública escolhida. |
+| "`expect($pedido)->not->toBeNull()` já cobre a Action." | Afirme o status, o valor e o registro gravado. |

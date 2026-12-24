@@ -13,7 +13,7 @@ Decida sem perguntar, pela opção que o repositório sustenta. Grave cada escol
 ## 1. Objetivo
 Localizar a causa raiz de um defeito através de hipóteses verificáveis e provar a correção com um teste de regressão que falha antes do fix e passa depois.
 
-## 2. Regras Inegociáveis
+## 2. Regras
 - **Pare a linha (Regra Stop-the-Line):** Nunca aplique um "chute" ou correção cosmética sem antes reproduzir o defeito de forma confiável.
 - **Reproduza antes de corrigir:** Escreva um teste, na Costura ou na Fronteira, que reproduza exatamente o bug e falhe (`RED`).
 - **Corrija a causa raiz, não o sintoma:** Se um dado inválido chegou à Costura, corrija a validação na Fronteira e a tipagem no contrato de dados, em vez de espalhar checagens defensivas de nulo pelo código. Não silencie a exceção: isso esconde o estado corrompido.
@@ -33,7 +33,7 @@ Localizar a causa raiz de um defeito através de hipóteses verificáveis e prov
    - Quando a evidência refuta uma hipótese, reverta toda alteração que ela motivou.
 3. **Corrigir na Causa Raiz:**
    - Aplique a menor alteração estrutural que elimina a causa raiz respeitando `deep-modules`.
-   - Remova qualquer instrumentação temporária (`dd`, `dump`, `Log::debug`).
+   - Remova qualquer instrumentação temporária: logs e despejos de valores.
 4. **Proteger (Guard & Verification):**
    - Durante o diagnóstico, execute o teste de regressão focado; use probes se disponíveis. Antes de entregar, aplique uma vez o portão completo de `verification`.
    - Quando a sessão autoriza commits, grave o teste de regressão em um commit antes do commit da correção. O histórico mostra o vermelho e depois o verde.

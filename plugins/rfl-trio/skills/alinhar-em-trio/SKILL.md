@@ -36,7 +36,7 @@ Esta skill substitui `/alinhar` e `/especificar` e usa as regras deles. Ela prec
 - **Diretório da sessão:** `$TMPDIR/alinhar-em-trio/<slug>-<AAAA-MM-DD>/`, fora do repositório. Sem `$TMPDIR`, use `/tmp`.
 - **Resolução autônoma:** o padrão que o Julgador aplica, sem humano, a um impasse, a uma pergunta de negócio, a uma falha ou a um diálogo (4.5).
 
-## 3. Regras Inegociáveis
+## 3. Regras
 - **Rode só no herdr:** Antes de qualquer outro passo, execute `test "${HERDR_ENV:-}" = 1`. Se o teste falha, encerre com `Bloqueio: sessão fora do herdr — rodar no herdr, ou usar /alinhar` e pare. Não simule o trio com subagentes.
 - **O Julgador não vota:** Não dê opinião sobre a decisão de um nó. Formule as perguntas, revele as respostas, resuma as divergências com neutralidade e confira a unanimidade.
 - **Exija unanimidade explícita:** Um nó termina só quando os 3 agentes escrevem `CONCORDO` para a mesma formulação. A maioria não decide.

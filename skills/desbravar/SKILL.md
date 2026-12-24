@@ -25,7 +25,7 @@ Use `/alinhar` quando o pedido cabe numa sessão e todas as decisões já têm p
 - **Frente da Carta:** os tickets abertos, sem bloqueio aberto e sem responsável. Um ticket fica desbloqueado quando todos os tickets que o bloqueiam estão fechados.
 - **Neblina:** as decisões que você vê chegar, mas não consegue ainda escrever como pergunta precisa. A seção `Ainda não especificado` da Carta guarda a Neblina.
 
-## 3. Regras Inegociáveis
+## 3. Regras
 - **Planeje, não execute:** Cada ticket resolve uma decisão. A Carta termina quando nenhuma decisão falta antes da execução. A vontade de fazer o trabalho mostra, em geral, a borda da Carta: é a hora da passagem para a próxima skill do Destino (Modo B, passo 6). Só a seção `Notas` da Carta pode autorizar execução dentro da Carta.
 - **Resolva um ticket por sessão:** Nunca resolva mais de um ticket na mesma sessão. Os tickets `pesquisa` são a exceção: subagentes os resolvem em paralelo.
 - **Reivindique antes de trabalhar:** No Modo B, a primeira escrita da sessão é a atribuição do ticket. No Modo A, o subagente de um ticket `pesquisa` atribui o ticket antes de trabalhar. Outras sessões podem editar a Carta ao mesmo tempo.
